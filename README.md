@@ -36,3 +36,26 @@ Phân tích hành vi của khách hàng, dự đoán nguy cơ rời bỏ dịch 
 
 ### Notebook
 - `notebooks/02_eda_demographics_churn.ipynb` (kèm phần tổng kết và nhận xét ở cuối notebook).
+
+## 2. EDA – Services, Contract, Billing & Numerical Analysis
+
+### Scope
+- Core services: `PhoneService`, `MultipleLines`, `InternetService`.
+- Add-on services: `OnlineSecurity`, `OnlineBackup`, `DeviceProtection`, `TechSupport`, `StreamingTV`, `StreamingMovies`.
+- Contract and billing: `Contract`, `PaperlessBilling`, `PaymentMethod`.
+- Numerical variables: `tenure`, `MonthlyCharges`, `TotalCharges`, including tenure-group churn analysis.
+
+### Key findings
+- Month-to-month customers have a churn rate of 42.71%, compared with 11.28% for one-year contracts and 2.85% for two-year contracts.
+- Fiber-optic customers have a churn rate of 41.89%, compared with 19.00% for DSL and 7.43% for customers without internet service.
+- Customers without OnlineSecurity and TechSupport show churn rates of 41.78% and 41.65%, respectively.
+- Electronic-check users have a churn rate of 45.29%.
+- Churn rate decreases from 53.33% for customers with 0–6 months of tenure to 9.51% for customers with 49–72 months.
+
+These are descriptive associations, not causal effects. They should be interpreted alongside customer tenure, contract type, and monthly charges.
+
+### Outputs
+- Notebook: `notebooks/03_eda_services_contract.ipynb`
+- Reusable plotting functions: `src/viz.py`
+- Tables: `reports/tables/eda_core_services_stats.csv`, `eda_addon_services_stats.csv`, `eda_addon_services_comparison.csv`, `eda_contract_stats.csv`, `eda_billing_payment_stats.csv`, `eda_numerical_summary.csv`, `eda_tenure_group_stats.csv`
+- Figures: `reports/figures/`
