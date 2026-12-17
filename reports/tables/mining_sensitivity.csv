@@ -1,0 +1,31 @@
+rule,support,confidence,lift,alt_best_rule,alt_confidence,jaccard,stable
+InternetService=Fiber optic & OnlineSecurity=No & tenure_bin=0-6,0.06216984965461195,0.7727272727272727,2.9077703641923827,InternetService=Fiber optic & OnlineSecurity=No & tenure_bin=Q1,0.749003984063745,0.7888446215139442,True
+InternetService=Fiber optic & PaperlessBilling=Yes & tenure_bin=0-6,0.052214546932141406,0.7717717717717718,2.904174817018854,InternetService=Fiber optic & tenure_bin=Q1,0.7247706422018348,0.6110091743119266,False
+InternetService=Fiber optic & gender=Female & tenure_bin=0-6,0.0353514831369362,0.7699115044247787,2.89717463668101,InternetService=Fiber optic & gender=Female & tenure_bin=Q1,0.7491166077738516,0.7985865724381626,True
+InternetService=Fiber optic & tenure_bin=0-6,0.06481105241771637,0.7453271028037383,2.804663608562691,InternetService=Fiber optic & tenure_bin=Q1,0.7247706422018348,0.7853211009174312,True
+OnlineSecurity=No & PaymentMethod=Electronic check & tenure_bin=0-6,0.06216984965461195,0.7216981132075472,2.715747792972131,OnlineSecurity=No & PaymentMethod=Electronic check & tenure_bin=Q1,0.7056530214424951,0.8265107212475633,True
+OnlineSecurity=No & PaperlessBilling=Yes & tenure_bin=0-6,0.06968711905729379,0.7160751565762005,2.694588624363959,OnlineSecurity=No & PaperlessBilling=Yes & tenure_bin=Q1,0.6861435726210351,0.7996661101836394,True
+PaperlessBilling=Yes & PaymentMethod=Electronic check & tenure_bin=0-6,0.0514018691588785,0.7146892655367231,2.6893735206206046,PaperlessBilling=Yes & PaymentMethod=Electronic check & tenure_bin=Q1,0.6893424036281178,0.8027210884353742,True
+PaperlessBilling=Yes & TechSupport=No & tenure_bin=0-6,0.06785859406745226,0.7076271186440679,2.662798683460323,PaperlessBilling=Yes & TechSupport=No & tenure_bin=Q1,0.6818181818181818,0.7946127946127947,True
+PaymentMethod=Electronic check & TechSupport=No & tenure_bin=0-6,0.06156034132466477,0.703016241299304,2.6454479661125183,PaymentMethod=Electronic check & TechSupport=No & tenure_bin=Q1,0.6880907372400756,0.8147448015122873,True
+OnlineSecurity=No & TechSupport=No & tenure_bin=0-6,0.08614384396586754,0.7019867549668874,2.6415740121919113,OnlineSecurity=No & TechSupport=No & tenure_bin=Q1,0.6815114709851553,0.815114709851552,True
+OnlineBackup=No & PaymentMethod=Electronic check & tenure_bin=0-6,0.05404307192198293,0.7018469656992085,2.6410479856051254,OnlineBackup=No & PaymentMethod=Electronic check & tenure_bin=Q1,0.6873661670235546,0.8115631691648822,True
+OnlineBackup=No & PaperlessBilling=Yes & tenure_bin=0-6,0.06034132466477042,0.6843317972350231,2.5751384602376026,OnlineBackup=No & PaperlessBilling=Yes & tenure_bin=Q1,0.6570397111913358,0.7833935018050542,True
+OnlineSecurity=No & tenure_bin=0-6,0.09406745225518082,0.6788856304985337,2.5546445514631366,OnlineSecurity=No & tenure_bin=Q1,0.6547619047619048,0.8119047619047619,True
+PaperlessBilling=Yes & addon_bin=1-2 & tenure_bin=0-6,0.03860219422998781,0.673758865248227,2.535352549504414,PaperlessBilling=Yes & addon_bin=1-2 & tenure_bin=Q1,0.6657223796033995,0.7988668555240793,True
+DeviceProtection=No & addon_bin=0 & tenure_bin=0-6,0.03860219422998781,0.6713780918727915,2.5263937065733026,DeviceProtection=No & addon_bin=0 & tenure_bin=Q1,0.6310975609756097,0.8628048780487805,True
+OnlineBackup=No & addon_bin=0 & tenure_bin=0-6,0.03860219422998781,0.6713780918727915,2.5263937065733026,DeviceProtection=No & addon_bin=0 & tenure_bin=Q1,0.6310975609756097,0.8628048780487805,True
+StreamingMovies=No & addon_bin=0 & tenure_bin=0-6,0.03860219422998781,0.6713780918727915,2.5263937065733026,DeviceProtection=No & addon_bin=0 & tenure_bin=Q1,0.6310975609756097,0.8628048780487805,True
+StreamingTV=No & addon_bin=0 & tenure_bin=0-6,0.03860219422998781,0.6713780918727915,2.5263937065733026,DeviceProtection=No & addon_bin=0 & tenure_bin=Q1,0.6310975609756097,0.8628048780487805,True
+DeviceProtection=No & PaperlessBilling=Yes & tenure_bin=0-6,0.06318569687119058,0.6702586206896551,2.5221811399346197,DeviceProtection=No & PaperlessBilling=Yes & tenure_bin=Q1,0.6419753086419754,0.818342151675485,True
+PaymentMethod=Electronic check & tenure_bin=0-6,0.06663957740755791,0.6693877551020408,2.518904075391625,PaymentMethod=Electronic check & tenure_bin=Q1,0.6527545909849749,0.8180300500834724,True
+PaperlessBilling=Yes & StreamingMovies=No & tenure_bin=0-6,0.05282405526208858,0.6683804627249357,2.5151136372569827,DeviceProtection=No & PaperlessBilling=Yes & tenure_bin=Q1,0.6419753086419754,0.5854063018242123,False
+TechSupport=No & tenure_bin=0-6,0.09162941893539212,0.663235294117647,2.495752383522216,TechSupport=No & tenure_bin=Q1,0.6414201183431953,0.8047337278106509,True
+PaperlessBilling=Yes & StreamingTV=No & tenure_bin=0-6,0.051198699715562776,0.6631578947368421,2.4954611298889424,DeviceProtection=No & PaperlessBilling=Yes & tenure_bin=Q1,0.6419753086419754,0.5601317957166392,False
+OnlineBackup=No & tenure_bin=0-6,0.08309630231613166,0.6492063492063492,2.4429615067229746,OnlineBackup=No & tenure_bin=Q1,0.6259445843828716,0.7934508816120907,True
+PaperlessBilling=Yes & tenure_bin=0-6,0.07882974400650142,0.6413223140495867,2.413293906538277,PaperlessBilling=Yes & tenure_bin=Q1,0.6110381077529566,0.7950065703022339,True
+PaymentMethod=Electronic check & addon_bin=1-2 & mc_bin=high,0.03392929703372613,0.6325757575757576,2.3803806412751367,PaymentMethod=Electronic check & addon_bin=1-2 & mc_bin=high,0.6325757575757576,1.0,True
+mc_bin=mid & tenure_bin=0-6,0.05201137748882568,0.6305418719211822,2.3727271357768034,mc_bin=mid & tenure_bin=Q1,0.58203125,0.79296875,True
+addon_bin=1-2 & auto_pay=No & mc_bin=high,0.03778951645672491,0.6283783783783784,2.364585916191421,addon_bin=1-2 & auto_pay=No & mc_bin=high,0.6283783783783784,1.0,True
+PaymentMethod=Electronic check & StreamingMovies=Yes & addon_bin=1-2,0.03149126371393742,0.6275303643724696,2.361394842080501,PaymentMethod=Electronic check & StreamingMovies=Yes & addon_bin=1-2,0.6275303643724696,1.0,True
+DeviceProtection=No & tenure_bin=0-6,0.08492482730597319,0.625748502994012,2.3546897031624825,DeviceProtection=No & tenure_bin=Q1,0.6007371007371007,0.8206388206388207,True

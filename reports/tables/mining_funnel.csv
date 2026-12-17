@@ -1,0 +1,16 @@
+target,step,count
+Churn=Yes,Frequent itemsets,68761
+Churn=Yes,Rules after confidence / lift,907
+Churn=Yes,After minimum improvement,444
+Churn=Yes,After Fisher + Bonferroni,444
+Churn=Yes,Holds on test set,331
+Churn=No,Frequent itemsets,68761
+Churn=No,Rules after confidence / lift,265
+Churn=No,After minimum improvement,19
+Churn=No,After Fisher + Bonferroni,19
+Churn=No,Holds on test set,10
+Churn=Yes (tenure quartiles),Frequent itemsets,70267
+Churn=Yes (tenure quartiles),Rules after confidence / lift,955
+Churn=Yes (tenure quartiles),After minimum improvement,484
+Churn=Yes (tenure quartiles),After Fisher + Bonferroni,484
+Churn=Yes (tenure quartiles),Holds on test set,366
