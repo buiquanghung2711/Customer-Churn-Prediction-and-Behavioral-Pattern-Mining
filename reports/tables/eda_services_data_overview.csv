@@ -1,0 +1,22 @@
+Feature,Data Type,Unique Values,Missing Values,Missing Rate (%)
+customerID,str,7032,0,0.0
+gender,category,2,0,0.0
+SeniorCitizen,int64,2,0,0.0
+Partner,category,2,0,0.0
+Dependents,category,2,0,0.0
+tenure,int64,72,0,0.0
+PhoneService,category,2,0,0.0
+MultipleLines,category,3,0,0.0
+InternetService,category,3,0,0.0
+OnlineSecurity,category,3,0,0.0
+OnlineBackup,category,3,0,0.0
+DeviceProtection,category,3,0,0.0
+TechSupport,category,3,0,0.0
+StreamingTV,category,3,0,0.0
+StreamingMovies,category,3,0,0.0
+Contract,category,3,0,0.0
+PaperlessBilling,category,2,0,0.0
+PaymentMethod,category,4,0,0.0
+MonthlyCharges,float64,1584,0,0.0
+TotalCharges,float64,6530,0,0.0
+Churn,category,2,0,0.0
