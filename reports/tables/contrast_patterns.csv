@@ -1,0 +1,532 @@
+pattern,target_group,n_items,support_target,support_other,growth_rate
+mc_bin=high & tenure_bin=7-12,Churn=Yes,2,0.06651376146788991,0.008301051466519093,8.012691131498471
+InternetService=Fiber optic & tenure_bin=7-12,Churn=Yes,2,0.10626911314984709,0.02213613724405091,4.800707186544343
+SeniorCitizen=Yes & tenure_bin=7-12,Churn=Yes,2,0.034403669724770644,0.007470946319867183,4.6049949031600415
+StreamingTV=Yes & tenure_bin=7-12,Churn=Yes,2,0.0672782874617737,0.016048699501936912,4.192133291152588
+InternetService=Fiber optic & addon_bin=0,Churn=Yes,2,0.11850152905198777,0.02877697841726619,4.117928134556575
+DeviceProtection=Yes & OnlineSecurity=No & tenure_bin=7-12,Churn=Yes,3,0.03746177370030581,0.009131156613171001,4.102631822815309
+Dependents=No & Partner=Yes & tenure_bin=7-12,Churn=Yes,3,0.03287461773700306,0.008024349750968456,4.096857534535484
+addon_bin=0 & mc_bin=mid,Churn=Yes,2,0.12385321100917432,0.030437188710570006,4.0691409507923275
+InternetService=Fiber optic & SeniorCitizen=Yes & tenure_bin=13-24,Churn=Yes,3,0.035932721712538224,0.008854454897620365,4.058151758409786
+OnlineSecurity=No & addon_bin=3+ & tenure_bin=7-12,Churn=Yes,3,0.03363914373088685,0.008301051466519093,4.0523955147808355
+OnlineSecurity=No & Partner=Yes & tenure_bin=7-12,Churn=Yes,3,0.03746177370030581,0.009407858328721638,3.9819661809677998
+OnlineSecurity=No & SeniorCitizen=Yes & tenure_bin=13-24,Churn=Yes,3,0.03746177370030581,0.009407858328721638,3.9819661809677998
+PaperlessBilling=Yes & SeniorCitizen=Yes & tenure_bin=13-24,Churn=Yes,3,0.035168195718654434,0.008854454897620365,3.9718081039755355
+Contract=Month-to-month & DeviceProtection=Yes & tenure_bin=7-12,Churn=Yes,3,0.040519877675840976,0.010237963475373547,3.9578064302834943
+DeviceProtection=Yes & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.03363914373088685,0.00857775318206973,3.921673078820163
+StreamingMovies=Yes & tenure_bin=7-12,Churn=Yes,2,0.06804281345565749,0.017432208079690092,3.9032813941070823
+Dependents=No & addon_bin=3+ & tenure_bin=7-12,Churn=Yes,3,0.04204892966360856,0.011068068622025456,3.799120795107034
+MultipleLines=Yes & tenure_bin=7-12,Churn=Yes,2,0.0672782874617737,0.01770890979524073,3.7991207951070334
+MultipleLines=Yes & PaymentMethod=Electronic check & tenure_bin=13-24,Churn=Yes,3,0.05581039755351682,0.014941892639734366,3.735162532563144
+Contract=Month-to-month & addon_bin=3+ & tenure_bin=7-12,Churn=Yes,3,0.04434250764525994,0.011898173768677366,3.726833084417893
+Contract=Month-to-month & StreamingMovies=Yes & auto_pay=No,Churn=Yes,3,0.2775229357798165,0.0752628666297731,3.6873819481921206
+Partner=No & SeniorCitizen=Yes & TechSupport=No,Churn=Yes,3,0.13149847094801223,0.035694521306032095,3.683995922528033
+Contract=Month-to-month & MultipleLines=Yes & OnlineSecurity=No,Churn=Yes,3,0.3425076452599388,0.09297177642501384,3.6839959225280325
+InternetService=Fiber optic & MultipleLines=Yes & tenure_bin=13-24,Churn=Yes,3,0.07033639143730887,0.019092418372993913,3.6839959225280325
+Contract=Month-to-month & StreamingTV=Yes & auto_pay=No,Churn=Yes,3,0.286697247706422,0.07802988378527947,3.674198061031947
+Partner=No & PaymentMethod=Electronic check & mc_bin=high,Churn=Yes,3,0.1636085626911315,0.04454897620365246,3.6725549414021694
+Contract=Month-to-month & MultipleLines=Yes & StreamingMovies=Yes,Churn=Yes,3,0.21636085626911314,0.058937465412285554,3.671024105899413
+InternetService=Fiber optic & StreamingTV=Yes & tenure_bin=13-24,Churn=Yes,3,0.06498470948012232,0.01770890979524073,3.669605313455657
+DeviceProtection=No & OnlineBackup=No & mc_bin=high,Churn=Yes,3,0.14678899082568808,0.04012174875484228,3.6585890540968053
+OnlineSecurity=No & Partner=No & SeniorCitizen=Yes,Churn=Yes,3,0.13226299694189603,0.03624792473713337,3.648843289679483
+Contract=Month-to-month & OnlineBackup=No & StreamingTV=Yes,Churn=Yes,3,0.25840978593272174,0.07083563918096292,3.6480193998470956
+DeviceProtection=No & InternetService=Fiber optic & OnlineBackup=No,Churn=Yes,3,0.3409785932721712,0.09352517985611511,3.645848035756292
+OnlineSecurity=No & TechSupport=No & auto_pay=No,Churn=Yes,3,0.5313455657492355,0.1466519092418373,3.623175235127806
+Contract=Month-to-month & StreamingTV=Yes & TechSupport=No,Churn=Yes,3,0.30275229357798167,0.0835639180962922,3.623002612552403
+Contract=Month-to-month & StreamingMovies=Yes & TechSupport=No,Churn=Yes,3,0.30428134556574926,0.08411732152739347,3.6173446805086114
+PaperlessBilling=Yes & addon_bin=3+ & tenure_bin=7-12,Churn=Yes,3,0.035932721712538224,0.00996126175982291,3.607246007475365
+DeviceProtection=Yes & PaperlessBilling=Yes & tenure_bin=7-12,Churn=Yes,3,0.03287461773700306,0.009131156613171001,3.6002687424705773
+Dependents=No & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.10321100917431193,0.02877697841726619,3.5865825688073394
+OnlineBackup=No & TechSupport=No & mc_bin=high,Churn=Yes,3,0.20565749235474007,0.05755395683453238,3.5732989296636086
+Contract=Month-to-month & OnlineSecurity=No & auto_pay=No,Churn=Yes,3,0.573394495412844,0.16076369673491975,3.566691405201409
+InternetService=Fiber optic & OnlineBackup=No & TechSupport=No,Churn=Yes,3,0.40978593272171254,0.11538461538461539,3.551478083588175
+Contract=Month-to-month & MultipleLines=Yes & OnlineBackup=No,Churn=Yes,3,0.2652905198776758,0.07470946319867183,3.5509627364367424
+OnlineBackup=No & auto_pay=No & mc_bin=high,Churn=Yes,3,0.20030581039755352,0.05644714997232983,3.548554895964502
+InternetService=Fiber optic & OnlineBackup=No & Partner=No,Churn=Yes,3,0.30504587155963303,0.08605423353624793,3.544809581403581
+SeniorCitizen=Yes & addon_bin=1-2,Churn=Yes,2,0.12155963302752294,0.03431101272827892,3.5428751109795797
+DeviceProtection=No & OnlineSecurity=No & SeniorCitizen=Yes,Churn=Yes,3,0.14602446483180428,0.041228555617044825,3.5418282946452395
+Contract=Month-to-month & SeniorCitizen=Yes,Churn=Yes,2,0.2408256880733945,0.06806862202545656,3.537983889013202
+InternetService=Fiber optic & OnlineBackup=No & OnlineSecurity=No,Churn=Yes,3,0.41590214067278286,0.11787493082457111,3.5283341229845946
+PaymentMethod=Electronic check & StreamingTV=Yes & tenure_bin=13-24,Churn=Yes,3,0.05657492354740061,0.016048699501936912,3.525202994832859
+InternetService=Fiber optic & OnlineSecurity=No & TechSupport=No,Churn=Yes,3,0.5168195718654435,0.1466519092418373,3.524124401361722
+PaperlessBilling=Yes & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.09250764525993883,0.02628666297731046,3.5191855786254624
+Contract=Month-to-month & OnlineSecurity=No & StreamingMovies=Yes,Churn=Yes,3,0.31116207951070335,0.08854454897620365,3.514186735474006
+SeniorCitizen=Yes & TechSupport=No & tenure_bin=13-24,Churn=Yes,3,0.035932721712538224,0.010237963475373547,3.509752872138193
+InternetService=Fiber optic & Partner=No & TechSupport=No,Churn=Yes,3,0.36085626911314983,0.10293303818483675,3.505738055308934
+OnlineBackup=No & Partner=No & mc_bin=high,Churn=Yes,3,0.15749235474006115,0.045102379634753734,3.491885705709086
+TechSupport=No & auto_pay=No & mc_bin=high,Churn=Yes,3,0.25382262996941896,0.07277255118981737,3.4878896757014455
+addon_bin=1-2 & mc_bin=high,Churn=Yes,2,0.17660550458715596,0.05063641394576646,3.487717451245801
+Contract=Month-to-month & OnlineBackup=No & StreamingMovies=Yes,Churn=Yes,3,0.2515290519877676,0.0722191477587161,3.482858214114146
+OnlineBackup=No & OnlineSecurity=No & auto_pay=No,Churn=Yes,3,0.4487767584097859,0.12894299944659657,3.4804274783110865
+Contract=Month-to-month & TechSupport=No & auto_pay=No,Churn=Yes,3,0.5718654434250765,0.16436081903707803,3.4793294823875867
+Contract=Month-to-month & Partner=No & StreamingTV=Yes,Churn=Yes,3,0.22018348623853212,0.06336469286109574,3.4748607828212013
+OnlineSecurity=No & SeniorCitizen=Yes & TechSupport=No,Churn=Yes,3,0.19418960244648317,0.055893746541228556,3.474263481394011
+DeviceProtection=No & InternetService=Fiber optic & OnlineSecurity=No,Churn=Yes,3,0.404434250764526,0.11649142224681792,3.4717942571567626
+Contract=Month-to-month & OnlineSecurity=No & TechSupport=No,Churn=Yes,3,0.6337920489296636,0.18262313226342003,3.4704916133815216
+Contract=Month-to-month & OnlineSecurity=No & StreamingTV=Yes,Churn=Yes,3,0.31422018348623854,0.09103486441615938,3.4516466356208695
+InternetService=Fiber optic & OnlineSecurity=No & Partner=No,Churn=Yes,3,0.3761467889908257,0.10902047592695074,3.4502398360732087
+Partner=No & auto_pay=No & mc_bin=high,Churn=Yes,3,0.18501529051987767,0.05368013281682346,3.4466250512311234
+OnlineBackup=No & TechSupport=No & auto_pay=No,Churn=Yes,3,0.44724770642201833,0.12977310459324848,3.4463821130259578
+Contract=Month-to-month & MultipleLines=Yes & StreamingTV=Yes,Churn=Yes,3,0.21253822629969418,0.06170448256779192,3.4444535867582724
+PaperlessBilling=Yes & Partner=No & PaymentMethod=Electronic check,Churn=Yes,3,0.30198776758409784,0.08771444382955175,3.442851079018705
+InternetService=Fiber optic & OnlineSecurity=No & PaymentMethod=Mailed check,Churn=Yes,3,0.054281345565749234,0.015771997786386275,3.4416277697301356
+OnlineSecurity=No & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.10168195718654434,0.029607083563918096,3.4343793763754324
+OnlineSecurity=No & PaperlessBilling=Yes & tenure_bin=7-12,Churn=Yes,3,0.09403669724770643,0.027393469839513004,3.432814382355667
+Contract=Month-to-month & OnlineBackup=No & auto_pay=No,Churn=Yes,3,0.48623853211009177,0.14194798007747647,3.425469892876943
+DeviceProtection=No & InternetService=Fiber optic & Partner=No,Churn=Yes,3,0.3065749235474006,0.0896513558384062,3.41963510401329
+Contract=Month-to-month & OnlineSecurity=No & PaperlessBilling=Yes,Churn=Yes,3,0.573394495412844,0.16768123962368567,3.4195506706633965
+OnlineSecurity=No & auto_pay=No & mc_bin=high,Churn=Yes,3,0.2668195718654434,0.07802988378527947,3.419453662133732
+Dependents=No & DeviceProtection=Yes & tenure_bin=7-12,Churn=Yes,3,0.035932721712538224,0.010514665190924184,3.4173909544503456
+OnlineBackup=No & addon_bin=1-2 & tenure_bin=7-12,Churn=Yes,3,0.06422018348623854,0.018815716657443277,3.4131138694009717
+DeviceProtection=Yes & auto_pay=No & tenure_bin=7-12,Churn=Yes,3,0.03211009174311927,0.009407858328721638,3.4131138694009717
+InternetService=Fiber optic & StreamingMovies=Yes & tenure_bin=13-24,Churn=Yes,3,0.06498470948012232,0.019092418372993913,3.4036918849443776
+Partner=No & TechSupport=No & mc_bin=high,Churn=Yes,3,0.18730886850152906,0.055063641394576646,3.4016796520830455
+InternetService=Fiber optic & Partner=No & SeniorCitizen=Yes,Churn=Yes,3,0.11850152905198777,0.034864416159380185,3.3989248094752686
+Contract=Month-to-month & InternetService=Fiber optic,Churn=Yes,2,0.6246177370030581,0.18428334255672385,3.389442194488066
+MultipleLines=Yes & OnlineSecurity=No & auto_pay=No,Churn=Yes,3,0.28287461773700306,0.0835639180962922,3.3851287036474473
+DeviceProtection=Yes & PhoneService=Yes & tenure_bin=7-12,Churn=Yes,3,0.03746177370030581,0.011068068622025456,3.38467125382263
+Contract=Month-to-month & StreamingMovies=Yes & StreamingTV=Yes,Churn=Yes,3,0.2423547400611621,0.07166574432761483,3.3817375698109644
+PaperlessBilling=Yes & TechSupport=No & auto_pay=No,Churn=Yes,3,0.47324159021406725,0.14028776978417265,3.3733631302438645
+InternetService=Fiber optic & OnlineSecurity=No & SeniorCitizen=Yes,Churn=Yes,3,0.18654434250764526,0.05534034311012728,3.37085626911315
+Contract=Month-to-month & Partner=No & StreamingMovies=Yes,Churn=Yes,3,0.21636085626911314,0.06419479800774765,3.370379890330064
+DeviceProtection=No & InternetService=Fiber optic & TechSupport=No,Churn=Yes,3,0.40825688073394495,0.12119535141117875,3.3685853127225505
+PaperlessBilling=Yes & Partner=No & SeniorCitizen=Yes,Churn=Yes,3,0.12767584097859327,0.03790813503043719,3.3680327685885847
+Contract=Month-to-month & OnlineBackup=No & OnlineSecurity=No,Churn=Yes,3,0.536697247706422,0.15938018815716656,3.3674025229357802
+Contract=Month-to-month & Dependents=No & StreamingTV=Yes,Churn=Yes,3,0.31269113149847094,0.09297177642501384,3.3632909203436725
+Contract=Month-to-month & MultipleLines=Yes & auto_pay=No,Churn=Yes,3,0.29357798165137616,0.08743774211400111,3.3575659040761816
+OnlineBackup=No & OnlineSecurity=No & TechSupport=No,Churn=Yes,3,0.49311926605504586,0.14692861095738793,3.356182726031894
+Dependents=No & OnlineSecurity=No & tenure_bin=7-12,Churn=Yes,3,0.10397553516819572,0.03099059214167128,3.355067715159458
+OnlineBackup=No & OnlineSecurity=No & tenure_bin=7-12,Churn=Yes,3,0.095565749235474,0.02850027670171555,3.353151628514593
+Contract=Month-to-month & PaperlessBilling=Yes & TechSupport=No,Churn=Yes,3,0.5711009174311926,0.17044825677919204,3.350582330513523
+PaymentMethod=Electronic check & SeniorCitizen=Yes,Churn=Yes,2,0.17584097859327216,0.05257332595462092,3.3446805086109768
+Contract=Month-to-month & Dependents=No & StreamingMovies=Yes,Churn=Yes,3,0.308868501529052,0.09241837299391256,3.3420681572634545
+Contract=Month-to-month & MultipleLines=Yes & TechSupport=No,Churn=Yes,3,0.33715596330275227,0.10099612617598229,3.338305894181224
+Contract=Month-to-month & MultipleLines=Yes & PaperlessBilling=Yes,Churn=Yes,3,0.3333333333333333,0.09988931931377974,3.337026777469991
+Dependents=No & OnlineBackup=No & tenure_bin=7-12,Churn=Yes,3,0.09938837920489296,0.029883785279468732,3.3258296522822515
+Contract=Month-to-month & OnlineBackup=No & TechSupport=No,Churn=Yes,3,0.5359327217125383,0.16159380188157166,3.316542562104646
+Contract=Month-to-month & OnlineSecurity=No & Partner=No,Churn=Yes,3,0.4877675840978593,0.1474820143884892,3.3073021555903632
+Contract=Month-to-month & PaperlessBilling=Yes & StreamingMovies=Yes,Churn=Yes,3,0.2989296636085627,0.0904814609850581,3.3037669855698644
+OnlineSecurity=No & Partner=No & TechSupport=No,Churn=Yes,3,0.4441896024464832,0.13475373547315994,3.2963064132270845
+DeviceProtection=No & PaperlessBilling=Yes & SeniorCitizen=Yes,Churn=Yes,3,0.14296636085626913,0.04344216934144992,3.290958140984437
+Partner=No & PaymentMethod=Electronic check & StreamingTV=Yes,Churn=Yes,3,0.1720183486238532,0.052296624239070284,3.2892820736857433
+StreamingMovies=Yes & addon_bin=1-2,Churn=Yes,2,0.16743119266055045,0.0509131156613171,3.2885670123653767
+MultipleLines=Yes & Partner=No & PaymentMethod=Electronic check,Churn=Yes,3,0.16819571865443425,0.05118981737686774,3.2857260930655428
+OnlineBackup=No & OnlineSecurity=No & mc_bin=high,Churn=Yes,3,0.21636085626911314,0.06585500830105147,3.2854123300696423
+OnlineSecurity=No & TechSupport=No & mc_bin=high,Churn=Yes,3,0.28440366972477066,0.0866076369673492,3.283817451710291
+DeviceProtection=No & SeniorCitizen=Yes & TechSupport=No,Churn=Yes,3,0.1551987767584098,0.04731599335915883,3.2800490011982046
+OnlineSecurity=No & PaperlessBilling=Yes & auto_pay=No,Churn=Yes,3,0.4831804281345566,0.1474820143884892,3.2761990005221153
+Contract=Month-to-month & OnlineBackup=No & PaperlessBilling=Yes,Churn=Yes,3,0.46559633027522934,0.1422246817930271,3.273667582907936
+Contract=Month-to-month & mc_bin=high,Churn=Yes,2,0.3646788990825688,0.11151079136690648,3.2703462562888426
+Partner=No & TechSupport=No & auto_pay=No,Churn=Yes,3,0.4059633027522936,0.12423907028223576,3.2675977197033164
+OnlineSecurity=No & PaperlessBilling=Yes & SeniorCitizen=Yes,Churn=Yes,3,0.18883792048929662,0.057830658550083014,3.2653600222407557
+Contract=Month-to-month & PaperlessBilling=Yes & StreamingTV=Yes,Churn=Yes,3,0.30504587155963303,0.09352517985611511,3.2616443189837687
+MultipleLines=Yes & addon_bin=1-2 & auto_pay=No,Churn=Yes,3,0.15061162079510704,0.04620918649695628,3.2593436979252504
+OnlineBackup=No & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.095565749235474,0.02933038184836746,3.258251110726444
+Contract=Month-to-month & Partner=No & TechSupport=No,Churn=Yes,3,0.4831804281345566,0.14831211953514112,3.2578620658177004
+OnlineBackup=No & auto_pay=No & tenure_bin=7-12,Churn=Yes,3,0.0856269113149847,0.02628666297731046,3.257427973603734
+OnlineSecurity=No & Partner=No & auto_pay=No,Churn=Yes,3,0.4136085626911315,0.1270060874377421,3.256604238705336
+InternetService=Fiber optic & OnlineBackup=No & PaperlessBilling=Yes,Churn=Yes,3,0.38914373088685017,0.11953514111787493,3.2554755634839734
+OnlineSecurity=No & SeniorCitizen=Yes & StreamingTV=No,Churn=Yes,3,0.10626911314984709,0.0326508024349751,3.254716736640232
+PaperlessBilling=Yes & PaymentMethod=Electronic check & StreamingTV=No,Churn=Yes,3,0.21941896024464833,0.06751521859435529,3.2499185341154058
+Contract=Month-to-month & Dependents=No & OnlineSecurity=No,Churn=Yes,3,0.6238532110091743,0.19258439402324296,3.239375724981546
+PhoneService=Yes & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.10932721712538226,0.033757609297177645,3.2385947761568152
+OnlineBackup=No & PaymentMethod=Electronic check,Churn=Yes,2,0.4120795107033639,0.12728278915329275,3.237511634091211
+OnlineSecurity=No & addon_bin=1-2 & tenure_bin=7-12,Churn=Yes,3,0.06269113149847094,0.01936912008854455,3.236653560506771
+PaperlessBilling=Yes & StreamingTV=Yes & tenure_bin=13-24,Churn=Yes,3,0.06804281345565749,0.021029330381848368,3.235614839851923
+InternetService=Fiber optic & PaperlessBilling=Yes & tenure_bin=13-24,Churn=Yes,3,0.09480122324159021,0.02933038184836746,3.2321851018406322
+Dependents=No & PaperlessBilling=Yes & PaymentMethod=Electronic check,Churn=Yes,3,0.4120795107033639,0.12755949086884338,3.2304888322819028
+OnlineBackup=No & SeniorCitizen=Yes,Churn=Yes,2,0.17966360856269112,0.05561704482567792,3.230369558933163
+Dependents=No & TechSupport=No & auto_pay=No,Churn=Yes,3,0.5198776758409785,0.16104039845047038,3.2282438496379666
+PaymentMethod=Electronic check & TechSupport=No,Churn=Yes,2,0.49923547400611623,0.15467625899280577,3.2276153900860534
+Contract=Month-to-month & PaymentMethod=Electronic check,Churn=Yes,2,0.5374617737003058,0.16657443276148312,3.2265562294898755
+Dependents=No & OnlineSecurity=No & auto_pay=No,Churn=Yes,3,0.5237003058103975,0.16242390702822357,3.224280928788376
+OnlineSecurity=No & auto_pay=No & tenure_bin=7-12,Churn=Yes,3,0.09097859327217125,0.028223574986164915,3.2234964322120283
+MultipleLines=Yes & OnlineSecurity=No & tenure_bin=13-24,Churn=Yes,3,0.06498470948012232,0.020199225235196457,3.217188220015919
+Contract=Month-to-month & Dependents=No & TechSupport=No,Churn=Yes,3,0.6230886850152905,0.1936912008854455,3.2169178680646566
+InternetService=Fiber optic & PaymentMethod=Electronic check,Churn=Yes,2,0.45565749235474007,0.14167127836192583,3.216301127675841
+DeviceProtection=No & Partner=No & SeniorCitizen=Yes,Churn=Yes,3,0.10321100917431193,0.032097399003873824,3.2155567858272702
+OnlineBackup=No & PaperlessBilling=Yes & tenure_bin=7-12,Churn=Yes,3,0.0871559633027523,0.027116768123962368,3.2140984834300697
+OnlineBackup=No & PaperlessBilling=Yes & auto_pay=No,Churn=Yes,3,0.39602446483180426,0.12340896513558385,3.2090412912604047
+Contract=Month-to-month & PaperlessBilling=Yes & auto_pay=No,Churn=Yes,3,0.5237003058103975,0.16325401217487548,3.2078862799979264
+MultipleLines=Yes & StreamingMovies=Yes & tenure_bin=13-24,Churn=Yes,3,0.04434250764525994,0.01383508577753182,3.2050764525993882
+DeviceProtection=No & OnlineSecurity=No & mc_bin=high,Churn=Yes,3,0.18883792048929662,0.058937465412285554,3.2040387072690986
+PaperlessBilling=Yes & SeniorCitizen=Yes & addon_bin=0,Churn=Yes,3,0.0389908256880734,0.012174875484228001,3.202564637197665
+SeniorCitizen=Yes & auto_pay=No,Churn=Yes,2,0.20107033639143732,0.06281128942999446,3.201181478936804
+DeviceProtection=No & OnlineSecurity=No & auto_pay=No,Churn=Yes,3,0.4380733944954128,0.13696734919756504,3.1983782781947916
+StreamingTV=Yes & addon_bin=1-2,Churn=Yes,2,0.1743119266055046,0.05451023796347537,3.197783262701998
+InternetService=Fiber optic & SeniorCitizen=Yes & TechSupport=No,Churn=Yes,3,0.18577981651376146,0.058107360265633644,3.197182175622543
+PaymentMethod=Electronic check & addon_bin=1-2,Churn=Yes,2,0.28211009174311924,0.08826784726065301,3.196068562882862
+Contract=Month-to-month & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.11314984709480122,0.03541781959048146,3.1947152140672785
+Contract=Month-to-month & DeviceProtection=No & StreamingTV=Yes,Churn=Yes,3,0.22706422018348624,0.07111234089651355,3.1930353764323707
+DeviceProtection=No & Partner=No & mc_bin=high,Churn=Yes,3,0.14220183486238533,0.04454897620365246,3.1920337341159044
+addon_bin=3+ & auto_pay=No & tenure_bin=7-12,Churn=Yes,3,0.034403669724770644,0.01079136690647482,3.188073394495413
+DeviceProtection=No & TechSupport=No & mc_bin=high,Churn=Yes,3,0.18425076452599387,0.057830658550083014,3.186039535870535
+DeviceProtection=No & InternetService=Fiber optic & SeniorCitizen=Yes,Churn=Yes,3,0.13914373088685014,0.043718871057000556,3.182692679905547
+InternetService=Fiber optic & OnlineBackup=No & PaymentMethod=Mailed check,Churn=Yes,3,0.052752293577981654,0.016602102933038185,3.1774464831804283
+DeviceProtection=No & auto_pay=No & mc_bin=high,Churn=Yes,3,0.1712538226299694,0.0539568345323741,3.1739041794087663
+PaperlessBilling=Yes & addon_bin=1-2 & auto_pay=No,Churn=Yes,3,0.26299694189602446,0.08301051466519092,3.168236493374108
+addon_bin=1-2 & gender=Male & tenure_bin=7-12,Churn=Yes,3,0.04204892966360856,0.013281682346430549,3.165933995922528
+MultipleLines=Yes & StreamingTV=Yes & tenure_bin=13-24,Churn=Yes,3,0.0481651376146789,0.015218594355285003,3.1648874061718097
+Contract=Month-to-month & OnlineBackup=No & tenure_bin=7-12,Churn=Yes,3,0.10856269113149847,0.03431101272827892,3.1640771431389956
+OnlineSecurity=No & PaymentMethod=Electronic check,Churn=Yes,2,0.49770642201834864,0.1574432761483121,3.1611792779864887
+PaperlessBilling=Yes & PaymentMethod=Electronic check & StreamingMovies=No,Churn=Yes,3,0.22477064220183487,0.07111234089651355,3.160782493842145
+Contract=Month-to-month & Dependents=No & MultipleLines=Yes,Churn=Yes,3,0.3425076452599388,0.10846707249584947,3.1577107907383137
+PhoneService=Yes & addon_bin=3+ & tenure_bin=7-12,Churn=Yes,3,0.04281345565749235,0.013558384061981184,3.1577107907383137
+DeviceProtection=Yes & OnlineBackup=No & tenure_bin=7-12,Churn=Yes,3,0.03058103975535168,0.009684560044272275,3.1577107907383133
+tenure_bin=0-6,Churn=Yes,1,0.4181957186544342,0.13254012174875485,3.155238678950157
+StreamingTV=Yes & TechSupport=No & auto_pay=No,Churn=Yes,3,0.2668195718654434,0.08467072495849474,3.151261218044812
+PaperlessBilling=Yes & PaymentMethod=Electronic check & addon_bin=0,Churn=Yes,3,0.0871559633027523,0.02767017155506364,3.149816513761468
+InternetService=Fiber optic & PaperlessBilling=Yes & TechSupport=No,Churn=Yes,3,0.48700305810397554,0.15467625899280577,3.148531398904772
+Partner=No & SeniorCitizen=Yes & StreamingTV=No,Churn=Yes,3,0.07492354740061162,0.023796347537354733,3.148531398904772
+PaperlessBilling=Yes & SeniorCitizen=Yes & TechSupport=No,Churn=Yes,3,0.18883792048929662,0.0600442722744881,3.144978085936949
+OnlineSecurity=No & PhoneService=Yes & tenure_bin=7-12,Churn=Yes,3,0.10779816513761468,0.03431101272827892,3.1417949097366082
+Dependents=No & InternetService=Fiber optic & OnlineBackup=No,Churn=Yes,3,0.4059633027522936,0.1292197011621472,3.1416517690509402
+DeviceProtection=No & OnlineBackup=No & OnlineSecurity=No,Churn=Yes,3,0.41896024464831805,0.13337022689540676,3.141332622736559
+Contract=Month-to-month & DeviceProtection=No & StreamingMovies=Yes,Churn=Yes,3,0.22018348623853212,0.07028223574986164,3.1328469262443117
+DeviceProtection=No & InternetService=Fiber optic & PaperlessBilling=Yes,Churn=Yes,3,0.3830275229357798,0.1223021582733813,3.131813275769023
+OnlineSecurity=No & PaperlessBilling=Yes & TechSupport=No,Churn=Yes,3,0.5344036697247706,0.17072495849474267,3.1302023701544908
+PaperlessBilling=Yes & PaymentMethod=Electronic check & tenure_bin=13-24,Churn=Yes,3,0.07874617737003058,0.025179856115107913,3.1273481869812145
+StreamingMovies=Yes & TechSupport=No & auto_pay=No,Churn=Yes,3,0.26299694189602446,0.08411732152739347,3.12654917109287
+DeviceProtection=No & OnlineSecurity=No & TechSupport=No,Churn=Yes,3,0.48700305810397554,0.1557830658550083,3.1261617264436365
+Contract=Month-to-month & OnlineSecurity=No & tenure_bin=7-12,Churn=Yes,3,0.11314984709480122,0.03624792473713337,3.121553796951234
+Contract=Month-to-month & Dependents=No & OnlineBackup=No,Churn=Yes,3,0.5282874617737003,0.1693414499169895,3.119658311846655
+InternetService=Fiber optic & TechSupport=No & tenure_bin=13-24,Churn=Yes,3,0.09403669724770643,0.03016048699501937,3.117877283056982
+OnlineSecurity=No & addon_bin=0,Churn=Yes,2,0.18960244648318042,0.06087437742114001,3.1146510981373363
+DeviceProtection=No & addon_bin=0,Churn=Yes,2,0.18960244648318042,0.06087437742114001,3.1146510981373363
+StreamingMovies=No & addon_bin=0,Churn=Yes,2,0.18960244648318042,0.06087437742114001,3.1146510981373363
+TechSupport=No & addon_bin=0,Churn=Yes,2,0.18960244648318042,0.06087437742114001,3.1146510981373363
+OnlineBackup=No & addon_bin=0,Churn=Yes,2,0.18960244648318042,0.06087437742114001,3.1146510981373363
+StreamingTV=No & addon_bin=0,Churn=Yes,2,0.18960244648318042,0.06087437742114001,3.1146510981373363
+Dependents=No & PaymentMethod=Electronic check & mc_bin=high,Churn=Yes,3,0.24617737003058104,0.07913669064748201,3.1107867667500697
+Contract=Month-to-month & StreamingTV=Yes & gender=Female,Churn=Yes,3,0.18501529051987767,0.05949086884338683,3.1099779532038974
+DeviceProtection=No & OnlineBackup=No & auto_pay=No,Churn=Yes,3,0.3837920489296636,0.12340896513558385,3.109920324734987
+InternetService=Fiber optic & PaperlessBilling=Yes & Partner=No,Churn=Yes,3,0.35015290519877673,0.11261759822910902,3.1092201459173934
+Partner=No & SeniorCitizen=Yes & addon_bin=0,Churn=Yes,3,0.034403669724770644,0.011068068622025456,3.108371559633028
+TechSupport=No & gender=Female & tenure_bin=7-12,Churn=Yes,3,0.05504587155963303,0.01770890979524073,3.108371559633028
+Partner=No & PaymentMethod=Electronic check & StreamingMovies=Yes,Churn=Yes,3,0.1651376146788991,0.053126729385722195,3.1083715596330275
+Contract=Month-to-month & PhoneService=Yes & StreamingTV=Yes,Churn=Yes,3,0.33715596330275227,0.10846707249584947,3.1083715596330275
+Contract=Month-to-month & StreamingMovies=Yes & gender=Female,Churn=Yes,3,0.1819571865443425,0.05866076369673492,3.1018550574115746
+Contract=Month-to-month & OnlineSecurity=No & PhoneService=Yes,Churn=Yes,3,0.6551987767584098,0.21140011068068623,3.0993303392734197
+MultipleLines=Yes & TechSupport=No & auto_pay=No,Churn=Yes,3,0.27522935779816515,0.08882125069175428,3.0986881591357287
+PaperlessBilling=Yes & addon_bin=1-2 & tenure_bin=7-12,Churn=Yes,3,0.05657492354740061,0.018262313226342003,3.0979056621258456
+InternetService=Fiber optic & mc_bin=mid,Churn=Yes,2,0.2622324159021407,0.08467072495849474,3.0970848074194
+Contract=Month-to-month & PhoneService=Yes & StreamingMovies=Yes,Churn=Yes,3,0.32951070336391436,0.10653016048699501,3.0931212518368483
+Partner=No & SeniorCitizen=Yes & mc_bin=high,Churn=Yes,3,0.07186544342507645,0.02324294410625346,3.0919251492645987
+InternetService=Fiber optic & PaymentMethod=Mailed check & TechSupport=No,Churn=Yes,3,0.05045871559633028,0.01632540121748755,3.090810138392163
+Contract=Month-to-month & MultipleLines=Yes & Partner=No,Churn=Yes,3,0.2308868501529052,0.07470946319867183,3.090463246120738
+mc_bin=high & tenure_bin=13-24,Churn=Yes,2,0.07951070336391437,0.025733259546209187,3.0898030317977048
+OnlineBackup=No & Partner=No & TechSupport=No,Churn=Yes,3,0.37996941896024466,0.12313226342003321,3.085864000274886
+OnlineSecurity=No & Partner=No & mc_bin=high,Churn=Yes,3,0.20489296636085627,0.06640841173215274,3.085346585117227
+Dependents=No & InternetService=Fiber optic & TechSupport=No,Churn=Yes,3,0.5007645259938838,0.16242390702822357,3.0830715450458195
+Dependents=No & OnlineSecurity=No & TechSupport=No,Churn=Yes,3,0.5756880733944955,0.18677365799667958,3.082276588515121
+PhoneService=Yes & addon_bin=1-2 & tenure_bin=7-12,Churn=Yes,3,0.06651376146788991,0.02158273381294964,3.081804281345566
+TechSupport=No & addon_bin=1-2 & tenure_bin=7-12,Churn=Yes,3,0.06651376146788991,0.02158273381294964,3.081804281345566
+TechSupport=No & auto_pay=No & tenure_bin=7-12,Churn=Yes,3,0.08868501529051988,0.02877697841726619,3.0818042813455655
+Contract=Month-to-month & MultipleLines=Yes & addon_bin=1-2,Churn=Yes,3,0.1926605504587156,0.06253458771444383,3.0808638467159213
+OnlineBackup=No & PaperlessBilling=Yes & TechSupport=No,Churn=Yes,3,0.43119266055045874,0.140011068068622,3.0797041012437907
+OnlineSecurity=No & addon_bin=1-2 & auto_pay=No,Churn=Yes,3,0.2974006116207951,0.09656889872717211,3.0796728091620444
+Contract=Month-to-month & OnlineSecurity=No & gender=Female,Churn=Yes,3,0.35856269113149847,0.11649142224681792,3.078017970900797
+OnlineBackup=No & Partner=No & auto_pay=No,Churn=Yes,3,0.35856269113149847,0.11676812396236856,3.0707240894531647
+Partner=No & PaymentMethod=Electronic check & addon_bin=0,Churn=Yes,3,0.08486238532110092,0.02767017155506364,3.0669266055045874
+Contract=Month-to-month & DeviceProtection=No & OnlineSecurity=No,Churn=Yes,3,0.5290519877675841,0.17266187050359713,3.064092762487258
+DeviceProtection=No & TechSupport=No & auto_pay=No,Churn=Yes,3,0.4441896024464832,0.14499169894853348,3.063551952751127
+MultipleLines=Yes & OnlineBackup=No & auto_pay=No,Churn=Yes,3,0.21865443425076453,0.07138904261206419,3.062857075125051
+Contract=Month-to-month & OnlineBackup=No & Partner=No,Churn=Yes,3,0.42201834862385323,0.13779745434421695,3.0625990199329425
+Contract=Month-to-month & OnlineBackup=No & gender=Female,Churn=Yes,3,0.31269113149847094,0.10210293303818484,3.0625088055161895
+Contract=Month-to-month & DeviceProtection=No & auto_pay=No,Churn=Yes,3,0.48700305810397554,0.15910348644161593,3.060920090413509
+PaperlessBilling=Yes & Partner=No & TechSupport=No,Churn=Yes,3,0.3944954128440367,0.12894299944659657,3.0594558412410917
+SeniorCitizen=Yes & TechSupport=No & gender=Male,Churn=Yes,3,0.11926605504587157,0.03901494189263974,3.0569327867785803
+MultipleLines=Yes & OnlineSecurity=No & SeniorCitizen=Yes,Churn=Yes,3,0.12767584097859327,0.0417819590481461,3.055764829779047
+DeviceProtection=No & SeniorCitizen=Yes & gender=Female,Churn=Yes,3,0.08792048929663608,0.02877697841726619,3.0552370030581035
+Partner=No & PaymentMethod=Electronic check & StreamingMovies=No,Churn=Yes,3,0.2018348623853211,0.0661317100166021,3.0520133584123452
+Dependents=No & SeniorCitizen=Yes & tenure_bin=13-24,Churn=Yes,3,0.040519877675840976,0.013281682346430549,3.0508091233435266
+MultipleLines=Yes & OnlineBackup=No & OnlineSecurity=No,Churn=Yes,3,0.2530581039755352,0.08301051466519092,3.0485066258919473
+OnlineBackup=No & Partner=Yes & tenure_bin=7-12,Churn=Yes,3,0.03287461773700306,0.01079136690647482,3.0463812436289497
+InternetService=Fiber optic & auto_pay=No,Churn=Yes,2,0.518348623853211,0.1701715550636414,3.0460356530170807
+Dependents=No & InternetService=Fiber optic & OnlineSecurity=No,Churn=Yes,3,0.5107033639143731,0.1679579413392363,3.040662202943236
+Dependents=No & OnlineSecurity=No & SeniorCitizen=Yes,Churn=Yes,3,0.20948012232415902,0.06889872717210847,3.0404062734116892
+DeviceProtection=No & SeniorCitizen=Yes & StreamingMovies=Yes,Churn=Yes,3,0.07568807339449542,0.024903154399557276,3.039296636085627
+OnlineBackup=No & OnlineSecurity=No & PaperlessBilling=Yes,Churn=Yes,3,0.43883792048929665,0.1444382955174322,3.0382380165676595
+DeviceProtection=No & PaymentMethod=Electronic check,Churn=Yes,2,0.40519877675840976,0.13337022689540676,3.0381501643255038
+Contract=Month-to-month & DeviceProtection=No & MultipleLines=Yes,Churn=Yes,3,0.26299694189602446,0.0866076369673492,3.0366483962052153
+Dependents=No & SeniorCitizen=Yes & TechSupport=No,Churn=Yes,3,0.21253822629969418,0.070005534034311,3.036020355126857
+OnlineBackup=No & PhoneService=Yes & tenure_bin=7-12,Churn=Yes,3,0.10321100917431193,0.03403431101272828,3.032557619154173
+InternetService=Fiber optic & OnlineSecurity=No & PaperlessBilling=Yes,Churn=Yes,3,0.5007645259938838,0.16519092418372994,3.0314288055978156
+Dependents=No & DeviceProtection=No & InternetService=Fiber optic,Churn=Yes,3,0.39755351681957185,0.13115661317100166,3.0311358856243307
+Dependents=No & DeviceProtection=No & SeniorCitizen=Yes,Churn=Yes,3,0.1643730886850153,0.054233536247924735,3.030838482181864
+Contract=Month-to-month & DeviceProtection=No & OnlineBackup=No,Churn=Yes,3,0.4709480122324159,0.15550636413945768,3.0284806338219767
+Partner=No & SeniorCitizen=Yes & StreamingMovies=No,Churn=Yes,3,0.07874617737003058,0.026009961261759824,3.0275392022903245
+Contract=Month-to-month & OnlineSecurity=No & addon_bin=1-2,Churn=Yes,3,0.36850152905198774,0.12174875484228002,3.0267375590770085
+MultipleLines=Yes & PaperlessBilling=Yes & PaymentMethod=Electronic check,Churn=Yes,3,0.2561162079510703,0.08467072495849474,3.0248495932521835
+StreamingTV=Yes & auto_pay=No & tenure_bin=13-24,Churn=Yes,3,0.06192660550458716,0.020475926950747094,3.024361517480784
+Contract=Month-to-month & PaperlessBilling=Yes & addon_bin=1-2,Churn=Yes,3,0.33103975535168195,0.10957387935805202,3.0211557470731782
+MultipleLines=Yes & PaperlessBilling=Yes & tenure_bin=13-24,Churn=Yes,3,0.07186544342507645,0.023796347537354733,3.0200199132351893
+Dependents=No & Partner=No & PaymentMethod=Electronic check,Churn=Yes,3,0.35397553516819574,0.11732152739346983,3.0171405285326873
+OnlineBackup=No & OnlineSecurity=No & Partner=No,Churn=Yes,3,0.3922018348623853,0.13004980630879912,3.0157817684950223
+Partner=Yes & TechSupport=No & tenure_bin=7-12,Churn=Yes,3,0.03669724770642202,0.012174875484228001,3.014178482068391
+InternetService=Fiber optic & addon_bin=1-2,Churn=Yes,2,0.3180428134556575,0.10570005534034312,3.008918135677346
+PaymentMethod=Electronic check & tenure_bin=7-12,Churn=Yes,2,0.08486238532110092,0.028223574986164915,3.00679078971038
+Contract=Month-to-month & DeviceProtection=No & PaperlessBilling=Yes,Churn=Yes,3,0.47477064220183485,0.15799667957941338,3.004940632079564
+InternetService=Fiber optic & OnlineSecurity=No & StreamingMovies=No,Churn=Yes,3,0.2874617737003058,0.0957387935805202,3.0025631507309396
+InternetService=DSL & mc_bin=high,Churn=No,2,0.03099059214167128,0.0015290519877675841,20.267847260653017
+Contract=One year & addon_bin=0,Churn=No,2,0.07166574432761483,0.0061162079510703364,11.717349197565024
+Contract=Two year,Churn=No,1,0.3231876037631433,0.028287461773700305,11.425118533032203
+PaperlessBilling=No & addon_bin=0 & tenure_bin=13-24,Churn=No,3,0.03597122302158273,0.00382262996941896,9.410071942446043
+Contract=One year & mc_bin=low,Churn=No,2,0.08854454897620365,0.011467889908256881,7.721084670724958
+PaymentMethod=Bank transfer (automatic) & StreamingMovies=No & addon_bin=3+,Churn=No,3,0.03680132816823464,0.005351681957186544,6.876591034864417
+MultipleLines=Yes & mc_bin=low,Churn=No,2,0.06806862202545656,0.011467889908256881,5.935583840619812
+mc_bin=low & tenure_bin=25-48,Churn=No,2,0.08605423353624793,0.01452599388379205,5.924154603442752
+PaperlessBilling=No & Partner=Yes & addon_bin=0,Churn=No,3,0.10320973990038738,0.017584097859327217,5.869493034335074
+InternetService=DSL & PaymentMethod=Credit card (automatic) & StreamingMovies=Yes,Churn=No,3,0.05174322080796901,0.009174311926605505,5.640011068068622
+PhoneService=No & addon_bin=3+ & auto_pay=Yes,Churn=No,3,0.03348090758162701,0.0061162079510703364,5.474128389596015
+Contract=One year & PaperlessBilling=No,Churn=No,2,0.12036524626452684,0.02217125382262997,5.428887659103486
+addon_bin=0 & tenure_bin=25-48,Churn=No,2,0.07304925290536801,0.013761467889908258,5.3082457111234085
+PaymentMethod=Bank transfer (automatic) & StreamingTV=Yes & mc_bin=mid,Churn=No,3,0.03624792473713337,0.006880733944954129,5.268031728463383
+PaymentMethod=Bank transfer (automatic) & StreamingMovies=Yes & mc_bin=mid,Churn=No,3,0.03624792473713337,0.006880733944954129,5.268031728463383
+InternetService=DSL & Partner=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.06032097399003874,0.011467889908256881,5.259988931931377
+PaymentMethod=Bank transfer (automatic) & StreamingTV=No & addon_bin=3+,Churn=No,3,0.039291643608190374,0.00764525993883792,5.139346983951301
+Contract=One year & PaymentMethod=Mailed check,Churn=No,2,0.058937465412285554,0.011467889908256881,5.1393469839513
+Partner=Yes & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.08633093525179857,0.016819571865443424,5.132766514061479
+OnlineSecurity=Yes & Partner=Yes & PaymentMethod=Mailed check,Churn=No,3,0.030713890426120643,0.0061162079510703364,5.021721084670725
+InternetService=DSL & PaymentMethod=Credit card (automatic) & StreamingTV=Yes,Churn=No,3,0.05285002767017156,0.010703363914373088,4.9377025851846
+DeviceProtection=Yes & InternetService=DSL & OnlineBackup=Yes,Churn=No,3,0.10154952960708356,0.020642201834862386,4.919510545409826
+InternetService=DSL & OnlineBackup=Yes & Partner=Yes,Churn=No,3,0.11234089651355839,0.022935779816513763,4.8980630879911455
+InternetService=No,Churn=No,1,0.27670171555063644,0.05657492354740061,4.890889782976115
+Contract=One year & StreamingMovies=No,Churn=No,2,0.08162700608743774,0.016819571865443424,4.853096543744026
+StreamingMovies=Yes & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.070005534034311,0.01452599388379205,4.819328342993621
+Dependents=Yes & InternetService=DSL & StreamingTV=Yes,Churn=No,3,0.0653016048699502,0.013761467889908258,4.7452499538830475
+DeviceProtection=Yes & InternetService=DSL & PaymentMethod=Credit card (automatic),Churn=No,3,0.06115107913669065,0.012996941896024464,4.705035971223022
+Dependents=Yes & InternetService=DSL & OnlineBackup=Yes,Churn=No,3,0.07166574432761483,0.01529051987767584,4.686939679026009
+StreamingMovies=No & addon_bin=3+ & auto_pay=Yes,Churn=No,3,0.07111234089651355,0.01529051987767584,4.650747094631987
+PaperlessBilling=No & StreamingTV=No & addon_bin=3+,Churn=No,3,0.05644714997232983,0.012232415902140673,4.614554510237964
+Dependents=Yes & InternetService=DSL & StreamingMovies=Yes,Churn=No,3,0.06336469286109574,0.013761467889908258,4.604501014572957
+InternetService=DSL & OnlineBackup=Yes & StreamingTV=Yes,Churn=No,3,0.09075816270060874,0.019877675840978593,4.565833723553701
+DeviceProtection=Yes & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.07969009407858328,0.017584097859327217,4.531941002382041
+Contract=One year & MultipleLines=No,Churn=No,2,0.12396236856668512,0.027522935779816515,4.503966057922892
+OnlineSecurity=Yes & StreamingMovies=Yes & mc_bin=mid,Churn=No,3,0.06364139457664637,0.01452599388379205,4.381207584539656
+OnlineBackup=Yes & Partner=Yes & TechSupport=Yes,Churn=No,3,0.13004980630879912,0.02981651376146789,4.361670426972031
+DeviceProtection=Yes & InternetService=DSL & Partner=Yes,Churn=No,3,0.10985058107360265,0.02522935779816514,4.35407757709916
+Contract=One year & tenure_bin=13-24,Churn=No,2,0.03320420586607637,0.00764525993883792,4.343110127282789
+Contract=One year & StreamingTV=No,Churn=No,2,0.07941339236303264,0.01834862385321101,4.328029883785279
+Dependents=Yes & PaymentMethod=Credit card (automatic),Churn=No,2,0.09435528500276702,0.02217125382262997,4.255748716676527
+OnlineBackup=Yes & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.07775318206972884,0.01834862385321101,4.237548422800222
+Partner=Yes & PaymentMethod=Credit card (automatic) & TechSupport=Yes,Churn=No,3,0.06474820143884892,0.01529051987767584,4.23453237410072
+PaperlessBilling=No & Partner=Yes & PaymentMethod=Mailed check,Churn=No,3,0.06779192030990593,0.016055045871559634,4.2224681793027115
+Dependents=Yes & mc_bin=low,Churn=No,2,0.15384615384615385,0.03669724770642202,4.1923076923076925
+InternetService=DSL & Partner=Yes & mc_bin=mid,Churn=No,3,0.1306032097399004,0.03134556574923547,4.166560935116823
+OnlineSecurity=Yes & StreamingTV=Yes & mc_bin=mid,Churn=No,3,0.06032097399003874,0.01452599388379205,4.152622840998457
+DeviceProtection=Yes & Partner=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.07581627006087438,0.01834862385321101,4.131986718317654
+StreamingMovies=Yes & auto_pay=Yes & mc_bin=mid,Churn=No,3,0.07249584947426674,0.017584097859327217,4.122807439666995
+DeviceProtection=Yes & PaperlessBilling=No & TechSupport=Yes,Churn=No,3,0.08190370780298838,0.019877675840978593,4.120386531011877
+Partner=Yes & PaymentMethod=Bank transfer (automatic) & addon_bin=0,Churn=No,3,0.043995572772551186,0.010703363914373088,4.110443513321211
+InternetService=DSL & OnlineBackup=Yes & StreamingMovies=Yes,Churn=No,3,0.08799114554510237,0.021406727828746176,4.110443513321211
+Dependents=Yes & DeviceProtection=Yes & InternetService=DSL,Churn=No,3,0.06889872717210847,0.016819571865443424,4.09634250641445
+OnlineSecurity=Yes & PaymentMethod=Mailed check & addon_bin=3+,Churn=No,3,0.037354731599335916,0.009174311926605505,4.071665744327615
+InternetService=DSL & OnlineBackup=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.055893746541228556,0.013761467889908258,4.061612248662608
+InternetService=DSL & OnlineBackup=Yes & PhoneService=Yes,Churn=No,3,0.13945766463752074,0.034403669724770644,4.053569452130603
+MultipleLines=No & addon_bin=0 & tenure_bin=13-24,Churn=No,3,0.04316546762589928,0.010703363914373088,4.0328879753340185
+OnlineBackup=Yes & PaymentMethod=Bank transfer (automatic) & mc_bin=mid,Churn=No,3,0.04620918649695628,0.011467889908256881,4.029441062534588
+Contract=One year & mc_bin=mid,Churn=No,2,0.08301051466519092,0.020642201834862386,4.021398266002582
+OnlineBackup=Yes & PaperlessBilling=No & TechSupport=Yes,Churn=No,3,0.07360265633646929,0.01834862385321101,4.011344770337576
+PaperlessBilling=No & Partner=No & tenure_bin=13-24,Churn=No,3,0.03680132816823464,0.009174311926605505,4.011344770337576
+PaymentMethod=Credit card (automatic) & mc_bin=low,Churn=No,2,0.08577753182069729,0.021406727828746176,4.007036129338288
+OnlineBackup=Yes & StreamingTV=Yes & mc_bin=mid,Churn=No,3,0.06032097399003874,0.01529051987767584,3.9449916989485336
+StreamingTV=Yes & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.06917542888765911,0.017584097859327217,3.933976564567744
+OnlineSecurity=Yes & PhoneService=No & addon_bin=3+,Churn=No,3,0.03597122302158273,0.009174311926605505,3.9208633093525176
+OnlineSecurity=Yes & PaperlessBilling=No & PaymentMethod=Mailed check,Churn=No,3,0.032927504150525734,0.008409785932721712,3.915379584444333
+InternetService=DSL & PaymentMethod=Bank transfer (automatic),Churn=No,2,0.09850581073602656,0.02522935779816514,3.9044121346279614
+Dependents=Yes & StreamingTV=No & addon_bin=3+,Churn=No,3,0.04150525733259546,0.010703363914373088,3.8777768993596333
+Contract=One year & addon_bin=1-2,Churn=No,2,0.04731599335915883,0.012232415902140673,3.868082457111234
+DeviceProtection=Yes & PaymentMethod=Credit card (automatic) & TechSupport=Yes,Churn=No,3,0.07083563918096292,0.01834862385321101,3.860542335362479
+Partner=Yes & PaymentMethod=Mailed check & addon_bin=0,Churn=No,3,0.058937465412285554,0.01529051987767584,3.8545102379634755
+InternetService=DSL & Partner=Yes & PhoneService=Yes,Churn=No,3,0.14720531267293857,0.0382262996941896,3.850890979524073
+MultipleLines=Yes & PaperlessBilling=No & PaymentMethod=Mailed check,Churn=No,3,0.03237410071942446,0.008409785932721712,3.849574885546109
+InternetService=DSL & PaperlessBilling=No & StreamingMovies=Yes,Churn=No,3,0.06751521859435529,0.017584097859327217,3.839561127018118
+DeviceProtection=Yes & InternetService=DSL & StreamingTV=Yes,Churn=No,3,0.10542335362479248,0.027522935779816515,3.83038184836746
+Dependents=Yes & PaymentMethod=Bank transfer (automatic) & gender=Female,Churn=No,3,0.049529607083563916,0.012996941896024464,3.8108662391353887
+OnlineSecurity=Yes & Partner=Yes & mc_bin=mid,Churn=No,3,0.0896513558384062,0.023700305810397553,3.7827088205366226
+InternetService=DSL & OnlineBackup=Yes & PaperlessBilling=No,Churn=No,3,0.0835639180962922,0.02217125382262997,3.7690208575844895
+StreamingTV=Yes & auto_pay=Yes & mc_bin=mid,Churn=No,3,0.07194244604316546,0.0191131498470948,3.7640287769784173
+InternetService=DSL & Partner=Yes & StreamingMovies=Yes,Churn=No,3,0.09767570558937465,0.02599388379204893,3.757641850320648
+InternetService=DSL & addon_bin=3+,Churn=No,2,0.21527393469839512,0.05733944954128441,3.7543774211400107
+InternetService=DSL & Partner=Yes & StreamingTV=Yes,Churn=No,3,0.10044272274488102,0.026758409785932722,3.753688038580125
+DeviceProtection=Yes & InternetService=DSL & PaperlessBilling=No,Churn=No,3,0.08605423353624793,0.022935779816513763,3.7519645821804093
+DeviceProtection=Yes & InternetService=DSL & gender=Female,Churn=No,3,0.08882125069175428,0.023700305810397553,3.7476837388649873
+SeniorCitizen=No & addon_bin=0 & tenure_bin=13-24,Churn=No,3,0.051466519092418374,0.013761467889908258,3.7399003873824017
+Contract=One year & PaymentMethod=Bank transfer (automatic),Churn=No,2,0.0683453237410072,0.01834862385321101,3.7248201438848922
+Contract=One year & InternetService=DSL,Churn=No,2,0.0996126175982291,0.026758409785932722,3.7226658233852477
+Contract=One year & Dependents=Yes,Churn=No,2,0.09103486441615938,0.024464831804281346,3.7210500830105144
+OnlineSecurity=Yes & PaymentMethod=Mailed check & mc_bin=mid,Churn=No,3,0.03403431101272828,0.009174311926605505,3.7097399003873823
+OnlineBackup=Yes & Partner=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.07360265633646929,0.019877675840978593,3.7027797880039164
+DeviceProtection=Yes & InternetService=DSL & PhoneService=Yes,Churn=No,3,0.13004980630879912,0.035168195718654434,3.6979379706936792
+PaperlessBilling=No & TechSupport=Yes & addon_bin=3+,Churn=No,3,0.10736026563364692,0.0290519877675841,3.695453353916057
+StreamingTV=No & TechSupport=Yes & addon_bin=3+,Churn=No,3,0.08467072495849474,0.022935779816513763,3.6916436081903705
+Dependents=Yes & OnlineSecurity=Yes,Churn=No,2,0.12396236856668512,0.03363914373088685,3.6850631383005488
+auto_pay=Yes & mc_bin=low,Churn=No,2,0.16823464305478694,0.045871559633027525,3.667515218594355
+InternetService=DSL & PhoneService=Yes & StreamingMovies=Yes,Churn=No,3,0.11732152739346983,0.03211009174311927,3.653727567396632
+OnlineSecurity=Yes & PaymentMethod=Bank transfer (automatic),Churn=No,2,0.10016602102933038,0.027522935779816515,3.639365430732337
+OnlineSecurity=Yes & PaymentMethod=Mailed check & SeniorCitizen=No,Churn=No,3,0.05561704482567792,0.01529051987767584,3.637354731599336
+OnlineSecurity=Yes & TechSupport=Yes,Churn=No,2,0.19175428887659104,0.052752293577981654,3.634994345660595
+InternetService=DSL & TechSupport=Yes,Churn=No,2,0.20005534034311012,0.05504587155963303,3.6343386828998336
+PaperlessBilling=No & PhoneService=Yes & mc_bin=low,Churn=No,3,0.21333702268954066,0.058868501529051986,3.6239587750379116
+addon_bin=3+ & mc_bin=mid,Churn=No,2,0.15993359158826784,0.04434250764525994,3.6067782378871436
+PaperlessBilling=No & Partner=Yes & TechSupport=Yes,Churn=No,3,0.07719977863862756,0.021406727828746176,3.6063325164044593
+StreamingTV=No & addon_bin=3+ & auto_pay=Yes,Churn=No,3,0.0744327614831212,0.020642201834862386,3.605853778515649
+DeviceProtection=Yes & OnlineBackup=Yes & TechSupport=Yes,Churn=No,3,0.12949640287769784,0.035932721712538224,3.603857339660187
+addon_bin=0 & auto_pay=No & tenure_bin=13-24,Churn=No,3,0.035694521306032095,0.009938837920489297,3.59141798986846
+InternetService=DSL & PhoneService=Yes & StreamingTV=Yes,Churn=No,3,0.11787493082457111,0.03287461773700306,3.585590919035791
+PaperlessBilling=No & TechSupport=Yes & gender=Male,Churn=No,3,0.0683453237410072,0.0191131498470948,3.5758273381294967
+StreamingMovies=No & TechSupport=Yes & addon_bin=3+,Churn=No,3,0.08190370780298838,0.022935779816513763,3.571001660210293
+Dependents=Yes & MultipleLines=No & PaymentMethod=Bank transfer (automatic),Churn=No,3,0.04067515218594355,0.011467889908256881,3.5468732706142774
+Dependents=Yes & StreamingMovies=No & addon_bin=3+,Churn=No,3,0.04316546762589928,0.012232415902140673,3.5287769784172665
+StreamingMovies=No & StreamingTV=No & addon_bin=3+,Churn=No,3,0.05118981737686774,0.01452599388379205,3.524014796260158
+Dependents=Yes & Partner=Yes & PaymentMethod=Mailed check,Churn=No,3,0.07249584947426674,0.020642201834862386,3.5120211523089218
+Partner=Yes & PaymentMethod=Mailed check & SeniorCitizen=No,Churn=No,3,0.09933591588267847,0.028287461773700305,3.51165886417685
+Dependents=Yes & addon_bin=0,Churn=No,2,0.13420033204205867,0.0382262996941896,3.510680686220255
+Contract=One year & gender=Female,Churn=No,2,0.12340896513558385,0.035168195718654434,3.5091070955944277
+OnlineSecurity=Yes & Partner=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.06972883231876037,0.019877675840978593,3.5078966412668677
+InternetService=DSL & OnlineBackup=Yes & gender=Female,Churn=No,3,0.09905921416712783,0.028287461773700305,3.5018770846108973
+DeviceProtection=Yes & PaymentMethod=Bank transfer (automatic) & mc_bin=mid,Churn=No,3,0.04012174875484228,0.011467889908256881,3.4986164914222466
+PaymentMethod=Bank transfer (automatic) & TechSupport=Yes,Churn=No,2,0.10154952960708356,0.0290519877675841,3.495441703317508
+PaperlessBilling=No & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.06945213060320973,0.019877675840978593,3.493976416499936
+Dependents=Yes & PaymentMethod=Mailed check & gender=Male,Churn=No,3,0.0478693967902601,0.013761467889908258,3.4785095000922337
+OnlineBackup=Yes & PaymentMethod=Credit card (automatic) & TechSupport=Yes,Churn=No,3,0.06640841173215274,0.0191131498470948,3.4744881018262315
+DeviceProtection=Yes & StreamingMovies=Yes & mc_bin=mid,Churn=No,3,0.07166574432761483,0.020642201834862386,3.471807169648896
+MultipleLines=No & PaymentMethod=Bank transfer (automatic) & tenure_bin=25-48,Churn=No,3,0.03182069728832319,0.009174311926605505,3.4684560044272272
+PaymentMethod=Mailed check & tenure_bin=25-48,Churn=No,2,0.05561704482567792,0.016055045871559634,3.464147363427939
+PaperlessBilling=No & gender=Male & tenure_bin=13-24,Churn=No,3,0.03707802988378528,0.010703363914373088,3.464147363427939
+PhoneService=No & TechSupport=Yes,Churn=No,2,0.047592695074709465,0.013761467889908258,3.4584025087622208
+Dependents=Yes & TechSupport=Yes,Churn=No,2,0.11898173768677366,0.034403669724770644,3.4584025087622208
+PaymentMethod=Credit card (automatic) & StreamingMovies=No & addon_bin=3+,Churn=No,3,0.03431101272827892,0.009938837920489297,3.45221574219914
+DeviceProtection=Yes & OnlineBackup=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.07387935805201992,0.021406727828746176,3.4512214404300736
+DeviceProtection=Yes & InternetService=DSL & StreamingMovies=Yes,Churn=No,3,0.1079136690647482,0.03134556574923547,3.4427092472363574
+Partner=Yes & PaymentMethod=Credit card (automatic) & SeniorCitizen=No,Churn=No,3,0.12866629773104593,0.03746177370030581,3.434602396575675
+Dependents=Yes & InternetService=DSL & mc_bin=mid,Churn=No,3,0.08909795240730492,0.02599388379204893,3.42765063966926
+InternetService=DSL & OnlineSecurity=Yes,Churn=No,2,0.2014388489208633,0.058868501529051986,3.421844342707652
+mc_bin=low & tenure_bin=13-24,Churn=No,2,0.06253458771444383,0.01834862385321101,3.4081350304371885
+DeviceProtection=No & StreamingMovies=No & addon_bin=3+,Churn=No,3,0.03901494189263974,0.011467889908256881,3.402102933038185
+Dependents=Yes & PaymentMethod=Bank transfer (automatic) & addon_bin=3+,Churn=No,3,0.046762589928057555,0.013761467889908258,3.398081534772182
+PaymentMethod=Credit card (automatic) & gender=Male & tenure_bin=25-48,Churn=No,3,0.033757609297177645,0.009938837920489297,3.396534843131412
+DeviceProtection=Yes & StreamingTV=Yes & mc_bin=mid,Churn=No,3,0.070005534034311,0.020642201834862386,3.391379204328844
+Contract=One year & auto_pay=Yes,Churn=No,2,0.13724405091311567,0.040519877675840976,3.3870795961199116
+PaperlessBilling=No & addon_bin=0 & mc_bin=low,Churn=No,3,0.2097399003873824,0.06192660550458716,3.3869109840332863
+PaymentMethod=Credit card (automatic) & StreamingMovies=Yes & mc_bin=mid,Churn=No,3,0.03624792473713337,0.010703363914373088,3.3865918254407466
+MultipleLines=Yes & OnlineSecurity=Yes & mc_bin=mid,Churn=No,3,0.05949086884338683,0.017584097859327217,3.38321984552826
+MultipleLines=Yes & OnlineSecurity=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.05949086884338683,0.017584097859327217,3.38321984552826
+MultipleLines=Yes & StreamingTV=Yes & mc_bin=mid,Churn=No,3,0.0387382401770891,0.011467889908256881,3.3779745434421695
+PaperlessBilling=No & SeniorCitizen=No & tenure_bin=13-24,Churn=No,3,0.06447149972329828,0.0191131498470948,3.3731488655229662
+PaymentMethod=Mailed check & tenure_bin=13-24,Churn=No,2,0.04897620365246264,0.01452599388379205,3.3716249672326914
+OnlineSecurity=Yes & StreamingTV=No & addon_bin=3+,Churn=No,3,0.09020475926950747,0.026758409785932722,3.3710807178433075
+PaymentMethod=Bank transfer (automatic) & mc_bin=low,Churn=No,2,0.08245711123408965,0.024464831804281346,3.3704344216934143
+Dependents=Yes & auto_pay=Yes,Churn=No,2,0.1853901494189264,0.05504587155963303,3.3679210477771626
+OnlineSecurity=Yes & PaperlessBilling=No & mc_bin=mid,Churn=No,3,0.07719977863862756,0.022935779816513763,3.3659103486441615
+OnlineSecurity=Yes & PaymentMethod=Credit card (automatic) & mc_bin=mid,Churn=No,3,0.043718871057000556,0.012996941896024464,3.363781373091572
+InternetService=DSL & PaperlessBilling=No & StreamingTV=Yes,Churn=No,3,0.06419479800774765,0.0191131498470948,3.358671831765357
+PaperlessBilling=No & PaymentMethod=Bank transfer (automatic),Churn=No,2,0.11538461538461539,0.034403669724770644,3.353846153846154
+Contract=One year & tenure_bin=25-48,Churn=No,2,0.08716104039845048,0.02599388379204893,3.3531364953286245
+OnlineSecurity=Yes & PaperlessBilling=No & addon_bin=3+,Churn=No,3,0.10763696734919756,0.03211009174311927,3.352122697446438
+Dependents=Yes & DeviceProtection=Yes & mc_bin=mid,Churn=No,3,0.05118981737686774,0.01529051987767584,3.34781405644715
+PaperlessBilling=No & tenure_bin=25-48,Churn=No,2,0.11510791366906475,0.034403669724770644,3.3458033573141486
+DeviceProtection=Yes & InternetService=DSL & mc_bin=mid,Churn=No,3,0.12257885998893193,0.03669724770642202,3.340273934698395
+Dependents=Yes & InternetService=DSL & gender=Female,Churn=No,3,0.06889872717210847,0.020642201834862386,3.3377605607821437
+Partner=Yes & TechSupport=Yes & addon_bin=3+,Churn=No,3,0.17764250138350857,0.053516819571865444,3.319377025851846
+OnlineSecurity=Yes & PaymentMethod=Credit card (automatic) & SeniorCitizen=No,Churn=No,3,0.08854454897620365,0.026758409785932722,3.3090362874535533
+DeviceProtection=Yes & Partner=Yes & TechSupport=Yes,Churn=No,3,0.13392363032650803,0.040519877675840976,3.305134122020236
+MultipleLines=No & Partner=Yes & TechSupport=Yes,Churn=No,3,0.0630879911455451,0.0191131498470948,3.30076369673492
+MultipleLines=No & PaperlessBilling=No & tenure_bin=13-24,Churn=No,3,0.0478693967902601,0.01452599388379205,3.2954300527189586
+OnlineSecurity=Yes & SeniorCitizen=No & mc_bin=mid,Churn=No,3,0.1436081903707803,0.04357798165137615,3.295430052718958
+Partner=Yes & mc_bin=low,Churn=No,2,0.18123962368566685,0.05504587155963303,3.2925198302896144
+OnlineBackup=Yes & PaymentMethod=Bank transfer (automatic) & addon_bin=3+,Churn=No,3,0.09546209186496957,0.0290519877675841,3.2859056884047417
+Dependents=Yes & MultipleLines=No & tenure_bin=25-48,Churn=No,3,0.04261206419479801,0.012996941896024464,3.278622350987988
+InternetService=DSL & OnlineBackup=Yes & mc_bin=mid,Churn=No,3,0.12783619258439402,0.0389908256880734,3.2786223509879875
+OnlineSecurity=Yes & PaymentMethod=Credit card (automatic) & StreamingTV=Yes,Churn=No,3,0.06253458771444383,0.0191131498470948,3.271809629219701
+Dependents=Yes & InternetService=DSL & Partner=Yes,Churn=No,3,0.10985058107360265,0.03363914373088685,3.2655581828243703
+tenure_bin=49-72,Churn=No,1,0.39402324294410623,0.12079510703363915,3.2619139352588036
+Partner=Yes & SeniorCitizen=No & TechSupport=Yes,Churn=No,3,0.17432208079690095,0.053516819571865444,3.257332595462092
+TechSupport=Yes & mc_bin=mid & tenure_bin=25-48,Churn=No,3,0.03984504703929164,0.012232415902140673,3.2573325954620915
+OnlineBackup=Yes & TechSupport=Yes & addon_bin=3+,Churn=No,3,0.18677365799667958,0.05733944954128441,3.2573325954620915
+PaperlessBilling=No & auto_pay=Yes,Churn=No,2,0.22523519645821805,0.06957186544342507,3.2374465600807607
+DeviceProtection=Yes & auto_pay=Yes & mc_bin=mid,Churn=No,3,0.08411732152739347,0.02599388379204893,3.236042839936196
+TechSupport=Yes & gender=Male & mc_bin=mid,Churn=No,3,0.07415605976757056,0.022935779816513763,3.2332042058660764
+MultipleLines=No & SeniorCitizen=No & tenure_bin=25-48,Churn=No,3,0.1109573879358052,0.034403669724770644,3.225161409334071
+Dependents=Yes & OnlineBackup=Yes & addon_bin=3+,Churn=No,3,0.10597675705589375,0.03287461773700306,3.2236650750955587
+PaperlessBilling=No & StreamingMovies=No & addon_bin=3+,Churn=No,3,0.05174322080796901,0.016055045871559634,3.222863467467784
+OnlineBackup=Yes & Partner=Yes & auto_pay=Yes,Churn=No,3,0.14775871610403984,0.045871559633027525,3.2211400110680684
+PaperlessBilling=No & StreamingTV=No & TechSupport=Yes,Churn=No,3,0.06640841173215274,0.020642201834862386,3.217118612802066
+PaymentMethod=Bank transfer (automatic) & PhoneService=Yes & addon_bin=0,Churn=No,3,0.07111234089651355,0.02217125382262997,3.20741178940137
+OnlineSecurity=Yes & PaymentMethod=Credit card (automatic) & addon_bin=3+,Churn=No,3,0.08826784726065301,0.027522935779816515,3.207065117137059
+Contract=One year & DeviceProtection=No & Partner=No,Churn=No,3,0.03431101272827892,0.010703363914373088,3.2056289034706307
+OnlineSecurity=Yes & StreamingMovies=No & addon_bin=3+,Churn=No,3,0.08577753182069729,0.026758409785932722,3.2056289034706302
+DeviceProtection=Yes & InternetService=DSL & SeniorCitizen=No,Churn=No,3,0.16159380188157166,0.05045871559633028,3.202495346380238
+OnlineSecurity=Yes & gender=Male & mc_bin=mid,Churn=No,3,0.07332595462091865,0.022935779816513763,3.1970116214720528
+PaymentMethod=Credit card (automatic) & SeniorCitizen=No & TechSupport=Yes,Churn=No,3,0.0926950747094632,0.0290519877675841,3.190662045262575
+OnlineSecurity=Yes & auto_pay=Yes,Churn=No,2,0.20226895406751522,0.06345565749235474,3.1875637580760228
+MultipleLines=Yes & PaperlessBilling=No & addon_bin=0,Churn=No,3,0.04620918649695628,0.01452599388379205,3.1811376809483587
+InternetService=DSL & auto_pay=Yes,Churn=No,2,0.1992252351964582,0.06269113149847094,3.177885458987407
+OnlineBackup=Yes & PaperlessBilling=No & mc_bin=mid,Churn=No,3,0.06557830658550083,0.020642201834862386,3.1769046301420403
+MultipleLines=Yes & OnlineSecurity=Yes & PaperlessBilling=No,Churn=No,3,0.06557830658550083,0.020642201834862386,3.1769046301420403
+MultipleLines=No & Partner=Yes & PaymentMethod=Credit card (automatic),Churn=No,3,0.053403431101272825,0.016819571865443424,3.1750767218393117
+OnlineBackup=Yes & SeniorCitizen=No & TechSupport=Yes,Churn=No,3,0.17183176535694522,0.054281345565749234,3.1655767477025964
+OnlineBackup=Yes & TechSupport=Yes & gender=Female,Churn=No,3,0.10154952960708356,0.03211009174311927,3.162542493477745
+PaymentMethod=Credit card (automatic) & TechSupport=Yes & addon_bin=3+,Churn=No,3,0.09186496956281129,0.0290519877675841,3.1620889523199254
+InternetService=DSL & MultipleLines=Yes,Churn=No,2,0.11842833425567238,0.03746177370030581,3.1613114531922344
+MultipleLines=No & Partner=Yes & auto_pay=Yes,Churn=No,3,0.11593801881571665,0.03669724770642202,3.1593110127282786
+PaperlessBilling=No & StreamingMovies=Yes & TechSupport=Yes,Churn=No,3,0.070005534034311,0.02217125382262997,3.157490983340648
+OnlineSecurity=Yes & Partner=Yes & SeniorCitizen=No,Churn=No,3,0.17847260653016048,0.05657492354740061,3.1546239100195934
+PaymentMethod=Credit card (automatic) & addon_bin=0,Churn=No,2,0.0722191477587161,0.022935779816513763,3.148754842280022
+MultipleLines=No & Partner=Yes & PaymentMethod=Bank transfer (automatic),Churn=No,3,0.06253458771444383,0.019877675840978593,3.1459707973266355
+PaperlessBilling=No & Partner=Yes & SeniorCitizen=No,Churn=No,3,0.2210846707249585,0.07033639143730887,3.143247275089627
+Contract=One year & Partner=No & SeniorCitizen=No,Churn=No,3,0.09850581073602656,0.03134556574923547,3.1425756205542132
+InternetService=DSL & MultipleLines=No & Partner=Yes,Churn=No,3,0.07194244604316546,0.022935779816513763,3.136690647482014
+PaperlessBilling=No & SeniorCitizen=No & mc_bin=low,Churn=No,3,0.2349197565024903,0.07492354740061162,3.1354596071965033
+MultipleLines=No & PaperlessBilling=No & mc_bin=low,Churn=No,3,0.1701715550636414,0.054281345565749234,3.134991465116098
+PaperlessBilling=No & PaymentMethod=Mailed check & mc_bin=low,Churn=No,3,0.11981184283342557,0.0382262996941896,3.134277808522413
+Partner=Yes & PaymentMethod=Mailed check & gender=Male,Churn=No,3,0.0478693967902601,0.01529051987767584,3.1306585500830106
+SeniorCitizen=No & TechSupport=Yes & mc_bin=mid,Churn=No,3,0.13641394576646376,0.04357798165137615,3.130341071272537
+InternetService=DSL & tenure_bin=25-48,Churn=No,2,0.09324847814056447,0.02981651376146789,3.127410497637393
+OnlineSecurity=Yes & PaperlessBilling=No & SeniorCitizen=No,Churn=No,3,0.1314333148865523,0.04204892966360856,3.1257231976656437
+PaperlessBilling=No & PaymentMethod=Credit card (automatic),Churn=No,2,0.10985058107360265,0.035168195718654434,3.1235773922667884
+DeviceProtection=No & StreamingTV=No & addon_bin=3+,Churn=No,3,0.03818483674598783,0.012232415902140673,3.121610403984505
+MultipleLines=No & PaymentMethod=Bank transfer (automatic) & addon_bin=3+,Churn=No,3,0.03818483674598783,0.012232415902140673,3.121610403984505
+Partner=Yes & PaymentMethod=Credit card (automatic) & gender=Male,Churn=No,3,0.07858328721638075,0.02522935779816514,3.1147557478492733
+MultipleLines=No & PaperlessBilling=No & Partner=Yes,Churn=No,3,0.12119535141117875,0.0389908256880734,3.1083043067808194
+Contract=One year & PaymentMethod=Credit card (automatic),Churn=No,2,0.06889872717210847,0.02217125382262997,3.107570177279927
+Partner=Yes & PaymentMethod=Credit card (automatic) & mc_bin=mid,Churn=No,3,0.045102379634753734,0.01452599388379205,3.1049427664346254
+OnlineBackup=Yes & OnlineSecurity=Yes,Churn=No,2,0.19452130603209739,0.06269113149847094,3.102852052316871
+DeviceProtection=No & PaymentMethod=Bank transfer (automatic) & addon_bin=3+,Churn=No,3,0.03320420586607637,0.010703363914373088,3.1022215194877067
+PaymentMethod=Bank transfer (automatic) & SeniorCitizen=No & addon_bin=0,Churn=No,3,0.06640841173215274,0.021406727828746176,3.1022215194877067
+InternetService=DSL & OnlineBackup=Yes & SeniorCitizen=No,Churn=No,3,0.16353071389042612,0.052752293577981654,3.099973532879382
+PaymentMethod=Bank transfer (automatic) & addon_bin=0 & gender=Female,Churn=No,3,0.03790813503043719,0.012232415902140673,3.0989900387382403
+PaymentMethod=Credit card (automatic) & StreamingMovies=Yes & TechSupport=Yes,Churn=No,3,0.06862202545655784,0.02217125382262997,3.0950899757647465
+Dependents=Yes & OnlineBackup=Yes & StreamingTV=Yes,Churn=No,3,0.07802988378527947,0.02522935779816514,3.092820848216532
+OnlineBackup=Yes & StreamingMovies=Yes & mc_bin=mid,Churn=No,3,0.05672385168788047,0.01834862385321101,3.091449916989485
+MultipleLines=No & OnlineSecurity=Yes & Partner=Yes,Churn=No,3,0.0661317100166021,0.021406727828746176,3.0892955964898414
+Dependents=Yes & InternetService=DSL & PhoneService=Yes,Churn=No,3,0.10154952960708356,0.03287461773700306,3.088994993629426
+InternetService=DSL & Partner=Yes & SeniorCitizen=No,Churn=No,3,0.1770890979524073,0.05733944954128441,3.0884338682899832
+OnlineBackup=Yes & StreamingMovies=Yes & TechSupport=Yes,Churn=No,3,0.12506917542888765,0.040519877675840976,3.086612857754435
+Dependents=Yes & PaperlessBilling=No,Churn=No,2,0.1793027116768124,0.0581039755351682,3.085894037806192
+Contract=One year & OnlineSecurity=Yes,Churn=No,2,0.09435528500276702,0.03058103975535168,3.085417819590482
+Partner=Yes & TechSupport=Yes & gender=Male,Churn=No,3,0.09905921416712783,0.03211009174311927,3.0849869554905522
+MultipleLines=Yes & PaperlessBilling=No & TechSupport=Yes,Churn=No,3,0.06115107913669065,0.019877675840978593,3.0763696734919757
+PaperlessBilling=No & gender=Female & mc_bin=low,Churn=No,3,0.1223021582733813,0.039755351681957186,3.0763696734919757
+OnlineBackup=Yes & Partner=Yes & mc_bin=mid,Churn=No,3,0.08688433868289984,0.028287461773700305,3.071478783709
+OnlineSecurity=Yes & PhoneService=No & SeniorCitizen=No,Churn=No,3,0.04454897620365246,0.01452599388379205,3.0668453091777588
+OnlineSecurity=Yes & PaymentMethod=Credit card (automatic) & gender=Male,Churn=No,3,0.051466519092418374,0.016819571865443424,3.05991849876742
+Partner=Yes & StreamingTV=No & TechSupport=Yes,Churn=No,3,0.070005534034311,0.022935779816513763,3.0522412838959596
+addon_bin=0 & auto_pay=Yes,Churn=No,2,0.1444382955174322,0.047400611620795105,3.0471821054322796
+Dependents=Yes & InternetService=DSL & SeniorCitizen=No,Churn=No,3,0.13032650802434975,0.04281345565749235,3.044054865997312
+Contract=One year & DeviceProtection=No & OnlineBackup=No,Churn=No,3,0.034864416159380185,0.011467889908256881,3.040177089097952
+OnlineBackup=Yes & auto_pay=Yes & mc_bin=mid,Churn=No,3,0.08826784726065301,0.0290519877675841,3.038272216235109
+StreamingMovies=No & addon_bin=3+ & gender=Male,Churn=No,3,0.06032097399003874,0.019877675840978593,3.0346089991911795
+Partner=Yes & SeniorCitizen=No & auto_pay=Yes,Churn=No,3,0.26425013835085776,0.0871559633027523,3.031922640025631
+TechSupport=Yes & auto_pay=Yes,Churn=No,2,0.20614277808522413,0.06804281345565749,3.0296039745558785
+OnlineSecurity=Yes & PaymentMethod=Credit card (automatic) & StreamingMovies=Yes,Churn=No,3,0.06253458771444383,0.020642201834862386,3.029453360388612
+DeviceProtection=Yes & PaymentMethod=Credit card (automatic) & mc_bin=mid,Churn=No,3,0.043995572772551186,0.01452599388379205,3.028747851920892
+Dependents=Yes & Partner=Yes & PaymentMethod=Bank transfer (automatic),Churn=No,3,0.08328721638074156,0.027522935779816515,3.0261021951669433
+Partner=Yes & SeniorCitizen=No & addon_bin=0,Churn=No,3,0.14803541781959048,0.04892966360856269,3.0254738516878805
+Partner=Yes & StreamingMovies=Yes & TechSupport=Yes,Churn=No,3,0.13171001660210294,0.04357798165137615,3.0223982757114145
+OnlineBackup=Yes & PaperlessBilling=No & addon_bin=3+,Churn=No,3,0.10154952960708356,0.03363914373088685,3.01879056195603
+Dependents=Yes & addon_bin=3+ & gender=Female,Churn=No,3,0.07609297177642502,0.02522935779816514,3.016048699501937
+DeviceProtection=Yes & OnlineSecurity=Yes,Churn=No,2,0.19120088544548977,0.06345565749235474,3.013141664610851
+OnlineBackup=Yes & StreamingTV=Yes & TechSupport=Yes,Churn=No,3,0.12645268400664084,0.04204892966360856,3.00727473964884
+InternetService=DSL & PaymentMethod=Credit card (automatic) & gender=Male,Churn=No,3,0.055063641394576646,0.01834862385321101,3.000968456004427

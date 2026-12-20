@@ -1,0 +1,7 @@
+segment,rule,train_confidence_pct,test_customers,top20_customers,pct_of_top20,pct_into_top20,actual_churn_in_top20_pct
+S1,InternetService=Fiber optic & OnlineSecurity=No & tenure_bin=0-6,77.27272727272727,179,178,42.18009478672986,99.4413407821229,74.15730337078652
+S2,PaymentMethod=Electronic check & addon_bin=1-2 & mc_bin=high,63.25757575757576,100,75,17.77251184834123,75.0,62.66666666666667
+S3,Contract=Month-to-month & OnlineBackup=No & SeniorCitizen=Yes,62.12534059945505,155,90,21.32701421800948,58.06451612903226,64.44444444444444
+S4,Partner=No & StreamingTV=Yes & addon_bin=1-2,60.231660231660236,115,70,16.587677725118482,60.86956521739131,71.42857142857143
+S5,StreamingTV=No & addon_bin=0 & auto_pay=No,58.028169014084504,170,115,27.251184834123222,67.64705882352942,63.47826086956522
+S6,InternetService=Fiber optic & PaymentMethod=Electronic check & StreamingMovies=No,56.42570281124498,211,127,30.09478672985782,60.18957345971564,69.29133858267717

@@ -1,0 +1,49 @@
+feature,mean_abs_shap,mean_signed_shap,share_pct
+Contract_Month-to-month,0.66530967,-0.027161269,22.042437
+tenure,0.4689106,-0.15373105,15.5355215
+MonthlyCharges,0.30446604,-0.060875684,10.087293
+OnlineSecurity_No,0.24303351,-0.043665215,8.051966
+TechSupport_No,0.20286614,-0.04932197,6.721177
+InternetService_Fiber optic,0.16284925,-0.03054929,5.395374
+PaymentMethod_Electronic check,0.13107055,-0.032358974,4.3425107
+Contract_Two year,0.12645918,-0.04784777,4.1897306
+MultipleLines_No,0.11774485,-0.0049321693,3.9010155
+PaperlessBilling_No,0.11289961,-0.024059914,3.7404876
+TotalCharges,0.096681006,-0.042797063,3.2031472
+OnlineBackup_No,0.079369046,-0.016166085,2.6295834
+Dependents_No,0.061716486,-0.010926076,2.0447347
+Contract_One year,0.055805795,-0.013531426,1.848907
+StreamingMovies_Yes,0.046058107,-0.007305127,1.5259554
+SeniorCitizen,0.035226785,-0.0026635756,1.1671019
+StreamingTV_Yes,0.027515631,-0.0016437988,0.91162294
+gender_Female,0.011329892,0.00014845935,0.3753717
+n_addon,0.011320697,-0.002516505,0.37506706
+StreamingTV_No,0.009256122,0.002208057,0.30666542
+MultipleLines_Yes,0.0090020755,-0.000944632,0.2982486
+StreamingMovies_No,0.008502841,0.0014459819,0.28170842
+PaymentMethod_Bank transfer (automatic),0.0070670457,0.0014087257,0.23413894
+PhoneService_No,0.0070208274,-0.002839191,0.23260769
+auto_pay_No,0.006576853,-0.0014336465,0.21789832
+InternetService_DSL,0.0033970065,0.00046380944,0.11254654
+Partner_No,0.0026704166,0.00036752655,0.08847382
+DeviceProtection_Yes,0.0016727815,0.00075032254,0.05542108
+PaymentMethod_Credit card (automatic),0.0013336859,-0.00021976483,0.044186473
+TechSupport_Yes,0.00069427333,-0.00038872345,0.023002034
+OnlineBackup_Yes,0.00048587288,-0.00018423308,0.0160975
+gender_Male,0.0,0.0,0.0
+MultipleLines_No phone service,0.0,0.0,0.0
+PhoneService_Yes,0.0,0.0,0.0
+Partner_Yes,0.0,0.0,0.0
+Dependents_Yes,0.0,0.0,0.0
+InternetService_No,0.0,0.0,0.0
+OnlineSecurity_No internet service,0.0,0.0,0.0
+OnlineSecurity_Yes,0.0,0.0,0.0
+OnlineBackup_No internet service,0.0,0.0,0.0
+TechSupport_No internet service,0.0,0.0,0.0
+DeviceProtection_No internet service,0.0,0.0,0.0
+DeviceProtection_No,0.0,0.0,0.0
+StreamingMovies_No internet service,0.0,0.0,0.0
+StreamingTV_No internet service,0.0,0.0,0.0
+PaperlessBilling_Yes,0.0,0.0,0.0
+PaymentMethod_Mailed check,0.0,0.0,0.0
+auto_pay_Yes,0.0,0.0,0.0
