@@ -65,6 +65,7 @@ RULE_COLUMNS = [
     "antecedents",
     "consequent",
     "n_customers",
+    "n_target",
     "support",
     "coverage",
     "confidence",
@@ -178,7 +179,10 @@ def generate_class_rules(
         return pd.DataFrame(columns=RULE_COLUMNS)
 
     if n_rows is not None:
-        rules["n_customers"] = np.rint(rules["support"] * n_rows).astype(int)
+        # n_customers = customers matching the antecedent (group size);
+        # n_target = those of them who also have the target label.
+        rules["n_customers"] = np.rint(rules["coverage"] * n_rows).astype(int)
+        rules["n_target"] = np.rint(rules["support"] * n_rows).astype(int)
     rules["rule"] = rules["antecedents"].apply(format_itemset)
     rules.attrs["base_rate"] = base_rate
     return rules.sort_values(["lift", "support"], ascending=False).reset_index(drop=True)
