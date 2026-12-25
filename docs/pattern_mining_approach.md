@@ -4,7 +4,7 @@
 > **Phụ thuộc:** [`problem_definition.md`](./problem_definition.md) - định nghĩa nhãn, tập phân tích 7.032 khách, tỷ lệ nền 26,58%
 > **Notebook chính:** `notebooks/05_pattern_mining.ipynb` - **Module:** `src/mining.py` (kết hợp `src/features.py`)
 
-Tài liệu này trả lời ba câu hỏi: nhóm sẽ dùng những kỹ thuật khai phá mẫu nào, chạy theo các bước ra sao với tham số nào, và kết quả bàn giao cho ai. Mục 6 có kết quả chạy thử thật trên bộ Telco để nhóm thấy trước đầu ra trông thế nào.
+Tài liệu này trả lời ba câu hỏi: nhóm sẽ dùng những kỹ thuật khai phá mẫu nào, chạy theo các bước ra sao với tham số nào, và kết quả bàn giao cho ai. Mục 6 có kết quả chính thức trên bộ Telco.
 
 ---
 
@@ -155,51 +155,81 @@ churn_rules = rules[
 
 ---
 
-## 6. Kết quả chạy thử
+## 6. Kết quả chính thức
 
-Chạy đúng quy trình B1-B5 với tham số ở mục 4 trên tập train 4.962 khách, kiểm tra trên holdout 2.070 khách.
+Chạy quy trình B1-B5 với tham số ở mục 4 trên phép chia chính thức của `src/features.py`: **4.922 khách train / 2.110 khách test**, stratified 70/30, `random_state=42`. Tỷ lệ churn: 26,57% (train) / 26,59% (test). Nguồn: `notebooks/05_pattern_mining.ipynb`, bảng `reports/tables/mining_funnel.csv`, `rules_churn.csv`, `rules_retention.csv`.
 
-> **Lưu ý đồng bộ với `docs/plan.md`:** Kết quả pilot bên dưới dùng phép chia thử nghiệm cũ (4.962 / 2.070). Khi triển khai chính thức trong repo, bước B1 phải gọi chung hàm chia stratified 70/30 từ `src/features.py` (**4.922 train / 2.110 holdout**, `random_state=42`) để khớp dữ liệu với mô hình dự đoán ở thí nghiệm RQ4.
+> Bản chạy thử trước đây (phép chia ngẫu nhiên 4.962 / 2.070) cho 425 luật và 88% giữ vững trên holdout. Kết quả chính thức dưới đây thay thế bản đó.
 
 ### 6.1 Số lượng luật qua từng bước lọc
 
-| Bước | Số lượng |
-|---|---:|
-| Item sau làm sạch | 51 |
-| Tập phổ biến (support ≥ 3%, ≤ 4 item) | 69.164 |
-| Luật → `Churn=Yes`, confidence ≥ 0,5, lift ≥ 1,5 | 887 |
-| Sau lọc trùng minimum improvement (δ = 0,02) | **425** (giảm hơn một nửa) |
-| Sau kiểm định Fisher + Bonferroni | 425 |
-| Giữ confidence ≥ 0,5 trên holdout (≥ 30 khách khớp) | **376 / 425 (88%)** |
+| Bước | `Churn=Yes` | `Churn=No` |
+|---|---:|---:|
+| Item mô tả khách hàng (không tính 2 item nhãn) | 49 | 49 |
+| Tập phổ biến (support ≥ 3%, ≤ 4 item) | 68.761 | 68.761 |
+| Luật đạt ngưỡng (`Churn=Yes`: conf ≥ 0,5, lift ≥ 1,5 · `Churn=No`: conf ≥ 0,97) | 907 | 265 |
+| Sau lọc trùng minimum improvement (δ = 0,02) | **444** | **19** |
+| Sau kiểm định Fisher + Bonferroni | 444 | 19 |
+| Giữ vững trên test (conf ≥ ngưỡng, ≥ 30 khách khớp) | **331 / 444 (74,5%)** | **10 / 19** |
 
-Nhận xét: kiểm định Fisher không loại thêm luật nào vì ngưỡng support 3% đã đủ lớn để mọi luật có lift ≥ 1,5 đều có ý nghĩa thống kê. Bước lọc trùng và kiểm tra holdout mới là hai bước có tác dụng thật.
+Nhận xét:
+- Lọc trùng loại 51% luật rời bỏ và 93% luật giữ chân. Đây là bước lọc có tác dụng lớn nhất.
+- Kiểm định Fisher không loại thêm luật nào: với support ≥ 3% (mỗi luật có ít nhất khoảng 148 khách rời bỏ), mọi luật có lift ≥ 1,5 đều có ý nghĩa thống kê.
+- **74,5% luật giữ vững, thấp hơn mục tiêu ≥ 80%** (`problem_definition.md` mục 7). Cả 113 luật không giữ vững đều có đủ khách khớp trên test; chúng rơi vì confidence trên test giảm xuống 0,40-0,50, sát ngưỡng 0,5. Các luật này vốn có confidence trên train thấp (trung vị 0,524 so với 0,565 của nhóm giữ vững). Các luật mạnh ở đầu bảng đều giữ vững.
 
-### 6.2 Top 10 luật rời bỏ (xếp theo lift, trên train)
+### 6.2 Top 10 luật rời bỏ giữ vững trên test (xếp theo lift trên train)
 
-| # | Điều kiện | Số khách | Support | Confidence | Lift |
-|---:|---|---:|---:|---:|---:|
-| 1 | Fiber optic + Electronic check + tenure 0-6 | 242 | 4,9% | 76,6% | 2,89 |
-| 2 | Fiber optic + PaperlessBilling + tenure 0-6 | 261 | 5,3% | 76,1% | 2,87 |
-| 3 | Fiber optic + tenure 0-6 | 322 | 6,5% | 74,0% | 2,79 |
-| 4 | PaperlessBilling + Electronic check + tenure 0-6 | 267 | 5,4% | 73,8% | 2,78 |
-| 5 | No OnlineSecurity + Electronic check + tenure 0-6 | 311 | 6,3% | 73,2% | 2,76 |
-| 6 | Electronic check + No TechSupport + tenure 0-6 | 312 | 6,3% | 72,2% | 2,72 |
-| 7 | No OnlineBackup + Electronic check + tenure 0-6 | 275 | 5,5% | 72,2% | 2,72 |
-| 8 | No DeviceProtection + Electronic check + tenure 0-6 | 285 | 5,7% | 71,8% | 2,71 |
-| 9 | No OnlineSecurity + PaperlessBilling + tenure 0-6 | 339 | 6,8% | 70,8% | 2,65 |
-| 10 | PaperlessBilling + No TechSupport + tenure 0-6 | 336 | 6,8% | 70,3% | 2,65 |
+| # | Điều kiện | Số khách trong nhóm (train) | Support | Confidence | Lift | Confidence (test) |
+|---:|---|---:|---:|---:|---:|---:|
+| 1 | Fiber optic + OnlineSecurity=No + tenure 0-6 | 396 | 6,2% | 77,3% | 2,91 | 74,3% |
+| 2 | Fiber optic + PaperlessBilling=Yes + tenure 0-6 | 333 | 5,2% | 77,2% | 2,90 | 76,2% |
+| 3 | Fiber optic + gender=Female + tenure 0-6 | 226 | 3,5% | 77,0% | 2,90 | 73,6% |
+| 4 | Fiber optic + tenure 0-6 | 428 | 6,5% | 74,5% | 2,80 | 73,4% |
+| 5 | OnlineSecurity=No + Electronic check + tenure 0-6 | 424 | 6,2% | 72,2% | 2,72 | 70,8% |
+| 6 | OnlineSecurity=No + PaperlessBilling=Yes + tenure 0-6 | 479 | 7,0% | 71,6% | 2,69 | 70,5% |
+| 7 | PaperlessBilling=Yes + Electronic check + tenure 0-6 | 354 | 5,1% | 71,5% | 2,69 | 77,0% |
+| 8 | PaperlessBilling=Yes + TechSupport=No + tenure 0-6 | 472 | 6,8% | 70,8% | 2,66 | 73,5% |
+| 9 | Electronic check + TechSupport=No + tenure 0-6 | 431 | 6,2% | 70,3% | 2,65 | 72,1% |
+| 10 | OnlineSecurity=No + TechSupport=No + tenure 0-6 | 604 | 8,6% | 70,2% | 2,64 | 65,6% |
 
-**Cách đọc:** 10 luật này thực chất xoay quanh **một lõi** là "khách mới (0-6 tháng) + Fiber optic hoặc Electronic check + thiếu dịch vụ hỗ trợ". Bước B6 cần gom chúng thành một phân khúc thay vì báo cáo 10 luật riêng lẻ. Đây là lý do cần làm thêm subgroup discovery (B7b): nó tự động chọn nhóm con đại diện thay vì liệt kê biến thể.
+**Cách đọc:**
+- Cả 10 luật xoay quanh **một lõi**: khách mới (0-6 tháng) kèm Fiber optic, Electronic check, hóa đơn điện tử hoặc thiếu dịch vụ hỗ trợ. Trong top 30 luật giữ vững, 27 luật chứa `tenure_bin=0-6`.
+- Luật số 3 có `gender=Female` chỉ tốt hơn luật số 4 đúng 2,5 điểm phần trăm, vừa qua ngưỡng δ = 0,02. Đây nhiều khả năng là nhiễu: EDA cho thấy giới tính không liên quan đến churn (Chi-square p = 0,49 ở `02_eda_demographics_churn`), và chỉ 3 / 331 luật giữ vững chứa `gender`.
+- 10 luật top bao phủ 15,1% khách train và 37,2% số khách rời bỏ. 30 luật top bao phủ 22,8% khách và 50,2% số khách rời bỏ.
 
-### 6.3 Luật giữ chân - ví dụ về luật trùng chưa lọc
+### 6.3 Luật giữ chân
 
-| Điều kiện | Support | Confidence | Lift |
-|---|---:|---:|---:|
-| Contract = Two year | 23,7% | 97,1% | 1,32 |
-| Two year + SeniorCitizen = No | 21,6% | 97,2% | 1,32 |
-| Two year + PhoneService = Yes | 21,3% | 97,1% | 1,32 |
+10 luật giữ vững đều thuộc hai nhóm: **khách lâu năm (25-72 tháng) có cước thấp hoặc dùng ít dịch vụ**, và **hợp đồng 1 năm không dùng Internet**. Ví dụ `MultipleLines=No + cước thấp + tenure 25-48` có confidence 99,5%.
 
-Hai luật dưới không thêm thông tin gì so với luật đầu (confidence gần như không đổi). Đây chính là loại luật mà minimum improvement sẽ loại. Kết luận thật chỉ có một: **hợp đồng 2 năm gần như loại bỏ rủi ro rời bỏ** (chỉ 2,8% churn).
+Luật `Contract=Two year → Churn=No` không có trong danh sách vì confidence trên train là 96,9%, ngay dưới ngưỡng 0,97 (trên test là 97,7%). Đây là ví dụ cho thấy ngưỡng cứng có thể loại một mẫu quan trọng. Contrast patterns (B7a) vẫn bắt được mẫu này: `Contract=Two year` xuất hiện trong nhóm ở lại nhiều gấp 11,4 lần nhóm rời bỏ.
+
+### 6.4 Contrast patterns, subgroup discovery và độ nhạy
+
+| Phân tích | Kết quả |
+|---|---|
+| Contrast patterns tối giản (growth rate ≥ 3) | 269 mẫu cho nhóm rời bỏ, 262 mẫu cho nhóm ở lại (`contrast_patterns.csv`) |
+| Subgroup discovery (WRAcc, beam search, độ sâu 3, top 20) | 19 / 20 nhóm chứa `Contract=Month-to-month`; độ phủ 25-55% khách, tỷ lệ churn 43-59% (`subgroups.csv`) |
+| Độ nhạy: tenure chia theo tứ phân vị train (mốc 9 / 29 / 56 tháng) | 27 / 30 luật top ổn định (Jaccard ≥ 0,7). Ba luật không ổn định đều chứa `PaperlessBilling=Yes` (`mining_sensitivity.csv`) |
+
+Subgroup discovery tìm **nhóm rộng, rủi ro vừa** vì WRAcc thưởng cho độ phủ. Luật kết hợp tìm **nhóm hẹp, rủi ro cao**. Hai cách bổ sung cho nhau: nhóm rộng cho chiến dịch đại trà, nhóm hẹp cho chăm sóc ưu tiên.
+
+### 6.5 Phân khúc ứng viên S1-S6
+
+Chọn tối đa 6 luật giữ vững theo lift, hai luật bất kỳ trùng nhau không quá 50% khách của nhóm nhỏ hơn (`mining_segments.csv`, hình `mining_segments.png`).
+
+| Phân khúc | Điều kiện | Số khách (train) | Churn train | Churn test | Tenure TB | Cước TB | Số add-on TB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| S1 | Fiber optic + OnlineSecurity=No + tenure 0-6 | 396 | 77% | 74% | 2,5 | 80,6 | 1,1 |
+| S2 | Electronic check + 1-2 add-on + cước cao | 264 | 63% | 59% | 19,2 | 89,0 | 1,8 |
+| S3 | Month-to-month + OnlineBackup=No + SeniorCitizen | 367 | 62% | 55% | 18,5 | 77,7 | 1,4 |
+| S4 | Partner=No + StreamingTV=Yes + 1-2 add-on | 259 | 60% | 58% | 15,3 | 79,4 | 1,7 |
+| S5 | StreamingTV=No + 0 add-on + không thanh toán tự động | 355 | 58% | 54% | 6,9 | 57,9 | 0,0 |
+| S6 | Fiber optic + Electronic check + StreamingMovies=No | 498 | 56% | 61% | 17,8 | 80,3 | 1,2 |
+
+- Hợp lại, S1-S6 gồm 25,5% khách train, tỷ lệ churn 58,0%, và chứa 55,6% số khách rời bỏ. Trên test: 25,4% khách, churn 55,3%.
+- 90-100% khách mỗi phân khúc dùng hợp đồng Month-to-month.
+- Kết nối với mô hình (`07_shap.ipynb`): 76,8% khách thuộc top 20% rủi ro cao trên test khớp ít nhất một phân khúc S1-S6; riêng S1 có 174 / 179 khách nằm trong top 20%.
+- Đối chiếu với cụm T-M-S: xem `04_tms_cluster.ipynb` và `tms_clusters_profile.csv`.
 
 ---
 
