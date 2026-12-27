@@ -1,0 +1,26 @@
+{
+  "best_model": "xgboost",
+  "imbalance_strategy": "class_weight",
+  "best_params": {
+    "model__subsample": 0.85,
+    "model__n_estimators": 150,
+    "model__min_child_weight": 5,
+    "model__max_depth": 4,
+    "model__learning_rate": 0.05,
+    "model__colsample_bytree": 0.85
+  },
+  "optimal_threshold": 0.47,
+  "cv_pr_auc_mean": 0.6747707243145187,
+  "cv_pr_auc_std": 0.04799491098671979,
+  "test_metrics": {
+    "threshold": 0.47,
+    "pr_auc": 0.6424271460972408,
+    "roc_auc": 0.8378535286407538,
+    "recall": 0.8163992869875223,
+    "precision": 0.49836779107725787,
+    "f1": 0.6189189189189189,
+    "lift_at_20": 2.4866310160427805,
+    "capture_at_20": 0.49732620320855614
+  },
+  "model_path": "models/best_churn_model.joblib"
+}
