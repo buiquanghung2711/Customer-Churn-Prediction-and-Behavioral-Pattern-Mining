@@ -10,12 +10,12 @@ Dự án giải quyết song song **2 mục tiêu**:
 
 ## 1. Thành viên nhóm & Phân công
 
-| Thành viên | Vai trò | Phạm vi phụ trách chính |
-|---|---|---|
-| **Hưng** | Trưởng nhóm & ML Lead | `docs/plan.md`, duyệt PR, `src/config.py`, `src/features.py`, `src/models.py`, `06_models.ipynb`, `07_shap.ipynb`, tổng hợp báo cáo |
-| **Hiếu** | Data & Feature Engineer | `src/data_loader.py`, `01_data_cleaning.ipynb`, `04_tms_cluster.ipynb`, kiểm chứng tái lập |
-| **Hòa** | EDA, Visualization & Slide Lead | `src/viz.py`, `02_eda_demographics_churn.ipynb`, `03_eda_services_contract.ipynb`, chuẩn hóa biểu đồ & Slide |
-| **Kiên** | Pattern Mining & Research Lead | `docs/problem_definition.md`, `docs/pattern_mining_approach.md`, `src/mining.py`, `05_pattern_mining.ipynb` |
+| Thành viên | MSSV | Vai trò | Phạm vi phụ trách chính |
+|---|---|---|---|
+| **Bùi Quang Hưng** | `24022345` | Trưởng nhóm & ML Lead | `docs/plan.md`, duyệt PR, `src/config.py`, `src/models.py`, `06_models.ipynb`, `07_shap.ipynb`, tổng hợp báo cáo |
+| **Lê Huy Hiếu** | `24022327` | Data & Feature Engineer | `src/data_loader.py`, `src/features.py`, `01_data_cleaning.ipynb`, `04_tms_cluster.ipynb`, kiểm chứng tái lập |
+| **Nguyễn Hữu Hòa** | `24022333` | EDA, Visualization & Slide Lead | `src/viz.py`, `02_eda_demographics_churn.ipynb`, `03_eda_services_contract.ipynb`, chuẩn hóa biểu đồ & Slide |
+| **Trần Trung Kiên** | `24022375` | Pattern Mining & Research Lead | `docs/problem_definition.md`, `docs/pattern_mining_approach.md`, `src/mining.py`, `05_pattern_mining.ipynb` |
 
 ---
 
