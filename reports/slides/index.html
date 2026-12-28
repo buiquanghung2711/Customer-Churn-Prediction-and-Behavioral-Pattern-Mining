@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dự đoán Khách hàng Rời bỏ Dịch vụ &amp; Khai phá Mẫu Hành vi (24 Slides)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F8FB;
+    --surface: #FFFFFF;
+    --surface-soft: #F8FBFE;
+    --surface-muted: #EEF4FA;
+    --border: #DCE7F2;
+    --border-strong: #C3D5E6;
+    --text: #0F172A;
+    --text-body: #334155;
+    --text-muted: #64748B;
+    --primary: #0284C7;
+    --primary-dark: #0369A1;
+    --primary-soft: #E0F2FE;
+    --accent: #059669;
+    --accent-soft: #D1FAE5;
+    --danger: #DC2626;
+    --danger-soft: #FEE2E2;
+    --warning: #D97706;
+    --warning-soft: #FEF3C7;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 56px rgba(15, 23, 42, 0.14);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: var(--font-sans);
+    color: var(--text);
+    background:
+      radial-gradient(1200px 600px at 8% -10%, rgba(2, 132, 199, 0.11), transparent 60%),
+      radial-gradient(900px 500px at 95% 110%, rgba(5, 150, 105, 0.09), transparent 55%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Progress bar */
+  .progress-track {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(203, 213, 225, 0.55);
+    z-index: 40;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 4.17%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    transition: width 260ms var(--ease);
+  }
+
+  /* Deck stage */
+  .deck-shell {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 22px 72px;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 1380px;
+    height: calc(100vh - 92px);
+    max-height: 776px;
+    aspect-ratio: 16 / 9;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 24px 30px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px) scale(0.993);
+    transition: opacity 250ms var(--ease), transform 290ms var(--ease), visibility 0s linear 250ms;
+    overflow: hidden;
+  }
+  .slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    transition: opacity 250ms var(--ease), transform 290ms var(--ease), visibility 0s linear 0s;
+    z-index: 2;
+  }
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary) 0%, #38BDF8 55%, var(--accent) 100%);
+  }
+
+  .slide--cover {
+    background:
+      radial-gradient(620px 380px at 92% 18%, rgba(2, 132, 199, 0.12), transparent 65%),
+      radial-gradient(500px 320px at 10% 95%, rgba(5, 150, 105, 0.10), transparent 65%),
+      linear-gradient(155deg, #FFFFFF 0%, #F8FBFE 100%);
+    justify-content: space-between;
+    padding: 36px 44px 30px;
+  }
+
+  /* Header */
+  .slide-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .slide-header-left { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary-dark);
+  }
+  .eyebrow svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .slide-title {
+    margin: 0;
+    font-size: clamp(19px, 1.95vw, 25px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .slide-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid rgba(2, 132, 199, 0.18);
+  }
+  .slide-badge--accent { background: var(--accent-soft); color: #065F46; border-color: rgba(5, 150, 105, 0.22); }
+  .slide-badge--danger { background: var(--danger-soft); color: #991B1B; border-color: rgba(220, 38, 38, 0.22); }
+  .slide-badge--warning { background: var(--warning-soft); color: #92400E; border-color: rgba(217, 119, 6, 0.22); }
+
+  /* Body & layout grids */
+  .slide-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; flex: 1; min-height: 0; }
+  .grid-2-asym { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; flex: 1; min-height: 0; }
+  .grid-2-right-wide { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 12px; flex: 1; min-height: 0; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+  .grid-3-fill { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; flex: 1; min-height: 0; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .col-stack { display: flex; flex-direction: column; gap: 9px; min-height: 0; min-width: 0; }
+
+  /* Cards */
+  .card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 11px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .card--white { background: #FFFFFF; box-shadow: var(--shadow-sm); }
+  .card--primary { background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%); border-color: #BAE6FD; }
+  .card--accent { background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%); border-color: #A7F3D0; }
+  .card--danger { background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 100%); border-color: #FECACA; }
+  .card--warning { background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%); border-color: #FDE68A; }
+
+  .card-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .card-title svg { width: 15px; height: 15px; color: var(--primary); flex-shrink: 0; }
+  .card--accent .card-title svg { color: var(--accent); }
+  .card--danger .card-title svg { color: var(--danger); }
+  .card--warning .card-title svg { color: var(--warning); }
+
+  .card p, .card li { margin: 0; font-size: 12px; line-height: 1.48; color: var(--text-body); }
+  .clean-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+  .clean-list li::marker { color: var(--primary); }
+  .card--danger .clean-list li::marker { color: var(--danger); }
+  .card--accent .clean-list li::marker { color: var(--accent); }
+  .card--warning .clean-list li::marker { color: var(--warning); }
+
+  /* Formulas */
+  .formula-box {
+    background: #F1F5F9;
+    border: 1px solid var(--border-strong);
+    border-left: 3px solid var(--primary);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 11.2px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* KPIs */
+  .kpi {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .kpi-label { font-size: 10.2px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+  .kpi-value { font-family: var(--font-mono); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); line-height: 1.15; }
+  .kpi-value--primary { color: var(--primary-dark); }
+  .kpi-value--accent { color: var(--accent); }
+  .kpi-value--danger { color: var(--danger); }
+  .kpi-value--warning { color: var(--warning); }
+  .kpi-note { font-size: 10.8px; color: var(--text-muted); line-height: 1.3; }
+
+  /* Code & Pills */
+  code, .mono { font-family: var(--font-mono); font-size: 0.89em; }
+  code {
+    background: var(--surface-muted);
+    color: var(--primary-dark);
+    padding: 1px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .pill--sky { background: var(--primary-soft); color: var(--primary-dark); }
+  .pill--green { background: var(--accent-soft); color: #065F46; }
+  .pill--red { background: var(--danger-soft); color: #991B1B; }
+  .pill--amber { background: var(--warning-soft); color: #92400E; }
+  .pill--slate { background: #E2E8F0; color: #334155; }
+
+  /* Tables */
+  .table-wrap { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: #FFFFFF; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.4px; }
+  thead th {
+    background: #F1F5F9;
+    color: #0F172A;
+    font-weight: 700;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+    font-size: 10.6px;
+  }
+  thead th.num, tbody td.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  tbody td { padding: 5px 8px; border-bottom: 1px solid #EDF2F7; color: var(--text-body); vertical-align: middle; line-height: 1.32; }
+  tbody tr:last-child td { border-bottom: 0; }
+  tbody tr.is-highlight { background: #F0F9FF; }
+  tbody tr.is-highlight td { font-weight: 600; color: var(--text); }
+  tbody tr.is-danger-row { background: #FEF2F2; }
+  tbody tr.is-accent-row { background: #ECFDF5; }
+
+  table.table-compact { font-size: 10.6px; }
+  table.table-compact thead th { padding: 4px 6px; font-size: 10px; }
+  table.table-compact tbody td { padding: 3.5px 6px; }
+
+  /* Figures */
+  .fig-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 7px 9px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin: 0;
+  }
+  .fig-card button.zoom-trigger {
+    all: unset;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    border-radius: 7px;
+    position: relative;
+  }
+  .fig-card button.zoom-trigger:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .fig-card img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; transition: transform 180ms var(--ease); }
+  .fig-card button.zoom-trigger:hover img { transform: scale(1.015); }
+  .fig-zoom-hint {
+    position: absolute; top: 5px; right: 5px;
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 3px 7px; border-radius: 999px;
+    background: rgba(15, 23, 42, 0.72); color: #FFFFFF;
+    font-size: 9.8px; font-weight: 600;
+    opacity: 0; transition: opacity 160ms ease; pointer-events: none;
+  }
+  .fig-zoom-hint svg { width: 10px; height: 10px; }
+  .fig-card:hover .fig-zoom-hint,
+  .fig-card button.zoom-trigger:focus-visible .fig-zoom-hint { opacity: 1; }
+  .fig-cap { font-size: 10.6px; color: var(--text-muted); text-align: center; line-height: 1.25; flex-shrink: 0; }
+
+  /* Flow rows */
+  .flow-row { display: flex; align-items: stretch; gap: 6px; }
+  .flow-step {
+    flex: 1;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .flow-step-num { font-family: var(--font-mono); font-size: 9.8px; font-weight: 700; color: var(--primary-dark); letter-spacing: 0.04em; }
+  .flow-step-title { font-size: 12px; font-weight: 700; color: var(--text); }
+  .flow-step-desc { font-size: 10.9px; color: var(--text-body); line-height: 1.35; }
+  .flow-arrow { display: flex; align-items: center; justify-content: center; color: var(--primary); flex-shrink: 0; width: 16px; }
+  .flow-arrow svg { width: 15px; height: 15px; }
+
+  /* Takeaway strip */
+  .takeaway {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    background: var(--primary-soft); border: 1px solid rgba(2, 132, 199, 0.22);
+    font-size: 11.7px; color: #0C4A6E; line-height: 1.38; flex-shrink: 0;
+  }
+  .takeaway--accent { background: var(--accent-soft); border-color: rgba(5, 150, 105, 0.24); color: #064E3B; }
+  .takeaway--warning { background: var(--warning-soft); border-color: rgba(217, 119, 6, 0.24); color: #78350F; }
+  .takeaway svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  /* RQ items */
+  .rq-item { display: flex; align-items: flex-start; gap: 9px; padding: 7px 9px; border-radius: var(--radius-sm); background: #FFFFFF; border: 1px solid var(--border); }
+  .rq-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px; background: var(--primary); color: #FFFFFF; flex-shrink: 0; }
+  .rq-tag--m2 { background: var(--accent); }
+  .rq-text { font-size: 11.8px; color: var(--text-body); line-height: 1.4; }
+
+  /* Cover */
+  .cover-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .cover-kicker {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: var(--primary-soft); color: var(--primary-dark);
+    font-size: 12px; font-weight: 700; border: 1px solid rgba(2, 132, 199, 0.22);
+  }
+  .cover-kicker svg { width: 15px; height: 15px; }
+  .cover-course { font-size: 12.5px; font-weight: 600; color: var(--text-muted); }
+  .cover-hero { display: flex; flex-direction: column; gap: 14px; max-width: 1020px; }
+  .cover-title { margin: 0; font-size: clamp(28px, 3.5vw, 46px); font-weight: 800; line-height: 1.14; letter-spacing: -0.03em; color: var(--text); }
+  .cover-title span { background: linear-gradient(90deg, var(--primary-dark) 0%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cover-desc { margin: 0; font-size: 15px; line-height: 1.55; color: var(--text-body); max-width: 860px; }
+  .cover-authors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-top: 14px; border-top: 1px solid var(--border); }
+  .author-card { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .author-name { font-size: 12px; font-weight: 700; color: var(--text); font-style: italic; }
+  .author-role { font-size: 11px; color: var(--text-muted); }
+
+  /* Controls */
+  .controls {
+    position: fixed;
+    bottom: 12px; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 5px;
+    padding: 5px 10px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    z-index: 40;
+    max-width: calc(100vw - 24px);
+  }
+  .section-pill {
+    font-size: 11px; font-weight: 700;
+    color: var(--primary-dark); background: var(--primary-soft);
+    padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap; max-width: 170px;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .ctrl-btn {
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--text); height: 34px; min-width: 34px; padding: 0 10px;
+    border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+    gap: 5px; font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: background 150ms ease, color 150ms ease;
+  }
+  .ctrl-btn:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary-dark); }
+  .ctrl-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .ctrl-btn.is-active { background: var(--primary); color: #FFFFFF; }
+  .ctrl-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .ctrl-divider { width: 1px; height: 20px; background: var(--border-strong); margin: 0 2px; }
+  .slide-counter { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text); min-width: 64px; text-align: center; }
+  .kbd {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+    padding: 1px 4px; border-radius: 4px;
+    background: var(--surface-muted); color: var(--text-muted); border: 1px solid var(--border);
+  }
+  .ctrl-btn.is-active .kbd { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.35); }
+
+  /* Notes Drawer */
+  .notes-drawer {
+    position: fixed; right: 20px; bottom: 64px;
+    width: min(460px, calc(100vw - 40px)); max-height: 290px;
+    background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
+    border: 1px solid var(--border-strong); border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg); padding: 13px 16px;
+    display: flex; flex-direction: column; gap: 8px; z-index: 45;
+    transform: translateY(16px); opacity: 0; visibility: hidden;
+    transition: opacity 200ms ease, transform 220ms var(--ease), visibility 0s linear 200ms;
+  }
+  .notes-drawer.is-open { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity 200ms ease, transform 220ms var(--ease), visibility 0s linear 0s; }
+  .notes-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  .notes-title { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--primary-dark); }
+  .notes-title svg { width: 14px; height: 14px; }
+  .notes-body { font-size: 12.8px; line-height: 1.55; color: var(--text-body); overflow-y: auto; }
+
+  /* Overview & Lightbox modals */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(6px);
+    z-index: 60; display: flex; align-items: center; justify-content: center; padding: 24px;
+    opacity: 0; visibility: hidden; transition: opacity 180ms ease, visibility 0s linear 180ms;
+  }
+  .modal-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity 180ms ease, visibility 0s linear 0s; }
+  .overview-panel {
+    width: min(1240px, 100%); max-height: 88vh; background: var(--surface);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .overview-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 20px; border-bottom: 1px solid var(--border); }
+  .overview-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--text); }
+  .overview-content { padding: 16px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  .ov-group-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary-dark); margin: 0 0 7px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  .ov-group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 9px; }
+  .ov-card {
+    appearance: none; text-align: left; background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 10px 12px; cursor: pointer;
+    display: flex; flex-direction: column; gap: 4px; font-family: var(--font-sans);
+    transition: border-color 150ms ease, background 150ms ease, transform 150ms ease;
+  }
+  .ov-card:hover { border-color: var(--primary); background: var(--primary-soft); transform: translateY(-2px); }
+  .ov-card.is-current { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25); }
+  .ov-num { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--primary-dark); }
+  .ov-title { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.3; }
+
+  .lightbox-panel {
+    max-width: 95vw; max-height: 92vh; background: #FFFFFF; border-radius: var(--radius-md);
+    padding: 13px 16px 12px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 8px;
+  }
+  .lightbox-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .lightbox-caption { font-size: 13px; font-weight: 600; color: var(--text); }
+  .lightbox-img-wrap { display: flex; align-items: center; justify-content: center; overflow: auto; max-height: calc(92vh - 76px); }
+  .lightbox-img-wrap img { max-width: 100%; max-height: calc(92vh - 82px); object-fit: contain; display: block; }
+
+  .icon-close {
+    appearance: none; border: 1px solid var(--border); background: #FFFFFF; color: var(--text);
+    width: 31px; height: 31px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  }
+  .icon-close:hover { background: var(--danger-soft); color: var(--danger); border-color: #FECACA; }
+  .icon-close svg { width: 15px; height: 15px; }
+  /* Presenter identity tokens & badges */
+  :root {
+    --p-hung-bg: #E0F2FE; --p-hung-fg: #0369A1; --p-hung-dot: #0284C7; --p-hung-bd: rgba(2, 132, 199, 0.28);
+    --p-hieu-bg: #FEF3C7; --p-hieu-fg: #92400E; --p-hieu-dot: #D97706; --p-hieu-bd: rgba(217, 119, 6, 0.30);
+    --p-hoa-bg:  #D1FAE5; --p-hoa-fg:  #065F46; --p-hoa-dot:  #059669; --p-hoa-bd:  rgba(5, 150, 105, 0.28);
+    --p-kien-bg: #EDE9FE; --p-kien-fg: #5B21B6; --p-kien-dot: #7C3AED; --p-kien-bd: rgba(124, 58, 237, 0.28);
+  }
+  .header-badges { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; flex-shrink: 0; }
+  .presenter-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0; border: 1px solid transparent;
+  }
+  .presenter-dot { width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+  .presenter-pill--hung { background: var(--p-hung-bg); color: var(--p-hung-fg); border-color: var(--p-hung-bd); }
+  .presenter-pill--hung .presenter-dot { background: var(--p-hung-dot); }
+  .presenter-pill--hieu { background: var(--p-hieu-bg); color: var(--p-hieu-fg); border-color: var(--p-hieu-bd); }
+  .presenter-pill--hieu .presenter-dot { background: var(--p-hieu-dot); }
+  .presenter-pill--hoa  { background: var(--p-hoa-bg);  color: var(--p-hoa-fg);  border-color: var(--p-hoa-bd); }
+  .presenter-pill--hoa  .presenter-dot { background: var(--p-hoa-dot); }
+  .presenter-pill--kien { background: var(--p-kien-bg); color: var(--p-kien-fg); border-color: var(--p-kien-bd); }
+  .presenter-pill--kien .presenter-dot { background: var(--p-kien-dot); }
+
+  /* Interactive cover author cards */
+  button.author-card {
+    appearance: none; text-align: left; font-family: var(--font-sans); cursor: pointer;
+    gap: 5px; padding: 11px 13px; border-top-width: 3px;
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+  }
+  button.author-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .author-card--hung { border-top-color: var(--p-hung-dot); }
+  .author-card--hieu { border-top-color: var(--p-hieu-dot); }
+  .author-card--hoa  { border-top-color: var(--p-hoa-dot); }
+  .author-card--kien { border-top-color: var(--p-kien-dot); }
+  .author-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+  button.author-card .author-name { font-style: normal; font-size: 13px; }
+  button.author-card .author-name em { font-weight: 500; color: var(--text-muted); font-size: 11.5px; }
+  button.author-card .presenter-pill { padding: 2px 7px; font-size: 10px; }
+  .author-slides { font-size: 11px; color: var(--text-body); }
+
+  /* Overview presenter filter bar */
+  .filter-bar {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
+    padding: 10px 20px; background: var(--surface-soft); border-bottom: 1px solid var(--border);
+  }
+  .filter-label { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-right: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .filter-chip {
+    appearance: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border-strong);
+    background: #FFFFFF; color: var(--text-body); font-family: var(--font-sans);
+    font-size: 11.8px; font-weight: 700; cursor: pointer;
+    transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+  }
+  .filter-chip:hover { border-color: var(--primary); color: var(--primary-dark); }
+  .filter-chip.is-active { background: var(--text); color: #FFFFFF; border-color: var(--text); }
+  .filter-chip[data-filter="hung"].is-active { background: var(--p-hung-dot); border-color: var(--p-hung-dot); color: #FFFFFF; }
+  .filter-chip[data-filter="hieu"].is-active { background: var(--p-hieu-dot); border-color: var(--p-hieu-dot); color: #FFFFFF; }
+  .filter-chip[data-filter="hoa"].is-active  { background: var(--p-hoa-dot);  border-color: var(--p-hoa-dot);  color: #FFFFFF; }
+  .filter-chip[data-filter="kien"].is-active { background: var(--p-kien-dot); border-color: var(--p-kien-dot); color: #FFFFFF; }
+  .filter-chip.is-active .presenter-dot { background: #FFFFFF !important; }
+  .ov-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .ov-meta .presenter-pill { padding: 1.5px 6px; font-size: 9.8px; }
+  .ov-card.is-hidden, .ov-group.is-hidden { display: none; }
+
+  .controls .presenter-pill { padding: 4px 10px; font-size: 11px; }
+  @media screen and (max-width: 1024px) { .controls .presenter-pill { display: none; } }
+
+
+  @media screen and (max-width: 1024px) {
+    html, body { overflow: auto; }
+    .deck-shell { padding: 12px 10px 80px; height: auto; min-height: 100vh; }
+    .stage { aspect-ratio: auto; height: auto; max-height: none; }
+    .slide { position: relative; display: none; padding: 18px 16px; overflow: visible; transform: none; }
+    .slide.is-active { display: flex; }
+    .grid-2, .grid-2-asym, .grid-2-right-wide, .grid-3, .grid-3-fill, .grid-4, .grid-5, .cover-authors { grid-template-columns: 1fr; }
+    .flow-row { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); width: auto; height: 16px; }
+    .ctrl-label, .kbd, .section-pill { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+
+  @page { size: 13.333in 7.5in; margin: 0; }
+  @media print {
+    html, body { width: 13.333in; height: auto; overflow: visible; background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .progress-track, .controls, .notes-drawer, .modal-backdrop, .fig-zoom-hint { display: none !important; }
+    .deck-shell { display: block; padding: 0; height: auto; width: auto; }
+    .stage { display: block; width: 13.333in; max-width: none; height: auto; max-height: none; aspect-ratio: auto; }
+    .slide {
+      display: flex !important;
+      position: relative !important; inset: auto !important;
+      width: 13.333in; height: 7.49in;
+      overflow: hidden !important;
+      opacity: 1 !important; visibility: visible !important; transform: none !important;
+      box-shadow: none !important; border: none !important; border-radius: 0 !important;
+      page-break-after: always; break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .cover-title span {
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      color: var(--primary-dark) !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+<div class="sr-only" id="slideAnnouncer" aria-live="polite" aria-atomic="true"></div>
+
+<main class="deck-shell" aria-label="Bộ slide thuyết trình chi tiết 24 trang">
+  <div class="stage" id="deckStage">
+
+    
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide slide--cover is-active" data-presenter-id="hung" data-presenter="Hưng" data-section="Trang bìa" data-title="Dự đoán Khách hàng Rời bỏ &amp; Khai phá Mẫu Hành vi">
+      <div class="cover-top">
+        <span class="cover-kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          BÁO CÁO ĐỒ ÁN &bull; PHÂN TÍCH &amp; KHAI PHÁ DỮ LIỆU
+        </span>
+        <span class="cover-course">Trường ĐH Công nghệ — ĐHQGHN (UET) &bull; Học kỳ I, 2026–2027</span>
+      </div>
+
+      <div class="cover-hero">
+        <h1 class="cover-title">
+          Dự đoán Khách hàng Rời bỏ Dịch vụ &amp; <span>Khai phá Mẫu Hành vi</span> trên Dữ liệu Viễn thông
+        </h1>
+        <p class="cover-desc">
+          Quy trình tích hợp theo khung <strong>CRISP-DM</strong> kết hợp song song
+          <strong>Khai phá hành vi</strong> (phân cụm T-M-S, FP-Growth, Contrast, Subgroup)
+          và <strong>Dự đoán &amp; giải thích</strong> (15 cấu hình mô hình, kiểm chứng đưa luật hành vi làm đặc trưng, TreeSHAP)
+          &mdash; cô lập tuyệt đối chống rò rỉ dữ liệu.
+        </p>
+
+        <div class="grid-4" style="margin-top:4px;">
+          <div class="kpi">
+            <span class="kpi-label">Tập phân tích</span>
+            <span class="kpi-value kpi-value--primary">7.032</span>
+            <span class="kpi-note">Khách hàng (<code>tenure &gt; 0</code>) &bull; 26.58% churn</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Best CV Model (Test)</span>
+            <span class="kpi-value kpi-value--accent">0.6424</span>
+            <span class="kpi-note">XGBoost PR-AUC &bull; ROC-AUC 0.8379</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Hiệu quả chiến dịch</span>
+            <span class="kpi-value kpi-value--primary">2.49x</span>
+            <span class="kpi-note">Lift@20% &bull; Bắt 49.73% tổng lượng rời bỏ</span>
+          </div>
+          <div class="kpi">
+            <span class="kpi-label">Độ phủ hành vi S1–S6</span>
+            <span class="kpi-value kpi-value--danger">76.78%</span>
+            <span class="kpi-note">324/422 KH Top 20% High Risk khớp luật</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-authors">
+        <button type="button" class="author-card author-card--hung" data-filter-presenter="hung" aria-label="Xem các slide của Hưng">
+          <span class="author-name">Bùi Quang Hưng</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022345</span> &bull; Nhóm trưởng &amp; ML Lead</span>
+        </button>
+        <button type="button" class="author-card author-card--hieu" data-filter-presenter="hieu" aria-label="Xem các slide của Hiếu">
+          <span class="author-name">Lê Huy Hiếu</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022327</span> &bull; Data &amp; Feature Engineer</span>
+        </button>
+        <button type="button" class="author-card author-card--hoa" data-filter-presenter="hoa" aria-label="Xem các slide của Hòa">
+          <span class="author-name">Nguyễn Hữu Hòa</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022333</span> &bull; EDA, Visualization &amp; Slide Lead</span>
+        </button>
+        <button type="button" class="author-card author-card--kien" data-filter-presenter="kien" aria-label="Xem các slide của Kiên">
+          <span class="author-name">Trần Trung Kiên</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022375</span> &bull; Pattern Mining &amp; Research Lead</span>
+        </button>
+      </div>
+
+      <template class="speaker-notes">
+        Chào thầy/cô và các bạn. Nhóm gồm 4 thành viên trình bày nối tiếp theo đúng mảng phụ trách: Hưng mở đầu (Slide 1–2), Hiếu trình bày Dữ liệu & T-M-S (Slide 3), Hòa trình bày EDA (Slide 4–7), Hiếu tiếp tục Pipeline chống rò rỉ & Phân cụm (Slide 8–10), Kiên trình bày Cơ sở lý thuyết & Khai phá mẫu M1 (Slide 11–15), và Hưng kết thúc với Mô hình M2, RQ4, TreeSHAP & Ứng dụng kinh doanh (Slide 16–24). Phím tắt: ← → chuyển trang, G mở mục lục có lọc theo người thuyết trình, N xem ghi chú, click ảnh để phóng to.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 2: PROBLEM & RQs ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="1. Tổng quan" data-title="Đặt vấn đề &amp; 5 Câu hỏi Nghiên cứu">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> 1. Đặt vấn đề &amp; Mục tiêu</span>
+          <h2 class="slide-title">Từ dự đoán “ai rời bỏ” đến hiểu rõ “nhóm nào &amp; vì sao”</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3">
+          <div class="card card--danger">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Bối cảnh kinh doanh</h3>
+            <p>Chi phí tìm khách mới cao hơn nhiều so với giữ chân khách hiện hữu. Trên <em>Telco Churn</em>, <strong>26.58%</strong> khách rời bỏ (mất cân bằng <strong>2.77:1</strong>) chỉ trong tháng cuối.</p>
+          </div>
+          <div class="card card--warning">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> 2 Hạn chế phổ biến</h3>
+            <ul class="clean-list">
+              <li>Mô hình “hộp đen” khó chuyển hóa thành kịch bản giữ chân cụ thể.</li>
+              <li>Rò rỉ dữ liệu ở bước tiền xử lý/chọn ngưỡng hoặc dùng Accuracy sai lệch.</li>
+            </ul>
+          </div>
+          <div class="card card--accent">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Giải pháp tích hợp</h3>
+            <ul class="clean-list">
+              <li><strong>Khai phá hành vi:</strong> Tìm mẫu hành vi, luật bền vững, nhóm con &amp; phân cụm T-M-S.</li>
+              <li><strong>Dự đoán &amp; giải thích:</strong> Ước lượng xác suất rời bỏ, kiểm chứng đưa luật làm đặc trưng &amp; giải thích TreeSHAP.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card card--white" style="flex:1; justify-content:center; gap:8px;">
+          <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg> 5 Câu hỏi Nghiên cứu cốt lõi</h3>
+          <div class="grid-2" style="gap:8px; flex:none;">
+            <div class="rq-item"><span class="rq-tag">Câu 1</span><span class="rq-text">Tổ hợp đặc điểm nào gắn với tỷ lệ rời bỏ cao bất thường so với mức nền <strong>26.58%</strong>?</span></div>
+            <div class="rq-item"><span class="rq-tag">Câu 2</span><span class="rq-text">Mẫu nào phân biệt rõ nhóm rời bỏ với nhóm ở lại, và mẫu nào đặc trưng cho giữ chân?</span></div>
+            <div class="rq-item"><span class="rq-tag">Câu 3</span><span class="rq-text">Có những phân khúc hành vi nào theo bộ <strong>T-M-S</strong> và hồ sơ rủi ro từng phân khúc?</span></div>
+            <div class="rq-item"><span class="rq-tag rq-tag--m2">Câu 4</span><span class="rq-text">Đưa luật hành vi làm đặc trưng nhị phân có cải thiện hiệu năng mô hình dự đoán?</span></div>
+          </div>
+          <div class="rq-item"><span class="rq-tag rq-tag--m2">Câu 5</span><span class="rq-text">Mô hình tốt nhất đạt hiệu năng bao nhiêu trên các chỉ số phù hợp với mất cân bằng lớp (<strong>PR-AUC</strong>, <strong>Recall</strong>, <strong>Lift@20%</strong>) và yếu tố nào chi phối theo <strong>TreeSHAP</strong>?</span></div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Nhắc lại nghịch lý Accuracy: một mô hình đoán 100% khách hàng ở lại vẫn đạt ~73.4% độ chính xác nhưng bỏ sót 100% ca rời bỏ. Vì vậy đồ án dùng PR-AUC, Recall và Lift@20% làm thước đo chính, đồng thời phân tách rõ 3 câu hỏi khai phá M1 (RQ1–RQ3) và 2 câu hỏi dự đoán/giải thích M2 (RQ4–RQ5). [Chuyển lượt] Chuyển lời sang Hiếu (Slide 3) để trình bày dữ liệu, làm sạch và bộ đặc trưng T-M-S. [Ý nhấn mạnh] Tiêu chí thành công (chốt trước khi test): PR-AUC vượt Baseline LR (0.6166) • Recall ≥ 75% • Lift@20% ≥ 2.0x • Luật & cụm ổn định trên holdout.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 3: DATA & WINDOWS ==================== -->
+    <section class="slide" data-presenter-id="hieu" data-presenter="Hiếu" data-section="2. Dữ liệu" data-title="Dữ liệu, Cửa sổ Thời gian &amp; Kiến trúc 2 lớp">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg> 2. Dữ liệu &amp; Làm sạch</span>
+          <h2 class="slide-title">Kiến trúc dữ liệu hai lớp &amp; định nghĩa cửa sổ trên dữ liệu cắt ngang</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="flow-row">
+          <div class="flow-step" style="border-top:3px solid #64748B;">
+            <span class="flow-step-num">LỚP 0 &bull; RAW DATA</span>
+            <span class="flow-step-title">7.043 dòng &times; 21 cột</span>
+            <span class="flow-step-desc">0 dòng trùng, 0 <code>customerID</code> trùng. <strong>11</strong> ô <code>TotalCharges</code> rỗng (chuỗi khoảng trắng).</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="flow-step" style="border-top:3px solid var(--primary);">
+            <span class="flow-step-num">LỚP 1 &bull; CLEAN DATA</span>
+            <span class="flow-step-title">7.043 KH (26.54% churn)</span>
+            <span class="flow-step-desc">Ép <code>float</code>, điền tạm <code>MonthlyCharges</code>. Lưu <code>clean_data.csv</code> cho kiểm định &amp; EDA nhân khẩu học.</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="flow-step" style="border-top:3px solid var(--accent);">
+            <span class="flow-step-num">LỚP 2 &bull; ANALYSIS</span>
+            <span class="flow-step-title">7.032 KH (<code>tenure &gt; 0</code>)</span>
+            <span class="flow-step-desc">Loại 11 KH mới (<code>tenure=0, Churn=No</code>). Còn <strong>1.869</strong> rời bỏ (<strong>26.58%</strong>).</span>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+          <div class="flow-step" style="border-top:3px solid var(--warning);">
+            <span class="flow-step-num">CHIA CHUẨN 70/30</span>
+            <span class="flow-step-title">4.922 Train / 2.110 Test</span>
+            <span class="flow-step-desc">Stratified (<code>seed=42</code>): Train <strong>26.57%</strong> vs Test <strong>26.59%</strong> churn.</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card--primary">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Định nghĩa cửa sổ thời gian (Cross-sectional)</h3>
+            <p>Dữ liệu là ảnh chụp trạng thái tại ngày <strong>T<sub>0</sub></strong>, không có nhật ký giao dịch:</p>
+            <ul class="clean-list">
+              <li><strong>Cửa sổ quan sát W<sub>obs</sub> = [T<sub>0</sub> &minus; tenure<sub>i</sub>, T<sub>0</sub>]:</strong> độ dài thay đổi theo từng khách hàng <em>i</em>.</li>
+              <li><strong>Cửa sổ nhãn W<sub>churn</sub> = (T<sub>0</sub> &minus; 1 tháng, T<sub>0</sub>]:</strong> <code>y=1</code> nếu rời bỏ tháng cuối; <code>y=0</code> nếu còn hoạt động (<em>kiểm duyệt phải — right-censored</em>).</li>
+              <li><strong>Hệ quả thiết kế:</strong> Không chia Train/Test theo thời gian; dùng chia phân tầng ngẫu nhiên 70/30 cố định.</li>
+            </ul>
+          </div>
+          <div class="card card--white">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> 6 nhóm cột &amp; Bộ đặc trưng T-M-S (thay RFM)</h3>
+            <div class="grid-3" style="gap:8px; margin-bottom:2px;">
+              <div class="kpi" style="padding:8px 10px;"><span class="kpi-label">T &bull; Tenure</span><span class="kpi-value kpi-value--primary" style="font-size:15px;">tenure</span><span class="kpi-note">1–72 tháng</span></div>
+              <div class="kpi" style="padding:8px 10px;"><span class="kpi-label">M &bull; Monetary</span><span class="kpi-value kpi-value--accent" style="font-size:15px;">Monthly</span><span class="kpi-note">USD / tháng</span></div>
+              <div class="kpi" style="padding:8px 10px;"><span class="kpi-label">S &bull; Services</span><span class="kpi-value kpi-value--warning" style="font-size:15px;">n_addon</span><span class="kpi-note">0–6 dịch vụ</span></div>
+            </div>
+            <ul class="clean-list" style="font-size:11.6px;">
+              <li><strong>6 nhóm biến:</strong> Định danh (loại bỏ), Nhân khẩu học (4), Thâm niên (1), Dịch vụ lõi (3), Add-on (6), Hợp đồng/Thanh toán/Chi phí (5) + Nhãn.</li>
+              <li><strong>Biến dẫn xuất an toàn (tính theo dòng):</strong> <code>n_addon</code> &isin; [0,6] và <code>auto_pay</code> (Yes nếu Bank transfer/Credit card tự động).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        11 bản ghi TotalCharges bị rỗng thực chất đều có tenure=0 (khách mới đăng ký chưa phát sinh hóa đơn đầu tiên) và 100% là Churn=No. Tách thành 2 lớp dữ liệu giúp bảo toàn tính toàn vẹn khi EDA nhân khẩu học (7.043) và tránh nhiễu lịch sử trống khi phân cụm, khai phá luật và huấn luyện mô hình (7.032). [Chuyển lượt] Chuyển lời sang Hòa (Slide 4–7) để đi sâu phân tích khám phá dữ liệu (EDA). [Ý nhấn mạnh] Nguồn chân lý duy nhất: Module src/config.py & src/data_loader.py bảo đảm toàn bộ 7 notebook dùng chung cùng tập 7.032 và phép chia 4.922 / 2.110.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 4: EDA 1/4 TARGET & NUMERICAL ==================== -->
+    <section class="slide" data-presenter-id="hoa" data-presenter="Hòa" data-section="3. EDA" data-title="EDA (1/4): Phân phối Nhãn &amp; Biến số Liên tục">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> 3. Phân tích khám phá (EDA) &bull; 1/4</span>
+          <h2 class="slide-title">Phân phối nhãn mất cân bằng &amp; khác biệt rõ rệt ở 3 biến số</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right-wide" style="flex:1.12;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_distribution.png" data-caption="Phân phối nhãn mục tiêu Churn (Yes/No) trên tập dữ liệu làm sạch">
+              <img src="../figures/churn_distribution.png" alt="Phân phối nhãn Churn">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Tập làm sạch (N = 7.043): <strong>No 73.46%</strong> (5.174 KH) vs <strong>Yes 26.54%</strong> (1.869 KH)</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/numerical_distributions.png" data-caption="Phân phối tổng thể (Histogram + KDE) của tenure, MonthlyCharges và TotalCharges">
+              <img src="../figures/numerical_distributions.png" alt="Phân phối 3 biến số liên tục">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Phân phối tổng thể (Histogram + KDE) của <code>tenure</code>, <code>MonthlyCharges</code> và <code>TotalCharges</code></figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" style="flex-shrink:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Biến số (<code>N = 7.032</code>)</th>
+                <th>Nhóm</th>
+                <th class="num">SL</th>
+                <th class="num">Trung bình</th>
+                <th class="num">Trung vị</th>
+                <th class="num">Độ lệch chuẩn</th>
+                <th class="num">Min &ndash; Max</th>
+                <th>Nhận định chính</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="2"><code>tenure</code> (tháng)</td>
+                <td>No</td>
+                <td class="num">5.163</td>
+                <td class="num">37.65</td>
+                <td class="num">38.00</td>
+                <td class="num">24.08</td>
+                <td class="num">1 &ndash; 72</td>
+                <td rowspan="2">Khách rời bỏ có <strong>trung vị gắn bó chỉ 10 tháng</strong> (bằng ~1/4 nhóm ở lại).</td>
+              </tr>
+              <tr class="is-danger-row">
+                <td><strong>Yes</strong></td>
+                <td class="num">1.869</td>
+                <td class="num"><strong>17.98</strong></td>
+                <td class="num"><strong>10.00</strong></td>
+                <td class="num">19.53</td>
+                <td class="num">1 &ndash; 72</td>
+              </tr>
+              <tr>
+                <td rowspan="2"><code>MonthlyCharges</code> (USD)</td>
+                <td>No</td>
+                <td class="num">5.163</td>
+                <td class="num">61.31</td>
+                <td class="num">64.45</td>
+                <td class="num">31.09</td>
+                <td class="num">18.25 &ndash; 118.75</td>
+                <td rowspan="2">Nhóm rời bỏ trả cước tháng <strong>cao hơn +13.13 USD</strong> (+21.4% trung bình).</td>
+              </tr>
+              <tr class="is-danger-row">
+                <td><strong>Yes</strong></td>
+                <td class="num">1.869</td>
+                <td class="num"><strong>74.44</strong></td>
+                <td class="num"><strong>79.65</strong></td>
+                <td class="num">24.67</td>
+                <td class="num">18.85 &ndash; 118.35</td>
+              </tr>
+              <tr>
+                <td rowspan="2"><code>TotalCharges</code> (USD)</td>
+                <td>No</td>
+                <td class="num">5.163</td>
+                <td class="num">2.555.34</td>
+                <td class="num">1.683.60</td>
+                <td class="num">2.329.46</td>
+                <td class="num">18.80 &ndash; 8.672.45</td>
+                <td rowspan="2">Thấp ở nhóm Churn do <code>tenure</code> ngắn &mdash; bị loại khỏi bước khai phá mẫu để tránh đa cộng tuyến.</td>
+              </tr>
+              <tr class="is-danger-row">
+                <td><strong>Yes</strong></td>
+                <td class="num">1.869</td>
+                <td class="num">1.531.80</td>
+                <td class="num">703.55</td>
+                <td class="num">1.890.82</td>
+                <td class="num">18.85 &ndash; 8.684.80</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Ba biến số liên tục phác họa rõ chân dung khách rời bỏ: mới vào (trung vị 10 tháng so với 38 tháng), đóng cước cao (trung vị 79.65 USD so với 64.45 USD). TotalCharges về bản chất xấp xỉ tích của tenure và MonthlyCharges nên nhóm loại khỏi bài toán khai phá mẫu M1 để tránh sinh luật dư thừa.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 5: EDA 2/4 DEMOGRAPHICS ==================== -->
+    <section class="slide" data-presenter-id="hoa" data-presenter="Hòa" data-section="3. EDA" data-title="EDA (2/4): Nhân khẩu học &amp; Kiểm định Chi-square">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> 3. Phân tích khám phá (EDA) &bull; 2/4</span>
+          <h2 class="slide-title">Kiểm định &chi;&sup2; hiệu chỉnh BH/Holm &amp; tương tác nhân khẩu học</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.1;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_by_demographic_groups.png" data-caption="Tỷ lệ rời bỏ theo các nhóm nhân khẩu học (SeniorCitizen, Partner, Dependents, gender)">
+              <img src="../figures/churn_by_demographic_groups.png" alt="Biểu đồ tỷ lệ rời bỏ theo nhóm nhân khẩu học">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Tổ hợp <code>Senior=1, Partner=No, Dependents=No</code> đạt churn <strong>49.20%</strong> (gấp 3.6&times; gia đình trẻ 13.75%)</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_heatmap_senior_partner.png" data-caption="Heatmap tỷ lệ rời bỏ theo tương tác SeniorCitizen × Partner">
+              <img src="../figures/churn_heatmap_senior_partner.png" alt="Heatmap SeniorCitizen và Partner">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Heatmap tương tác giữa <code>SeniorCitizen</code> và <code>Partner</code> (khách cao tuổi sống độc thân rủi ro nhất)</figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" style="flex-shrink:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>Biến nhân khẩu học</th>
+                <th class="num">Chi-square (&chi;&sup2;)</th>
+                <th class="num">df</th>
+                <th class="num">p-value gốc</th>
+                <th class="num">p<sub>adj</sub> (BH)</th>
+                <th class="num">p<sub>adj</sub> (Holm)</th>
+                <th class="num">Cramér&rsquo;s V</th>
+                <th>Kết luận thống kê</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-highlight">
+                <td><code>Dependents</code></td>
+                <td class="num">189.13</td>
+                <td class="num">1</td>
+                <td class="num">4.92e-43</td>
+                <td class="num">1.97e-42</td>
+                <td class="num">1.97e-42</td>
+                <td class="num"><strong>0.164</strong></td>
+                <td><span class="pill pill--green">Có ý nghĩa</span> &bull; Không người phụ thuộc: 31.28%</td>
+              </tr>
+              <tr>
+                <td><code>SeniorCitizen</code></td>
+                <td class="num">159.43</td>
+                <td class="num">1</td>
+                <td class="num">1.51e-36</td>
+                <td class="num">2.85e-36</td>
+                <td class="num">4.53e-36</td>
+                <td class="num">0.150</td>
+                <td><span class="pill pill--green">Có ý nghĩa</span> &bull; Cao tuổi (Yes): 41.68%</td>
+              </tr>
+              <tr>
+                <td><code>Partner</code></td>
+                <td class="num">158.73</td>
+                <td class="num">1</td>
+                <td class="num">2.14e-36</td>
+                <td class="num">2.85e-36</td>
+                <td class="num">4.53e-36</td>
+                <td class="num">0.150</td>
+                <td><span class="pill pill--green">Có ý nghĩa</span> &bull; Không bạn đời (No): 32.96%</td>
+              </tr>
+              <tr>
+                <td><code>gender</code></td>
+                <td class="num">0.48</td>
+                <td class="num">1</td>
+                <td class="num">0.4866</td>
+                <td class="num">0.4866</td>
+                <td class="num">0.4866</td>
+                <td class="num">0.008</td>
+                <td><span class="pill pill--slate">Không ý nghĩa</span> &bull; Nữ 26.92% &approx; Nam</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Lưu ý phân biệt giữa ý nghĩa thống kê (p-value) và độ mạnh thực tế (Cramér's V). Ở đây 3 biến Dependents, SeniorCitizen, Partner đều có p_adj rất nhỏ sau hiệu chỉnh Benjamini-Hochberg và Holm-Bonferroni, nhưng đơn biến vẫn khá yếu (V ~ 0.15). Ngược lại giới tính gender hoàn toàn không có ý nghĩa (p = 0.4866). Khi kết hợp lại thành nhóm cao tuổi sống một mình, churn vọt lên 49.20%. [Ý nhấn mạnh] Bài học: p-value rất nhỏ do cỡ mẫu lớn (7.043), nhưng Cramér’s V chỉ 0.15–0.16 (liên kết đơn biến yếu) — cần xét tương tác đa thuộc tính và mở rộng sang Hợp đồng / Dịch vụ.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 6: EDA 3/4 CONTRACT, TENURE, PAYMENT ==================== -->
+    <section class="slide" data-presenter-id="hoa" data-presenter="Hòa" data-section="3. EDA" data-title="EDA (3/4): Hợp đồng, Thâm niên &amp; Thanh toán">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> 3. Phân tích khám phá (EDA) &bull; 3/4</span>
+          <h2 class="slide-title">Hợp đồng tháng, 6 tháng đầu &amp; thanh toán thủ công là 3 điểm nóng</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-fill" style="flex:1.15;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_by_contract.png" data-caption="Tỷ lệ rời bỏ theo loại hợp đồng (Contract) — N = 7.032">
+              <img src="../figures/churn_by_contract.png" alt="Tỷ lệ rời bỏ theo hợp đồng">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>Contract:</strong> Month-to-month <strong>42.71%</strong> vs 2 năm chỉ 2.85%</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_by_tenure_group.png" data-caption="Tỷ lệ rời bỏ theo nhóm thâm niên (tenure) — N = 7.032">
+              <img src="../figures/churn_by_tenure_group.png" alt="Tỷ lệ rời bỏ theo thâm niên">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>tenure:</strong> 0–6 tháng <strong>53.33%</strong> vs 49–72 tháng 9.51%</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_by_paymentmethod.png" data-caption="Tỷ lệ rời bỏ theo phương thức thanh toán (PaymentMethod) — N = 7.032">
+              <img src="../figures/churn_by_paymentmethod.png" alt="Tỷ lệ rời bỏ theo phương thức thanh toán">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>Payment:</strong> Electronic check <strong>45.29%</strong> vs Auto CC 15.25%</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-4" style="flex:none;">
+          <div class="kpi" style="border-top:3px solid var(--danger);">
+            <span class="kpi-label">Month-to-month</span>
+            <span class="kpi-value kpi-value--danger">88.55%</span>
+            <span class="kpi-note">Tỷ trọng trong tổng lượng rời bỏ</span>
+          </div>
+          <div class="kpi" style="border-top:3px solid var(--danger);">
+            <span class="kpi-label">PaperlessBilling = Yes</span>
+            <span class="kpi-value kpi-value--danger">33.59%</span>
+            <span class="kpi-note">Chiếm <strong>74.91%</strong> tổng churn (vs No: 16.38%)</span>
+          </div>
+          <div class="kpi" style="border-top:3px solid var(--warning);">
+            <span class="kpi-label">Electronic check</span>
+            <span class="kpi-value kpi-value--warning">57.30%</span>
+            <span class="kpi-note">Đóng góp churn (1.071 / 1.869 ca)</span>
+          </div>
+          <div class="kpi" style="border-top:3px solid var(--accent);">
+            <span class="kpi-label">Auto-Pay (Bank/CC)</span>
+            <span class="kpi-value kpi-value--accent">15–17%</span>
+            <span class="kpi-note">Bank 16.73% &bull; Credit card 15.25%</span>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Ba yếu tố hợp đồng/thanh toán/thâm niên tạo ra tín hiệu mạnh hơn hẳn nhân khẩu học. Hợp đồng tháng chiếm tới 88.55% lượng khách rời bỏ; nhóm 0–6 tháng đầu có hơn một nửa rời bỏ (53.33%); thanh toán bằng Electronic check chiếm 57.30% tổng churn, cao gấp gần 3 lần so với tự động qua thẻ tín dụng (15.25%).
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 7: EDA 4/4 SERVICES ==================== -->
+    <section class="slide" data-presenter-id="hoa" data-presenter="Hòa" data-section="3. EDA" data-title="EDA (4/4): Dịch vụ Lõi &amp; Dịch vụ Cộng thêm">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> 3. Phân tích khám phá (EDA) &bull; 4/4</span>
+          <h2 class="slide-title">Fiber optic rủi ro cao; dịch vụ bảo vệ giữ chân mạnh gấp ~8 lần giải trí</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.15;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/churn_by_internetservice.png" data-caption="Tỷ lệ rời bỏ theo dịch vụ Internet lõi (Fiber optic, DSL, No internet) — N = 7.032">
+              <img src="../figures/churn_by_internetservice.png" alt="Tỷ lệ rời bỏ theo InternetService">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>Fiber optic:</strong> <strong>41.89%</strong> churn (69.40% đóng góp) &bull; DSL: 19.00% &bull; No internet: 7.43%</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/addon_services_churn_comparison.png" data-caption="So sánh tỷ lệ rời bỏ giữa 6 dịch vụ cộng thêm (No vs Yes) — N = 7.032">
+              <img src="../figures/addon_services_churn_comparison.png" alt="So sánh 6 dịch vụ cộng thêm">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Chênh lệch tỷ lệ rời bỏ giữa nhóm <strong>No</strong> và <strong>Yes</strong> ở 6 dịch vụ cộng thêm</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-4" style="flex:none;">
+          <div class="kpi"><span class="kpi-label">OnlineSecurity (Bảo vệ)</span><span class="kpi-value kpi-value--accent">&minus;27.14 đpt</span><span class="kpi-note">No 41.78% vs Yes 14.64%</span></div>
+          <div class="kpi"><span class="kpi-label">TechSupport (Hỗ trợ)</span><span class="kpi-value kpi-value--accent">&minus;26.45 đpt</span><span class="kpi-note">No 41.65% vs Yes 15.20%</span></div>
+          <div class="kpi"><span class="kpi-label">StreamingTV (Giải trí)</span><span class="kpi-value" style="color:var(--text-muted);">&Delta; 3.42 đpt</span><span class="kpi-note">Tác động biên rất thấp</span></div>
+          <div class="kpi"><span class="kpi-label">StreamingMovies (Giải trí)</span><span class="kpi-value" style="color:var(--text-muted);">&Delta; 3.78 đpt</span><span class="kpi-note">Tác động biên rất thấp</span></div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Khách dùng Fiber optic chiếm gần 70% lượng rời bỏ (69.40%, tỷ lệ 41.89%), cao gấp hơn 2 lần DSL (19.00%). Ở nhóm dịch vụ cộng thêm, rõ ràng các gói bảo mật/hỗ trợ (OnlineSecurity, TechSupport) đi kèm mức rời bỏ thấp hơn mạnh mẽ (~26–27 đpt) so với giải trí (~3.5 đpt). [Chuyển lượt] Chuyển lời lại cho Hiếu (Slide 8–10) trình bày kiến trúc pipeline chống rò rỉ và phân cụm T-M-S. [Ý nhấn mạnh] Cảnh báo nhân quả: Fiber optic giá cao hơn DSL và hay đi kèm hợp đồng tháng — cần kiểm chứng hiệu ứng độc lập của từng biến bằng mô hình đa biến & SHAP ở phần M2.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 8: PIPELINE & ANTI-LEAKAGE ==================== -->
+    <section class="slide" data-presenter-id="hieu" data-presenter="Hiếu" data-section="4. Phương pháp" data-title="Pipeline CRISP-DM &amp; 5 Chốt Chống Rò rỉ">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg> 4. Phương pháp đề xuất</span>
+          <h2 class="slide-title">Kiến trúc Pipeline hai nhánh &amp; 5 nguyên tắc chống rò rỉ</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1; gap:14px;">
+          <div class="card card--primary" style="padding:14px 16px; gap:10px;">
+            <h3 class="card-title">Nhánh 1 — Khai phá hành vi (nhóm nào &amp; vì sao?)</h3>
+            <div class="flow-step" style="flex:1; justify-content:center; padding:10px 12px; gap:3px;"><span class="flow-step-num">BƯỚC 1</span><span class="flow-step-title" style="font-size:12.6px;">Phân cụm hành vi T-M-S</span><span class="flow-step-desc" style="font-size:11.8px;">Chia khách hàng thành 4 nhóm rủi ro theo thâm niên, cước tháng và số dịch vụ cộng thêm.</span></div>
+            <div class="flow-step" style="flex:1; justify-content:center; padding:10px 12px; gap:3px;"><span class="flow-step-num">BƯỚC 2</span><span class="flow-step-title" style="font-size:12.6px;">Khai phá &amp; kiểm chứng luật</span><span class="flow-step-desc" style="font-size:11.8px;">Tìm tổ hợp hành vi rủi ro cao, loại luật thừa và kiểm định độc lập trên tập kiểm thử.</span></div>
+            <div class="flow-step" style="flex:1; justify-content:center; padding:10px 12px; gap:3px;"><span class="flow-step-num">BƯỚC 3</span><span class="flow-step-title" style="font-size:12.6px;">Tổng hợp phân khúc hành động</span><span class="flow-step-desc" style="font-size:11.8px;">Rút gọn thành 6 phân khúc cốt lõi (S1–S6) kết hợp mẫu tương phản và nhóm con.</span></div>
+          </div>
+
+          <div class="card card--accent" style="padding:14px 16px; gap:10px;">
+            <h3 class="card-title">Nhánh 2 — Dự đoán &amp; Giải thích (ai sắp rời bỏ?)</h3>
+            <div class="flow-step" style="flex:1; justify-content:center; padding:10px 12px; gap:3px;"><span class="flow-step-num">BƯỚC 1</span><span class="flow-step-title" style="font-size:12.6px;">Đối chứng mô hình &amp; mất cân bằng</span><span class="flow-step-desc" style="font-size:11.8px;">So sánh 5 họ mô hình trên 5-Fold CV với các chiến lược trọng số lớp và SMOTE.</span></div>
+            <div class="flow-step" style="flex:1; justify-content:center; padding:10px 12px; gap:3px;"><span class="flow-step-num">BƯỚC 2</span><span class="flow-step-title" style="font-size:12.6px;">Tối ưu hiệu năng &amp; ngưỡng cắt</span><span class="flow-step-desc" style="font-size:11.8px;">Tinh chỉnh mô hình theo PR-AUC, chọn ngưỡng từ tập huấn luyện để giữ Recall cao.</span></div>
+            <div class="flow-step" style="flex:1; justify-content:center; padding:10px 12px; gap:3px;"><span class="flow-step-num">BƯỚC 3</span><span class="flow-step-title" style="font-size:12.6px;">Giải thích &amp; kết nối phân khúc</span><span class="flow-step-desc" style="font-size:11.8px;">Dùng TreeSHAP làm rõ yếu tố chi phối và ánh xạ Top 20% rủi ro vào S1–S6.</span></div>
+          </div>
+        </div>
+
+        <div class="grid-5" style="flex:none; gap:10px;">
+          <div class="card" style="padding:9px 11px; gap:4px; background:#F8FAFC;"><span class="pill pill--sky" style="align-self:flex-start;">Chốt 1</span><p style="font-size:11.6px; line-height:1.35;">Chuẩn hóa &amp; chia nhóm chỉ học trên Train</p></div>
+          <div class="card" style="padding:9px 11px; gap:4px; background:#F8FAFC;"><span class="pill pill--sky" style="align-self:flex-start;">Chốt 2</span><p style="font-size:11.6px; line-height:1.35;">SMOTE chỉ chạy nội bộ trong từng fold CV</p></div>
+          <div class="card" style="padding:9px 11px; gap:4px; background:#F8FAFC;"><span class="pill pill--sky" style="align-self:flex-start;">Chốt 3</span><p style="font-size:11.6px; line-height:1.35;">Đào luật đặc trưng riêng cho từng fold</p></div>
+          <div class="card" style="padding:9px 11px; gap:4px; background:#F8FAFC;"><span class="pill pill--sky" style="align-self:flex-start;">Chốt 4</span><p style="font-size:11.6px; line-height:1.35;">Chốt mô hình &amp; ngưỡng trước khi mở Test</p></div>
+          <div class="card" style="padding:9px 11px; gap:4px; background:#F8FAFC;"><span class="pill pill--green" style="align-self:flex-start;">Chốt 5</span><p style="font-size:11.6px; line-height:1.35;">Loại biến định danh &amp; biến dư thừa</p></div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Đây là bản thiết kế tổng thể của hệ thống gồm 2 nhánh song song đóng gói thành module Python sạch trong src/ để tái sử dụng trực tiếp giữa các notebook.
+        • Nhánh 1 (04, 05): StandardScaler + K-Means (K=2..6, chọn K*=4) chỉ fit trên Train; rời rạc hóa tenure nghiệp vụ, n_addon (0/1–2/3+), MonthlyCharges tam phân vị Train (50,20 &amp; 84,28 USD) tạo 51 items; phễu FP-Growth (min_support=0.03, max_len=4) → conf/lift → min. improvement (δ=0.02) → Fisher + Bonferroni (α=0.05) → Holdout Test &amp; chọn tham lam 6 phân khúc (overlap ≤ 0.5). Công thức: WRAcc(X→Y) = P(X)·(P(Y|X) − P(Y)) | Growth Rate = supp(X|Y) / supp(X|¬Y).
+        • Nhánh 2 (06, 07): ImbPipeline (Z-score 4 biến số, passthrough SeniorCitizen &amp; rule_*, OneHotEncoder phần còn lại); 5 họ mô hình × 3 chiến lược (none, class_weight, smote nội bộ fold, tắt double-weighting khi dùng SMOTE); RandomizedSearchCV theo PR-AUC; quét ngưỡng OOF t ∈ [0.10, 0.90] (t* = 0,47, max F1 thỏa Recall ≥ 0,75). Công thức: Capture@20% = Churn(Top 20%) / Tổng Churn | Lift@20% = Capture@20% / 0.20.
+        • Năm chốt chống rò rỉ dữ liệu (loại customerID &amp; bỏ TotalCharges khi khai phá luật; chặn nhãn Churn= khi ghép đặc trưng luật) đảm bảo tập kiểm thử 2.110 khách hoàn toàn “vô hình” cho đến bước đánh giá cuối cùng.
+        [Ý nhấn mạnh] Cấu trúc mã nguồn: src/config.py • data_loader.py • viz.py • features.py • mining.py • models.py • Notebooks 01–07 chạy tuần tự không lỗi.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 9: M1 1/6 ELBOW & SCATTER ==================== -->
+    <section class="slide" data-presenter-id="hieu" data-presenter="Hiếu" data-section="5. Khai phá hành vi" data-title="Khai phá (1/6): Chọn số cụm K* &amp; Không gian T-M-S">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 10.4 6.4 17.6"/><path d="M13.6 10.4 17.6 6.4"/></svg> 5. Khai phá hành vi &bull; 1/6</span>
+          <h2 class="slide-title">Lựa chọn K* = 4 qua Elbow/Silhouette trên không gian T-M-S</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.2;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/tms_elbow_silhouette.png" data-caption="Biểu đồ Elbow (Inertia) và hệ số Silhouette để chọn số cụm K* tối ưu">
+              <img src="../figures/tms_elbow_silhouette.png" alt="Biểu đồ Elbow và Silhouette">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Biểu đồ <strong>Elbow (Inertia)</strong> và <strong>Silhouette score</strong> cho <em>K &isin; {2, 3, 4, 5, 6}</em></figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/tms_clusters_scatter.png" data-caption="Biểu đồ phân tán các cụm khách hàng T-M-S trong không gian 3 chiều / chiếu 2D">
+              <img src="../figures/tms_clusters_scatter.png" alt="Biểu đồ phân tán cụm T-M-S">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Phân bố trực quan 4 cụm khách hàng theo <code>tenure</code>, <code>MonthlyCharges</code> và <code>n_addon</code></figcaption>
+          </figure>
+        </div>
+        <div class="grid-3" style="flex:none;">
+          <div class="card card--primary" style="padding:9px 12px;"><h3 class="card-title" style="font-size:12px;">Chuẩn hóa không rò rỉ</h3><p style="font-size:11.4px;"><code>StandardScaler</code> chỉ <code>fit</code> trên 4.922 dòng Train để cả 3 trục (tháng, USD, số dịch vụ) đóng góp đồng đều vào khoảng cách Euclid.</p></div>
+          <div class="card card--accent" style="padding:9px 12px;"><h3 class="card-title" style="font-size:12px;">Vì sao chọn K* = 4?</h3><p style="font-size:11.4px;">Cân bằng tối ưu giữa độ nén (Elbow gãy rõ), độ tách cụm (Silhouette) và khả năng đặt tên nghiệp vụ rõ ràng (Rủi ro cao / Mới / VIP / Trung thành).</p></div>
+          <div class="card card--white" style="padding:9px 12px;"><h3 class="card-title" style="font-size:12px;">Đối chiếu trên Test</h3><p style="font-size:11.4px;">Dùng scaler và tâm cụm đã học từ Train để <code>transform/predict</code> trực tiếp cho 2.110 KH Test nhằm kiểm tra độ bền.</p></div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Trước khi xem bảng hồ sơ cụm, ta kiểm chứng tính hợp lệ của K*=4 qua Elbow và Silhouette trên tập Train (4.922 khách). Biểu đồ phân tán bên phải cho thấy 4 cụm tách biệt rõ rệt theo cả thâm niên lẫn mức cước / số lượng add-on.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 10: M1 2/6 CLUSTER PROFILES ==================== -->
+    <section class="slide" data-presenter-id="hieu" data-presenter="Hiếu" data-section="5. Khai phá hành vi" data-title="Khai phá (2/6): Hồ sơ Chi tiết 4 Cụm T-M-S">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M10.4 10.4 6.4 17.6"/><path d="M13.6 10.4 17.6 6.4"/></svg> 5. Khai phá hành vi &bull; 2/6 (Phân cụm khách hàng)</span>
+          <h2 class="slide-title">Hồ sơ 4 cụm T-M-S: rủi ro tách biệt từ 4.25% đến 47.36%</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <figure class="fig-card" style="flex:1.08;">
+          <button type="button" class="zoom-trigger" data-zoom="../figures/tms_clusters_profile.png" data-caption="Hồ sơ giá trị trung bình T-M-S và tỷ lệ rời bỏ của 4 cụm C1–C4 (N = 7.032)">
+            <img src="../figures/tms_clusters_profile.png" alt="Biểu đồ hồ sơ 4 cụm khách hàng T-M-S">
+            <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+          </button>
+          <figcaption class="fig-cap">Đặc trưng trung bình T-M-S và tỷ lệ rời bỏ Train vs Test của 4 cụm <code>C1–C4</code></figcaption>
+        </figure>
+        <div class="table-wrap" style="flex-shrink:0;">
+          <table class="table-compact">
+            <thead>
+              <tr>
+                <th>Cụm</th>
+                <th>Hồ sơ cụm</th>
+                <th class="num">SL</th>
+                <th class="num">Tỷ lệ</th>
+                <th class="num">T (th)</th>
+                <th class="num">M (USD)</th>
+                <th class="num">S</th>
+                <th class="num">% HĐ tháng</th>
+                <th class="num">% Fiber</th>
+                <th class="num">% AutoPay</th>
+                <th class="num">Train</th>
+                <th class="num">Test</th>
+                <th class="num">Tổng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-danger-row">
+                <td><span class="pill pill--red">C1</span></td>
+                <td><strong>Rủi ro cao</strong> &mdash; Ngắn hạn, cước cao</td>
+                <td class="num">2.382</td><td class="num">33.87%</td><td class="num">15.28</td><td class="num">77.76</td><td class="num">1.84</td>
+                <td class="num"><strong>87.45%</strong></td><td class="num"><strong>73.01%</strong></td><td class="num">30.06%</td>
+                <td class="num">46.92%</td><td class="num">48.35%</td><td class="num"><strong>47.36%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill--amber">C2</span></td>
+                <td><strong>Khách mới</strong> &mdash; Gói cơ bản, cước thấp</td>
+                <td class="num">1.525</td><td class="num">21.69%</td><td class="num">10.22</td><td class="num">29.74</td><td class="num">0.30</td>
+                <td class="num">72.72%</td><td class="num">0.00%</td><td class="num">26.69%</td>
+                <td class="num">24.35%</td><td class="num">24.26%</td><td class="num">24.33%</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill--sky">C3</span></td>
+                <td><strong>Lâu năm giá trị cao</strong> &mdash; Hệ sinh thái</td>
+                <td class="num">2.137</td><td class="num">30.39%</td><td class="num">57.11</td><td class="num">90.61</td><td class="num">4.17</td>
+                <td class="num">24.10%</td><td class="num">61.16%</td><td class="num"><strong>62.10%</strong></td>
+                <td class="num">15.83%</td><td class="num">14.24%</td><td class="num">15.35%</td>
+              </tr>
+              <tr class="is-accent-row">
+                <td><span class="pill pill--green">C4</span></td>
+                <td><strong>Trung thành cơ bản</strong> &mdash; Lâu năm</td>
+                <td class="num">988</td><td class="num">14.05%</td><td class="num">54.61</td><td class="num">31.82</td><td class="num">0.58</td>
+                <td class="num">17.00%</td><td class="num">5.06%</td><td class="num"><strong>62.04%</strong></td>
+                <td class="num">4.49%</td><td class="num">3.70%</td><td class="num"><strong>4.25%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Bảng này lấy trực tiếp từ tms_clusters_profile.csv. Điểm cực kỳ đáng chú ý: C1 và C3 đều có MonthlyCharges cao và dùng Fiber optic nhiều, nhưng yếu tố phân hóa rủi ro nằm ở độ gắn bó (tenure), số dịch vụ add-on, loại hợp đồng Month-to-month (87.45% ở C1 so với 24.10% ở C3) và tỷ lệ AutoPay (30.06% so với 62.10%). [Chuyển lượt] Chuyển lời sang Kiên (Slide 11–15) trình bày cơ sở lý thuyết và kết quả khai phá mẫu hành vi M1. [Ý nhấn mạnh] So sánh C1 vs C3: Cả hai đều đóng cước cao (78 vs 91 USD) nhưng C3 gắn bó 57 tháng, dùng 4.17 add-on và 62.1% AutoPay nên churn chỉ 15.35%; C1 (87.45% Month-to-month, 73.01% Fiber) vọt lên 47.36% (ổn định Train/Test lệch ≤1.6 đpt).
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 11: THEORY FOUNDATIONS ==================== -->
+    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="1. Tổng quan" data-title="Cơ sở Lý thuyết &amp; 3 Trụ cột Phương pháp">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 1. Tổng quan nghiên cứu</span>
+          <h2 class="slide-title">3 Trụ cột phương pháp làm nền tảng cho nghiên cứu</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-fill">
+          <div class="card card--primary" style="padding:18px 20px; gap:12px;">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> 1. Khai phá mẫu hành vi</h3>
+            <p style="font-size:12.2px; font-weight:600; color:var(--primary-dark);">Làm rõ “nhóm khách nào rời bỏ và vì tổ hợp yếu tố gì?”</p>
+            <ul class="clean-list" style="gap:12px; font-size:12.8px; line-height:1.5; margin-top:4px;">
+              <li><strong>Luật kết hợp hướng đích:</strong> Tìm tổ hợp đặc điểm gắn trực tiếp với rủi ro rời bỏ (FP-Growth).</li>
+              <li><strong>Lọc mẫu có ý nghĩa:</strong> Loại luật dư thừa và kiểm chứng độc lập trên tập kiểm thử (Holdout).</li>
+              <li><strong>Đa góc nhìn hành vi:</strong> Kết hợp mẫu tương phản (Contrast) và khám phá nhóm con (Subgroup).</li>
+            </ul>
+          </div>
+
+          <div class="card card--accent" style="padding:18px 20px; gap:12px;">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg> 2. Dự đoán mất cân bằng lớp</h3>
+            <p style="font-size:12.2px; font-weight:600; color:var(--accent);">Trả lời “ai sắp rời bỏ và nên ưu tiên chăm sóc ai trước?”</p>
+            <ul class="clean-list" style="gap:12px; font-size:12.8px; line-height:1.5; margin-top:4px;">
+              <li><strong>Đối chứng đa họ mô hình:</strong> Từ tuyến tính (Logistic Regression) đến rừng cây và Boosting (XGBoost, LightGBM).</li>
+              <li><strong>Xử lý mất cân bằng lớp:</strong> So sánh gán trọng số lớp và sinh mẫu thiểu số (SMOTE) trong từng fold.</li>
+              <li><strong>Đánh giá sát thực tế:</strong> Ưu tiên <strong>PR-AUC</strong> và <strong>Lift@20%</strong> thay vì độ chính xác tổng thể.</li>
+            </ul>
+          </div>
+
+          <div class="card card--white" style="padding:18px 20px; gap:12px;">
+            <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg> 3. Giải thích mô hình (XAI)</h3>
+            <p style="font-size:12.2px; font-weight:600; color:#334155;">Trả lời “mô hình dựa vào yếu tố nào để dự đoán?”</p>
+            <ul class="clean-list" style="gap:12px; font-size:12.8px; line-height:1.5; margin-top:4px;">
+              <li><strong>Giải thích bằng TreeSHAP:</strong> Định lượng mức đóng góp của từng yếu tố dựa trên lý thuyết Shapley.</li>
+              <li><strong>Minh bạch hai cấp độ:</strong> Xếp hạng tác động toàn cục và giải thích chi tiết từng khách hàng cụ thể.</li>
+              <li><strong>Gắn kết hành động:</strong> Gom đóng góp về thuộc tính gốc, đối chiếu trực tiếp với phân khúc rủi ro.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Slide này tóm tắt nền tảng lý thuyết của toàn bộ đề tài theo 3 trụ cột chính:
+        1. Khai phá mẫu có ý nghĩa: FP-Growth (Han et al., 2000) dùng cây FP-Tree thay vì sinh ứng viên như Apriori; CARs (Liu et al., 1998; Li et al., 2001) cho luật X → Churn; Minimum Improvement (Bayardo et al., 2000): imp(X→Y) = conf(X→Y) − max_{S⊂X} conf(S→Y) ≥ δ để loại luật thừa; Fisher exact + Bonferroni &amp; Holdout validation (Webb, 2007) giảm dương tính giả do đa kiểm định; Contrast Patterns (Dong &amp; Li, 1999) với growth rate và Subgroup Discovery (Lavrač et al., 2004) với WRAcc.
+        2. Dự đoán mất cân bằng lớp: Logistic Regression (L2, baseline dễ diễn giải), Decision Tree / Random Forest (Gini, Bagging giảm phương sai), XGBoost &amp; LightGBM (Gradient Boosting level-wise vs leaf-wise). Xử lý mất cân bằng bằng class_weight (N_neg / N_pos ≈ 2,76) vs SMOTE (nội suy mẫu trong fold Train). Theo Verbeke et al. (2012), trong viễn thông nên tối ưu PR-AUC &amp; Lift@20% = (Churn rate Top 20%) / (Base churn rate) thay vì Accuracy.
+        3. Giải thích mô hình (XAI): SHAP / TreeSHAP (Lundberg &amp; Lee, 2017) dựa trên giá trị Shapley, tính chính xác φ_j trong không gian log-odds với tính cộng tính p̂_i = σ(φ_0 + Σ_j φ_ij). Lưu ý gom tổng có dấu các cột One-Hot về biến gốc trước khi lấy |φ| để không chia nhỏ tầm quan trọng.
+        [Ý nhấn mạnh] Đóng góp khác biệt: Thay vì áp dụng rời rạc từng kỹ thuật, đồ án tích hợp cả 3 trụ cột trong một pipeline CRISP-DM thống nhất, mọi ngưỡng &amp; mô hình đều kiểm chứng ngoài mẫu.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 12: M1 3/6 MINING FUNNEL ==================== -->
+    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="5. Khai phá hành vi" data-title="Khai phá (3/6): Phễu Lọc Luật FP-Growth &amp; Holdout">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> 5. Khai phá hành vi &bull; 3/6 (Luật kết hợp)</span>
+          <h2 class="slide-title">Phễu lọc luật 4 bước: từ 68.761 tập phổ biến xuống 331 luật bền vững</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <figure class="fig-card" style="flex:1.05;">
+          <button type="button" class="zoom-trigger" data-zoom="../figures/mining_rules_funnel_holdout.png" data-caption="Phễu lọc luật Churn=Yes qua 4 bước lọc và đối chiếu confidence Train vs Holdout Test">
+            <img src="../figures/mining_rules_funnel_holdout.png" alt="Biểu đồ phễu lọc luật và kiểm định holdout">
+            <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+          </button>
+          <figcaption class="fig-cap">Phễu lọc luật <code>Churn=Yes</code> và biểu đồ tương quan <code>confidence</code> Train vs Holdout Test (2.110 KH)</figcaption>
+        </figure>
+
+        <div class="grid-2-asym" style="flex:0.85;">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Bước lọc (trên 4.922 KH Train)</th><th class="num">Churn=Yes</th><th class="num">Churn=No</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tập phổ biến (FP-Growth, <code>supp=0.03, L&le;4</code>)</td><td class="num">68.761</td><td class="num">68.761</td></tr>
+                <tr><td>Sau lọc <code>confidence / lift</code></td><td class="num">907</td><td class="num">265</td></tr>
+                <tr class="is-highlight"><td>Sau <em>min. improvement</em> (<code>&delta; = 0.02</code>)</td><td class="num"><strong>444</strong></td><td class="num"><strong>19</strong></td></tr>
+                <tr><td>Sau Fisher exact + Bonferroni (<code>&alpha; = 0.05</code>)</td><td class="num">444</td><td class="num">19</td></tr>
+                <tr class="is-accent-row"><td><strong>Giữ vững trên Holdout (2.110 KH Test)</strong></td><td class="num"><strong>331 (74.5%)</strong></td><td class="num"><strong>10 (52.6%)</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-stack" style="gap:8px;">
+            <div class="card card--primary" style="padding:9px 12px; gap:4px;">
+              <h3 class="card-title" style="font-size:12px;">Rời rạc hóa sạch (51 items)</h3>
+              <p style="font-size:11.4px;"><code>tenure</code>: 0–6, 7–12, 13–24, 25–48, 49–72 &bull; <code>n_addon</code>: 0, 1–2, 3+ &bull; <code>MonthlyCharges</code> tam phân vị Train: <strong>50.20 &amp; 84.28 USD</strong>. Loại giá trị thừa <code>No internet/phone service</code> &rarr; <strong>49 đặc trưng + 2 nhãn</strong>.</p>
+            </div>
+            <div class="card card--accent" style="padding:9px 12px; gap:4px;">
+              <h3 class="card-title" style="font-size:12px;">Kiểm tra độ nhạy rời rạc hóa</h3>
+              <p style="font-size:11.4px;">Thay mốc <code>tenure</code> nghiệp vụ sang tứ phân vị: <strong>27/30 (90.0%)</strong> luật top đầu ổn định, chỉ số trùng khách hàng <strong>Jaccard trung bình = 0.809</strong> (vượt ngưỡng 0.7).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Lưu ý sức mạnh của tiêu chí minimum improvement (delta=0.02): giảm hơn một nửa số luật rời bỏ (907 xuống 444) và lọc luật giữ chân từ 265 xuống chỉ còn 19 luật cốt lõi không trùng lặp. Do ngưỡng min_support=0.03 đã đủ lớn (tối thiểu ~148 khách), Fisher + Bonferroni giữ nguyên toàn bộ 444/19 luật. Khi kiểm chứng trên tập Test độc lập, 74.5% luật rời bỏ và 52.6% luật giữ chân đứng vững.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 13: M1 4/6 CONTRAST & RETENTION ==================== -->
+    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="5. Khai phá hành vi" data-title="Khai phá (4/6): Mẫu Tương phản &amp; Luật Giữ chân">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg> 5. Khai phá hành vi &bull; 4/6 (Mẫu tương phản &amp; Giữ chân)</span>
+          <h2 class="slide-title">Mẫu tương phản (Contrast) &amp; các luật đặc trưng cho giữ chân</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1;">
+          <div class="col-stack">
+            <div class="card card--danger" style="flex:1; padding:10px 12px;">
+              <h3 class="card-title" style="font-size:12.5px;">Top Contrast &mdash; <code>Churn=Yes</code> (269 mẫu tối tiểu)</h3>
+              <div class="table-wrap">
+                <table class="table-compact">
+                  <thead><tr><th>Mẫu hành vi (<code>target=Yes</code>)</th><th class="num">Supp Yes</th><th class="num">Supp No</th><th class="num">Growth</th></tr></thead>
+                  <tbody>
+                    <tr class="is-danger-row"><td><code>mc_bin=high &amp; tenure_bin=7-12</code></td><td class="num">6.65%</td><td class="num">0.83%</td><td class="num"><strong>8.01x</strong></td></tr>
+                    <tr><td><code>Fiber optic &amp; tenure_bin=7-12</code></td><td class="num">10.63%</td><td class="num">2.21%</td><td class="num">4.80x</td></tr>
+                    <tr><td><code>Senior=Yes &amp; tenure_bin=7-12</code></td><td class="num">3.44%</td><td class="num">0.75%</td><td class="num">4.60x</td></tr>
+                    <tr><td><code>StreamingTV=Yes &amp; tenure_bin=7-12</code></td><td class="num">6.73%</td><td class="num">1.60%</td><td class="num">4.19x</td></tr>
+                    <tr><td><code>Fiber optic &amp; addon_bin=0</code></td><td class="num">11.85%</td><td class="num">2.88%</td><td class="num">4.12x</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:11.3px; margin-top:2px;">Mốc <strong>7–12 tháng</strong> kết hợp cước cao / Fiber optic / cao tuổi xuất hiện áp đảo hơn ở nhóm rời bỏ (tới <strong>8 lần</strong>).</p>
+            </div>
+
+            <div class="card card--accent" style="flex:1; padding:10px 12px;">
+              <h3 class="card-title" style="font-size:12.5px;">Top Contrast &mdash; <code>Churn=No</code> (262 mẫu tối tiểu)</h3>
+              <div class="table-wrap">
+                <table class="table-compact">
+                  <thead><tr><th>Mẫu hành vi (<code>target=No</code>)</th><th class="num">Supp No</th><th class="num">Supp Yes</th><th class="num">Growth</th></tr></thead>
+                  <tbody>
+                    <tr class="is-accent-row"><td><code>Internet=DSL &amp; mc_bin=high</code></td><td class="num">3.10%</td><td class="num">0.15%</td><td class="num"><strong>20.27x</strong></td></tr>
+                    <tr><td><code>Contract=One year &amp; addon_bin=0</code></td><td class="num">7.17%</td><td class="num">0.61%</td><td class="num">11.72x</td></tr>
+                    <tr><td><code>Contract=Two year</code></td><td class="num">32.32%</td><td class="num">2.83%</td><td class="num">11.43x</td></tr>
+                    <tr><td><code>Paperless=No &amp; addon=0 &amp; tenure=13-24</code></td><td class="num">3.60%</td><td class="num">0.38%</td><td class="num">9.41x</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-stack">
+            <div class="card card--white" style="flex:1; padding:11px 13px; justify-content:space-between;">
+              <div>
+                <h3 class="card-title" style="font-size:12.5px; margin-bottom:6px;">Top Luật Giữ chân (<code>Churn=No</code>) bền vững trên Holdout</h3>
+                <div class="table-wrap">
+                  <table class="table-compact">
+                    <thead><tr><th>Điều kiện luật (10/19 vững trên Test)</th><th class="num">Train N</th><th class="num">Train Conf</th><th class="num">Test N</th><th class="num">Test Conf</th></tr></thead>
+                    <tbody>
+                      <tr class="is-accent-row"><td><code>MultipleLines=No &amp; mc=low &amp; tenure=25-48</code></td><td class="num">196</td><td class="num">99.49%</td><td class="num">86</td><td class="num"><strong>97.67%</strong></td></tr>
+                      <tr class="is-accent-row"><td><code>Dependents=Yes &amp; mc=low &amp; tenure=49-72</code></td><td class="num">185</td><td class="num">99.46%</td><td class="num">61</td><td class="num"><strong>98.36%</strong></td></tr>
+                      <tr><td><code>Mailed check &amp; tenure=49-72</code></td><td class="num">172</td><td class="num">99.42%</td><td class="num">81</td><td class="num">97.53%</td></tr>
+                      <tr><td><code>InternetService=No &amp; tenure=49-72</code></td><td class="num">316</td><td class="num">98.42%</td><td class="num">121</td><td class="num"><strong>99.17%</strong></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="formula-box">
+                Growth Rate (Dong &amp; Li, 1999) = P(X | lớp đích) / P(X | lớp đối) &ge; 3.0
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        RQ2 hỏi điều gì phân biệt rõ hai nhóm. Contrast Patterns trả lời trực tiếp bằng growth rate >= 3.0: ở chiều rời bỏ, giai đoạn 7–12 tháng đi kèm cước cao mạnh gấp 8 lần; ở chiều giữ chân, DSL cước cao (nghĩa là dùng đầy đủ add-on bảo mật trên hạ tầng DSL ổn định) mạnh gấp 20.27 lần và hợp đồng 2 năm mạnh gấp 11.43 lần. [Ý nhấn mạnh] Điểm sáng đối lập: Contract=Two year phổ biến gấp 11.43x ở nhóm ở lại (chiếm 32.32% toàn bộ khách trung thành); khách gói cơ bản gắn bó 4+ năm đạt tỷ lệ giữ chân >98–99%.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 14: M1 5/6 SUBGROUP DISCOVERY ==================== -->
+    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="5. Khai phá hành vi" data-title="Khai phá (5/6): Khám phá Nhóm con (Subgroup Discovery)">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> 5. Khai phá hành vi &bull; 5/6 (Khám phá nhóm con)</span>
+          <h2 class="slide-title">Tối ưu WRAcc: tìm phân khúc vừa rủi ro cao vừa đủ quy mô</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3" style="flex:none;">
+          <div class="card card--primary" style="padding:10px 12px;">
+            <h3 class="card-title" style="font-size:12px;">Vấn đề của luật quá nhỏ</h3>
+            <p style="font-size:11.5px;">Một luật có tỷ lệ churn 90% nhưng chỉ phủ 15 khách không đủ tạo tác động doanh thu.</p>
+          </div>
+          <div class="card card--accent" style="padding:10px 12px;">
+            <h3 class="card-title" style="font-size:12px;">Giải pháp: WRAcc (Weighted Relative Accuracy)</h3>
+            <p style="font-size:11.5px;">Cân bằng đồng thời <strong>độ phủ</strong> <code>P(X)</code> và <strong>độ lệch rủi ro</strong> <code>P(Y|X) &minus; P(Y)</code>.</p>
+          </div>
+          <div class="card card--white" style="padding:10px 12px;">
+            <h3 class="card-title" style="font-size:12px;">Cấu hình <code>pysubgroup</code></h3>
+            <p style="font-size:11.5px;"><em>Beam search</em> độ sâu tối đa <strong>3</strong>, chọn <strong>top 20</strong> nhóm con tốt nhất trên Train và kiểm chứng lại trên Test.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="flex-shrink:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Điều kiện Nhóm con (Subgroup)</th>
+                <th class="num">SL Train</th>
+                <th class="num">Coverage</th>
+                <th class="num">Churn Train</th>
+                <th class="num">Lift</th>
+                <th class="num">WRAcc</th>
+                <th class="num">SL Test</th>
+                <th class="num">Churn Test</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-danger-row">
+                <td><span class="pill pill--red">1</span></td>
+                <td><code>Contract=Month-to-month &amp; OnlineSecurity=No</code></td>
+                <td class="num">1.830</td>
+                <td class="num">37.18%</td>
+                <td class="num"><strong>51.58%</strong></td>
+                <td class="num">1.94x</td>
+                <td class="num"><strong>0.0930</strong></td>
+                <td class="num">801</td>
+                <td class="num"><strong>49.81%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill--amber">2</span></td>
+                <td><code>Contract=Month-to-month &amp; TechSupport=No</code></td>
+                <td class="num">1.853</td>
+                <td class="num">37.65%</td>
+                <td class="num">51.05%</td>
+                <td class="num">1.92x</td>
+                <td class="num">0.0922</td>
+                <td class="num">827</td>
+                <td class="num">48.85%</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill--sky">3</span></td>
+                <td><code>Contract=Month-to-month</code></td>
+                <td class="num">2.704</td>
+                <td class="num">54.94%</td>
+                <td class="num">42.86%</td>
+                <td class="num">1.61x</td>
+                <td class="num">0.0895</td>
+                <td class="num">1.171</td>
+                <td class="num">42.36%</td>
+              </tr>
+              <tr class="is-highlight">
+                <td><span class="pill pill--red">4</span></td>
+                <td><code>Month-to-month &amp; OnlineSecurity=No &amp; TechSupport=No</code></td>
+                <td class="num">1.489</td>
+                <td class="num">30.25%</td>
+                <td class="num"><strong>55.67%</strong></td>
+                <td class="num"><strong>2.10x</strong></td>
+                <td class="num">0.0880</td>
+                <td class="num">676</td>
+                <td class="num"><strong>52.66%</strong></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill--sky">5</span></td>
+                <td><code>Month-to-month &amp; OnlineSecurity=No &amp; PhoneService=Yes</code></td>
+                <td class="num">1.621</td>
+                <td class="num">32.93%</td>
+                <td class="num">52.87%</td>
+                <td class="num">1.99x</td>
+                <td class="num">0.0866</td>
+                <td class="num">721</td>
+                <td class="num">49.65%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-box" style="text-align:center; font-size:12px;">
+          WRAcc(X &rarr; Churn=Yes) = P(X) &times; (P(Churn=Yes | X) &minus; 0.2657) &nbsp;&nbsp;|&nbsp;&nbsp; Giá trị càng cao &rArr; nhóm càng lớn &amp; càng rủi ro hơn mức nền
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Khác với luật S1–S6 tối ưu độ tinh khiết (confidence rất cao, quy mô vừa), Subgroup Discovery tìm các “mảng thị trường lớn” vừa có quy mô rộng vừa có rủi ro vượt trội. Nhóm số 1 (Month-to-month & OnlineSecurity=No) chiếm 37.18% khách hàng nhưng tỷ lệ rời bỏ gần 50–52% trên cả Train lẫn Test. [Ý nhấn mạnh] Tính khái quát xuất sắc: Cả 5 nhóm con đứng đầu đều giữ nguyên quy mô và tỷ lệ churn sát nhau giữa Train và Test (lệch chỉ 0.5–3.0 đpt). Riêng nhóm #1 phủ hơn 37% toàn bộ khách hàng!
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 15: M1 6/6 SEGMENTS S1-S6 & OVERLAP ==================== -->
+    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="5. Khai phá hành vi" data-title="Khai phá (6/6): 6 Phân khúc S1–S6 &amp; Giao thoa Cụm T-M-S">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg> 5. Khai phá hành vi &bull; 6/6 (6 phân khúc ít chồng lấn)</span>
+          <h2 class="slide-title">6 phân khúc hành vi ít chồng lấn (S1–S6) &amp; giao thoa cụm T-M-S</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.05;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/mining_segments.png" data-caption="6 phân khúc hành vi rời bỏ ít chồng lấn S1–S6 trên Train và Test holdout">
+              <img src="../figures/mining_segments.png" alt="Biểu đồ 6 phân khúc S1 đến S6">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">6 phân khúc được chọn tham lam với ràng buộc trùng lặp <code>&le; 0.5</code></figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/tms_clusters_segments_overlap.png" data-caption="Biểu đồ giao thoa giữa 4 cụm khách hàng T-M-S (C1–C4) và 6 phân khúc hành vi (S1–S6)">
+              <img src="../figures/tms_clusters_segments_overlap.png" alt="Giao thoa cụm T-M-S và phân khúc S1-S6">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Sự hội tụ giữa 4 cụm không giám sát <strong>C1–C4</strong> và 6 luật hành vi <strong>S1–S6</strong></figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" style="flex-shrink:0;">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Mã</th><th>Điều kiện luật hành vi (Train)</th><th class="num">SL Train</th><th class="num">Conf. Train</th><th class="num">Lift</th><th class="num">SL Test</th><th class="num">Conf. Test</th><th>Holdout</th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-danger-row"><td><span class="pill pill--red">S1</span></td><td><code>Fiber optic &amp; OnlineSecurity=No &amp; tenure=0-6</code></td><td class="num">396</td><td class="num"><strong>77.27%</strong></td><td class="num"><strong>2.91x</strong></td><td class="num">179</td><td class="num"><strong>74.30%</strong></td><td><span class="pill pill--green">Vững</span></td></tr>
+              <tr><td><span class="pill pill--amber">S2</span></td><td><code>Electronic check &amp; addon=1-2 &amp; mc=high</code></td><td class="num">264</td><td class="num">63.26%</td><td class="num">2.38x</td><td class="num">100</td><td class="num">59.00%</td><td><span class="pill pill--green">Vững</span></td></tr>
+              <tr><td><span class="pill pill--amber">S3</span></td><td><code>Month-to-month &amp; OnlineBackup=No &amp; Senior=Yes</code></td><td class="num">367</td><td class="num">62.13%</td><td class="num">2.34x</td><td class="num">155</td><td class="num">55.48%</td><td><span class="pill pill--green">Vững</span></td></tr>
+              <tr><td><span class="pill pill--sky">S4</span></td><td><code>Partner=No &amp; StreamingTV=Yes &amp; addon=1-2</code></td><td class="num">259</td><td class="num">60.23%</td><td class="num">2.27x</td><td class="num">115</td><td class="num">58.26%</td><td><span class="pill pill--green">Vững</span></td></tr>
+              <tr><td><span class="pill pill--sky">S5</span></td><td><code>StreamingTV=No &amp; addon=0 &amp; auto_pay=No</code></td><td class="num">355</td><td class="num">58.03%</td><td class="num">2.18x</td><td class="num">170</td><td class="num">53.53%</td><td><span class="pill pill--green">Vững</span></td></tr>
+              <tr><td><span class="pill pill--sky">S6</span></td><td><code>Fiber optic &amp; Electronic check &amp; StreamingMovies=No</code></td><td class="num">498</td><td class="num">56.43%</td><td class="num">2.12x</td><td class="num">211</td><td class="num"><strong>60.66%</strong></td><td><span class="pill pill--green">Vững</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Biểu đồ bên phải xác nhận hai phương pháp độc lập ở nhánh M1 (phân cụm K-Means không dùng nhãn và khai phá luật FP-Growth có nhãn) chỉ về cùng một nhóm khách rủi ro cao (chủ yếu nằm trong cụm C1). Toàn bộ 6 phân khúc S1–S6 đều giữ vững ngưỡng trên tập holdout; đặc biệt S6 còn đạt confidence Test cao hơn Train (60.66% vs 56.43%). [Chuyển lượt] Chuyển lời sang Hưng (Slide 16–24) trình bày toàn bộ nhánh dự đoán M2, RQ4, TreeSHAP và ứng dụng kinh doanh.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 16: M2 1/6 15 CONFIGS CV ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Dự đoán (1/6): Đối chứng 15 Cấu hình (5-Fold CV)">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg> 6. Dự đoán rời bỏ &bull; 1/6</span>
+          <h2 class="slide-title">Đối chứng công bằng 5 họ mô hình &times; 3 chiến lược mất cân bằng</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right-wide" style="flex:1.1;">
+          <div class="col-stack" style="justify-content:center;">
+            <div class="card card--primary" style="padding:10px 12px;">
+              <h3 class="card-title" style="font-size:12px;"><code>class_weight</code> vs <code>SMOTE</code>: ai thắng ở đâu?</h3>
+              <ul class="clean-list" style="font-size:11.6px;">
+                <li><strong>Mô hình tuyến tính (LR):</strong> <code>smote</code> thắng sát nút (<code>0.6719</code> vs <code>0.6716</code>) do không gian quyết định trơn.</li>
+                <li><strong>Mô hình cây (RF, XGB, LGBM):</strong> <code>class_weight</code> thắng toàn bộ &mdash; nội suy SMOTE trên cột One-Hot tạo ra mẫu giả vô nghĩa (VD: 0.4 Fiber + 0.6 DSL).</li>
+              </ul>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table-compact">
+                <thead>
+                  <tr><th>Họ mô hình</th><th class="num">none</th><th class="num">class_weight</th><th class="num">smote</th><th>Tốt nhất</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="is-highlight"><td><strong>Logistic Regression</strong></td><td class="num">0.6716</td><td class="num">0.6700</td><td class="num"><strong>0.6719</strong></td><td><span class="pill pill--sky">smote</span></td></tr>
+                  <tr><td><strong>Random Forest</strong></td><td class="num">0.6713</td><td class="num"><strong>0.6717</strong></td><td class="num">0.6592</td><td><span class="pill pill--green">class_weight</span></td></tr>
+                  <tr class="is-highlight"><td><strong>XGBoost</strong></td><td class="num">0.6683</td><td class="num"><strong>0.6702</strong></td><td class="num">0.6690</td><td><span class="pill pill--green">class_weight</span></td></tr>
+                  <tr><td><strong>LightGBM</strong></td><td class="num">0.6509</td><td class="num"><strong>0.6540</strong></td><td class="num">0.6443</td><td><span class="pill pill--green">class_weight</span></td></tr>
+                  <tr><td>Decision Tree (depth 5)</td><td class="num"><strong>0.6128</strong></td><td class="num">0.6073</td><td class="num">0.5975</td><td><span class="pill pill--slate">none</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/model_cv_pr_auc_comparison.png" data-caption="So sánh PR-AUC trên Stratified 5-Fold CV của cả 15 cấu hình mô hình">
+              <img src="../figures/model_cv_pr_auc_comparison.png" alt="Biểu đồ so sánh PR-AUC 15 cấu hình trên CV">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Biểu đồ đối chứng 15 cấu hình (<code>model_cv_comparison.csv</code>) theo 5-Fold CV PR-AUC</figcaption>
+          </figure>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Trước khi tinh chỉnh siêu tham số, nhóm quét sạch 5 họ mô hình × 3 chiến lược xử lý mất cân bằng = 15 cấu hình trên Stratified 5-Fold CV. Quy luật thực nghiệm rất rõ: SMOTE giúp nhẹ cho Logistic Regression nhưng làm giảm điểm ở cả 4 mô hình dạng cây (đặc biệt Random Forest rớt từ 0.6717 xuống 0.6592). Vì vậy class_weight được chọn cho 3 họ cây ở bước tune. [Ý nhấn mạnh] Số liệu: trung bình PR-AUC trên 5 fold của tập Train (4.922 KH). 4 họ hàng đầu được chọn đưa vào tinh chỉnh siêu tham số.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 17: M2 2/6 TUNING & THRESHOLD ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Dự đoán (2/6): Tinh chỉnh Siêu tham số &amp; Chọn ngưỡng">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> 6. Dự đoán rời bỏ &bull; 2/6 (Tinh chỉnh &amp; Chọn ngưỡng)</span>
+          <h2 class="slide-title">Tinh chỉnh theo PR-AUC &amp; khóa ngưỡng cắt ngoài mẫu trên Train = 0.47</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.08;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/model_oof_pr_curves.png" data-caption="Đường cong Precision–Recall ngoài mẫu (OOF) trên tập Train của 4 mô hình sau tinh chỉnh">
+              <img src="../figures/model_oof_pr_curves.png" alt="Đường cong PR Out-of-Fold">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Đường cong <strong>Precision–Recall ngoài mẫu trên Train</strong> (4.922 KH)</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/model_threshold_tradeoff.png" data-caption="Đánh đổi Precision, Recall và F1 khi quét ngưỡng xác suất từ 0.10 đến 0.90 trên dự đoán ngoài mẫu (OOF) của Train">
+              <img src="../figures/model_threshold_tradeoff.png" alt="Đánh đổi ngưỡng cắt xác suất">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Quét ngưỡng <em>t &isin; [0.10, 0.90]</em> trên dự đoán ngoài mẫu (OOF) của Train &rarr; tối đa F1 thỏa <code>Recall &ge; 0.75</code></figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2-asym" style="flex:none;">
+          <div class="table-wrap">
+            <table class="table-compact">
+              <thead><tr><th>Mô hình (sau tune)</th><th>Chiến lược</th><th class="num">CV PR-AUC</th><th class="num">ROC-AUC</th><th class="num">Ngưỡng</th><th class="num">Recall</th><th class="num">F1</th></tr></thead>
+              <tbody>
+                <tr class="is-highlight"><td><strong>XGBoost (#1)</strong></td><td><code>class_weight</code></td><td class="num"><strong>0.6748</strong> &plusmn; .048</td><td class="num">0.8491</td><td class="num"><strong>0.47</strong></td><td class="num">0.8035</td><td class="num">0.6337</td></tr>
+                <tr><td>Random Forest</td><td><code>class_weight</code></td><td class="num">0.6731 &plusmn; .040</td><td class="num"><strong>0.8495</strong></td><td class="num">0.53</td><td class="num">0.7561</td><td class="num"><strong>0.6374</strong></td></tr>
+                <tr><td>Logistic Regression</td><td><code>smote</code></td><td class="num">0.6719 &plusmn; .034</td><td class="num">0.8477</td><td class="num">0.52</td><td class="num">0.7791</td><td class="num">0.6363</td></tr>
+                <tr><td>LightGBM (<em>+0.0148</em>)</td><td><code>class_weight</code></td><td class="num">0.6688 &plusmn; .049</td><td class="num">0.8474</td><td class="num">0.47</td><td class="num">0.8005</td><td class="num">0.6319</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card card--primary" style="padding:9px 12px; gap:4px; justify-content:center;">
+            <h3 class="card-title" style="font-size:12px;">Siêu tham số XGBoost tối ưu (<code>best_churn_model.joblib</code>)</h3>
+            <p style="font-family:var(--font-mono); font-size:10.7px; line-height:1.45;">
+              n_estimators=<strong>150</strong> &bull; max_depth=<strong>4</strong> &bull; learning_rate=<strong>0.05</strong><br>
+              subsample=<strong>0.85</strong> &bull; colsample_bytree=<strong>0.85</strong> &bull; min_child_weight=<strong>5</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Sau khi chạy RandomizedSearchCV tối ưu trực tiếp PR-AUC, LightGBM tăng mạnh nhất (+0.0148 từ 0.6540 lên 0.6688) còn XGBoost vươn lên số 1 (0.6748). Đồng thời, ngưỡng quyết định t* = 0.47 được khóa cứng từ xác suất Out-Of-Fold trên tập Train (đảm bảo Recall >= 0.75 và F1 cực đại), tuyệt đối không dò ngưỡng trên tập Test.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 18: M2 3/6 TEST LEADERBOARD & CM ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Dự đoán (3/6): Kết quả Tập Test &amp; Ma trận Nhầm lẫn">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg> 6. Dự đoán rời bỏ &bull; 3/6 (Đánh giá tập kiểm thử)</span>
+          <h2 class="slide-title">Đánh giá một lần trên 2.110 KH kiểm thử &amp; ma trận nhầm lẫn</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-asym" style="flex:1;">
+          <div class="col-stack" style="justify-content:center;">
+            <div class="table-wrap">
+              <table class="table-compact">
+                <thead>
+                  <tr><th>Mô hình</th><th>Chiến lược</th><th class="num">Ngưỡng</th><th class="num">PR-AUC</th><th class="num">ROC</th><th class="num">Recall</th><th class="num">Prec.</th><th class="num">F1</th><th class="num">Lift@20%</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>LightGBM</td><td><code>class_weight</code></td><td class="num">0.47</td><td class="num"><strong>0.6444</strong></td><td class="num"><strong>0.8382</strong></td><td class="num">0.8164</td><td class="num">0.4941</td><td class="num">0.6156</td><td class="num">2.44x</td></tr>
+                  <tr class="is-highlight"><td><strong>XGBoost (Best CV)</strong></td><td><code>class_weight</code></td><td class="num"><strong>0.47</strong></td><td class="num"><strong>0.6424</strong></td><td class="num">0.8379</td><td class="num"><strong>0.8164</strong></td><td class="num">0.4984</td><td class="num">0.6189</td><td class="num"><strong>2.49x</strong></td></tr>
+                  <tr><td>Random Forest</td><td><code>class_weight</code></td><td class="num">0.53</td><td class="num">0.6273</td><td class="num">0.8370</td><td class="num">0.7558</td><td class="num"><strong>0.5408</strong></td><td class="num"><strong>0.6305</strong></td><td class="num">2.42x</td></tr>
+                  <tr><td>Baseline LR</td><td><code>class_weight</code></td><td class="num">0.57</td><td class="num">0.6166</td><td class="num">0.8377</td><td class="num">0.7415</td><td class="num">0.5340</td><td class="num">0.6209</td><td class="num">2.49x</td></tr>
+                  <tr><td>Logistic Reg.</td><td><code>smote</code></td><td class="num">0.52</td><td class="num">0.6140</td><td class="num">0.8357</td><td class="num">0.7611</td><td class="num">0.5163</td><td class="num">0.6153</td><td class="num"><strong>2.52x</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="card card--primary" style="padding:10px 13px;">
+              <h3 class="card-title" style="font-size:12.5px;">Vì sao giữ XGBoost dù LightGBM cao hơn 0.0020 PR-AUC?</h3>
+              <ul class="clean-list" style="font-size:11.8px;">
+                <li><strong>Tuân thủ kỷ luật khoa học:</strong> Không được quay lại đổi mô hình sau khi đã nhìn điểm trên tập Test.</li>
+                <li><strong>Lợi thế thực tiễn:</strong> XGBoost vẫn nhỉnh hơn LightGBM ở <strong>F1</strong> (<code>0.6189</code> vs <code>0.6156</code>), <strong>Precision</strong> (<code>0.4984</code> vs <code>0.4941</code>) và <strong>Lift@20%</strong> (<code>2.49x</code> vs <code>2.44x</code>).</li>
+                <li><strong>Vượt trội Baseline:</strong> PR-AUC tăng <strong>+0.0258</strong> so với Baseline LR mặc định (<code>0.6166</code>).</li>
+              </ul>
+            </div>
+          </div>
+
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/model_best_confusion_matrix.png" data-caption="Ma trận nhầm lẫn của mô hình vô địch XGBoost trên 2.110 KH kiểm thử (ngưỡng 0.47)">
+              <img src="../figures/model_best_confusion_matrix.png" alt="Ma trận nhầm lẫn XGBoost trên tập Test">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Ma trận nhầm lẫn của <strong>XGBoost (ngưỡng 0.47)</strong>: ưu tiên <strong>Recall 81.64%</strong> để giảm bỏ sót khách rời bỏ</figcaption>
+          </figure>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Khi mở tập kiểm thử lần duy nhất, XGBoost đạt PR-AUC 0.6424, ROC-AUC 0.8379 và Recall 81.64% — nghĩa là trong 561 khách hàng thực sự rời bỏ trên Test, mô hình bắt được gần 458 người và chỉ bỏ sót ~103 người. Đánh đổi là Precision ~50% (chấp nhận liên hệ nhầm một phần khách ở lại vì chi phí giữ chân rẻ hơn nhiều so với mất khách).
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 19: M2 4/6 PR/ROC & LIFT/GAINS ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Dự đoán (4/6): PR/ROC, Cumulative Gains &amp; Decile Lift">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg> 6. Dự đoán rời bỏ &bull; 4/6 (Hiệu quả chiến dịch)</span>
+          <h2 class="slide-title">Chăm sóc Top 20% ưu tiên bắt gần 50% tổng lượng rời bỏ</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.15;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/model_test_pr_roc_curves.png" data-caption="Đường cong Precision–Recall và ROC trên tập Test (N = 2.110)">
+              <img src="../figures/model_test_pr_roc_curves.png" alt="Đường cong PR và ROC tập Test">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Đường cong <strong>Precision–Recall</strong> &amp; <strong>ROC</strong> của các mô hình trên tập Test</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/model_test_lift_gains.png" data-caption="Biểu đồ Cumulative Gains và Decile Lift trên tập Test — Top 20% đạt Lift 2.49x">
+              <img src="../figures/model_test_lift_gains.png" alt="Biểu đồ Cumulative Gains và Decile Lift">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>Cumulative Gains &amp; Decile Lift:</strong> Top 20% (422 KH) bắt <strong>49.73%</strong> churn (Lift <strong>2.49x</strong>)</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-3" style="flex:none;">
+          <div class="kpi" style="border-top:3px solid var(--accent);">
+            <span class="kpi-label">Tiêu chí 1 &bull; PR-AUC</span>
+            <span class="kpi-value kpi-value--accent">0.6424</span>
+            <span class="kpi-note">Đạt &mdash; Vượt Baseline LR (0.6166, <strong>+0.0258</strong>)</span>
+          </div>
+          <div class="kpi" style="border-top:3px solid var(--accent);">
+            <span class="kpi-label">Tiêu chí 2 &bull; Recall (ngưỡng 0.47)</span>
+            <span class="kpi-value kpi-value--accent">81.64%</span>
+            <span class="kpi-note">Đạt &mdash; Cao hơn ngưỡng yêu cầu (&ge; 75%)</span>
+          </div>
+          <div class="kpi" style="border-top:3px solid var(--accent);">
+            <span class="kpi-label">Tiêu chí 3 &bull; Lift@20%</span>
+            <span class="kpi-value kpi-value--accent">2.49x</span>
+            <span class="kpi-note">Đạt (&ge; 2.0x) &bull; Capture@20% = <strong>49.73%</strong></span>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Trong thực tế viễn thông, ngân sách gọi điện chăm sóc có giới hạn nên thước đo Cumulative Gains và Decile Lift quan trọng bậc nhất. Với XGBoost, doanh nghiệp chỉ cần liên hệ 20% khách hàng có điểm rủi ro cao nhất (422 người) đã tiếp cận được gần một nửa tổng số ca rời bỏ (49.73%), hiệu quả gấp 2.49 lần so với chọn ngẫu nhiên.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 20: M2 5/6 RQ4 ABLATION ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Dự đoán (5/6): Thử nghiệm đưa luật hành vi làm đặc trưng">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg> 6. Dự đoán rời bỏ &bull; 5/6 (Đưa luật hành vi làm đặc trưng)</span>
+          <h2 class="slide-title">Luật hành vi cải thiện mạnh LR, bão hòa trên XGBoost</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-asym" style="flex:1;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/rq4_rules_ablation_comparison.png" data-caption="Đối chứng đưa luật làm đặc trưng: PR-AUC và Lift@20% trên 5-Fold CV giữa raw, combined_k10/20/30 và rules_only_k20">
+              <img src="../figures/rq4_rules_ablation_comparison.png" alt="Biểu đồ đối chứng thí nghiệm RQ4">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Khai phá luật <strong>riêng bên trong từng fold Train</strong> &rarr; chặn triệt để rò rỉ nhãn đích</figcaption>
+          </figure>
+          <div class="col-stack" style="justify-content:center;">
+            <div class="table-wrap">
+              <table class="table-compact">
+                <thead><tr><th>Mô hình</th><th>Cấu hình</th><th class="num">CV PR</th><th class="num">CV Lift</th><th class="num">Test PR</th><th class="num">Test Lift</th></tr></thead>
+                <tbody>
+                  <tr><td>LR</td><td><code>raw</code></td><td class="num">0.6700</td><td class="num">2.54x</td><td class="num">0.6166</td><td class="num">2.49x</td></tr>
+                  <tr class="is-accent-row"><td><strong>LR</strong></td><td><code>combined_k10</code></td><td class="num">0.6667</td><td class="num">2.52x</td><td class="num"><strong>0.6321</strong></td><td class="num"><strong>2.50x</strong></td></tr>
+                  <tr><td>LR</td><td><code>combined_k20</code></td><td class="num">0.6619</td><td class="num">2.52x</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                  <tr><td>LR</td><td><code>combined_k30</code></td><td class="num">0.6605</td><td class="num">2.52x</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                  <tr><td>LR</td><td><code>rules_only_k20</code></td><td class="num">0.4537</td><td class="num">2.01x</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                  <tr class="is-highlight"><td><strong>XGB</strong></td><td><code>raw</code></td><td class="num"><strong>0.6748</strong></td><td class="num">2.54x</td><td class="num"><strong>0.6424</strong></td><td class="num"><strong>2.49x</strong></td></tr>
+                  <tr><td>XGB</td><td><code>combined_k10</code></td><td class="num">0.6700</td><td class="num">2.55x</td><td class="num">0.6400</td><td class="num">2.44x</td></tr>
+                  <tr><td>XGB</td><td><code>combined_k20</code></td><td class="num">0.6678</td><td class="num">2.54x</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                  <tr><td>XGB</td><td><code>combined_k30</code></td><td class="num">0.6652</td><td class="num">2.55x</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                  <tr><td>XGB</td><td><code>rules_only_k20</code></td><td class="num">0.4610</td><td class="num">2.04x</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card card--accent" style="padding:9px 12px;">
+              <p style="font-size:11.6px;"><strong>Giải thích cơ chế:</strong> <strong>LR</strong> tăng rõ trên Test (<code>+0.0154</code>, Recall 74.15%&rarr;76.11%) vì cột <code>rule_*</code> bổ sung tương tác phi tuyến mà hàm tuyến tính không tự biểu diễn được. <strong>XGBoost</strong> không tăng do cây boosting đã tự học tương tác tương tự từ dữ liệu gốc; tăng <code>K=20,30</code> còn thêm nhiễu nhẹ (giảm CV PR).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Đây là toàn bộ bảng đối chứng 10 cấu hình của RQ4 từ rq4_rules_features_cv.csv và kết quả Test. Kết quả này cực kỳ trung thực và có giá trị học thuật: luật hành vi rất hữu ích để nâng cấp mô hình tuyến tính dễ giải thích (LR +0.0154 PR-AUC), và dù đứng riêng một mình 20 luật vẫn đạt Lift@20% ~2.01x–2.04x.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 21: M2 6/6 TREESHAP GLOBAL ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Dự đoán (6/6): Giải thích Toàn cục TreeSHAP">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg> 6. Dự đoán rời bỏ &bull; 6/6 (Giải thích toàn cục TreeSHAP)</span>
+          <h2 class="slide-title">6 đặc trưng gốc chiếm &gt;70.8% tác động toàn cục của XGBoost</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2" style="flex:1.12;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/shap_summary_beeswarm.png" data-caption="Biểu đồ SHAP Beeswarm Top 15 đặc trưng sau mã hóa (2.110 KH Test)">
+              <img src="../figures/shap_summary_beeswarm.png" alt="SHAP Beeswarm Top 15 đặc trưng">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>Beeswarm Top 15</strong> đặc trưng sau One-Hot (màu đỏ = giá trị cao, trục X = đẩy rủi ro log-odds)</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/shap_grouped_importance.png" data-caption="Tầm quan trọng TreeSHAP gom nhóm theo biến gốc (cộng có dấu các cột One-Hot)">
+              <img src="../figures/shap_grouped_importance.png" alt="SHAP tầm quan trọng gom nhóm theo biến gốc">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><strong>Gom nhóm biến gốc:</strong> <code>Contract</code> 24.01% &bull; <code>tenure</code> 15.68% &bull; <code>OnlineSecurity</code> 8.69% &bull; <code>MonthlyCharges</code> 8.50%</figcaption>
+          </figure>
+        </div>
+
+        <figure class="fig-card" style="flex:0.78;">
+          <button type="button" class="zoom-trigger" data-zoom="../figures/shap_dependence_tms.png" data-caption="Biểu đồ SHAP Dependence cho 3 trục đặc trưng T-M-S (tenure, MonthlyCharges, n_addon)">
+            <img src="../figures/shap_dependence_tms.png" alt="SHAP Dependence cho 3 trục T-M-S">
+            <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+          </button>
+          <figcaption class="fig-cap"><strong>Dependence T-M-S:</strong> rủi ro tăng vọt khi <code>tenure &lt; 12 tháng</code>, <code>MonthlyCharges &gt; 70 USD</code>, và <code>n_addon</code> thấp</figcaption>
+        </figure>
+      </div>
+      <template class="speaker-notes">
+        TreeSHAP được tính trên toàn bộ 2.110 khách kiểm thử và vượt kiểm tra cộng tính với sai số tối đa chỉ 2.09e-7. Nhờ gom nhóm có dấu các cột One-Hot về biến gốc, ta thấy chính xác Contract (24.01%), tenure (15.68%), OnlineSecurity (8.69%), MonthlyCharges (8.50%), TechSupport (7.06%) và InternetService (6.86%) chiếm hơn 70.8% toàn bộ ảnh hưởng.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 22: SHAP LOCAL 3 CASES ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="6. Dự đoán &amp; SHAP" data-title="Giải thích Cục bộ TreeSHAP: 3 Trường hợp Điển hình">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> 6. Dự đoán rời bỏ &bull; Giải thích cục bộ TreeSHAP</span>
+          <h2 class="slide-title">Giải thích từng khách hàng: vì sao mô hình dự đoán rời bỏ hay ở lại?</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-3-fill" style="flex:1.15;">
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/shap_waterfall_high_risk.png" data-caption="SHAP Waterfall — Khách hàng rủi ro cực cao 5178-LMXOP (Churn=Yes, dự đoán 96.89%)">
+              <img src="../figures/shap_waterfall_high_risk.png" alt="SHAP Waterfall khách hàng 5178-LMXOP">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><span class="pill pill--red">96.89%</span> <code>5178-LMXOP</code> (Yes)</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/shap_waterfall_borderline.png" data-caption="SHAP Waterfall — Khách hàng sát ngưỡng 6711-VTNRE (Churn=Yes, dự đoán 46.99%)">
+              <img src="../figures/shap_waterfall_borderline.png" alt="SHAP Waterfall khách hàng 6711-VTNRE">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><span class="pill pill--amber">46.99%</span> <code>6711-VTNRE</code> (Yes)</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/shap_waterfall_low_risk.png" data-caption="SHAP Waterfall — Khách hàng trung thành 0613-WUXUM (Churn=No, dự đoán 0.53%)">
+              <img src="../figures/shap_waterfall_low_risk.png" alt="SHAP Waterfall khách hàng 0613-WUXUM">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap"><span class="pill pill--green">0.53%</span> <code>0613-WUXUM</code> (No)</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-3" style="flex:none;">
+          <div class="card card--danger" style="padding:9px 12px;">
+            <h3 class="card-title" style="font-size:12px;">Rủi ro cực cao &bull; <code>5178-LMXOP</code></h3>
+            <p style="font-size:11.4px;">Mới dùng <strong>1 tháng</strong>, hợp đồng <em>Month-to-month</em>, <em>Fiber optic</em>, thanh toán <em>Electronic check</em>, cước <strong>95.10 USD</strong> &rarr; tất cả cùng đẩy xác suất lên 96.89%.</p>
+          </div>
+          <div class="card card--warning" style="padding:9px 12px;">
+            <h3 class="card-title" style="font-size:12px;">Sát ngưỡng cắt (0.47) &bull; <code>6711-VTNRE</code></h3>
+            <p style="font-size:11.4px;">Giằng co giữa rủi ro hợp đồng tháng / cước cao và lực kéo giữ chân từ thâm niên <strong>36 tháng</strong> &rarr; rơi ngay dưới ngưỡng 0.47 (0.0001).</p>
+          </div>
+          <div class="card card--accent" style="padding:9px 12px;">
+            <h3 class="card-title" style="font-size:12px;">Trung thành cao &bull; <code>0613-WUXUM</code></h3>
+            <p style="font-size:11.4px;">Hợp đồng <strong>2 năm</strong>, thâm niên <strong>70 tháng</strong> và cước thấp <strong>19.20 USD</strong> tạo lớp bảo vệ tuyệt đối (chỉ 0.53% rủi ro).</p>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Khi triển khai cho bộ phận chăm sóc khách hàng, mỗi dòng trong danh sách cảnh báo đi kèm một biểu đồ Waterfall riêng giải thích đúng lý do của cá nhân đó. Nhân viên gọi điện nhìn vào biết ngay nên xử lý điều gì (ví dụ mời chuyển hợp đồng dài hạn hoặc rà soát gói Fiber cước cao) thay vì chỉ nhìn thấy một con số xác suất vô hồn.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 23: BUSINESS ACTION MAP ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="7. Ứng dụng" data-title="Ứng dụng Kinh doanh: Top 20% High Risk × S1–S6">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg> 7. Ứng dụng kinh doanh</span>
+          <h2 class="slide-title">76.78% khách Top 20% rủi ro cao khớp trực tiếp phân khúc S1–S6</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right-wide" style="flex:0.88;">
+          <div class="col-stack" style="justify-content:center;">
+            <div class="grid-2" style="gap:9px; flex:none;">
+              <div class="kpi"><span class="kpi-label">Độ phủ Top 20%</span><span class="kpi-value kpi-value--primary">76.78%</span><span class="kpi-note">324/422 KH (vs 25.36% toàn Test)</span></div>
+              <div class="kpi"><span class="kpi-label">Hội tụ lõi S1</span><span class="kpi-value kpi-value--danger">97.21%</span><span class="kpi-note">174/179 KH S1 lọt Top 20%</span></div>
+            </div>
+            <div class="card card--primary" style="padding:10px 13px;">
+              <h3 class="card-title" style="font-size:12.5px;">Cộng hưởng giữa dự đoán rủi ro và phân khúc hành vi</h3>
+              <p style="font-size:11.8px;"><strong>XGBoost</strong> xếp hạng <em>“ưu tiên ai trước”</em> (422 KH, bắt 49.73% tổng rời bỏ), còn <strong>FP-Growth (S1–S6)</strong> giải thích <em>“kịch bản chăm sóc nào phù hợp”</em> thay vì giảm giá đại trà.</p>
+            </div>
+          </div>
+          <figure class="fig-card">
+            <button type="button" class="zoom-trigger" data-zoom="../figures/shap_high_risk_segments.png" data-caption="Độ phủ của 6 phân khúc hành vi S1–S6 trong nhóm Top 20% High Risk (422 khách Test)">
+              <img src="../figures/shap_high_risk_segments.png" alt="Độ phủ S1-S6 trong Top 20% High Risk">
+              <span class="fig-zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg> Phóng to</span>
+            </button>
+            <figcaption class="fig-cap">Tỷ lệ khách hàng thuộc từng phân khúc <code>S1–S6</code> trong 422 khách rủi ro cao nhất (một khách có thể thuộc nhiều phân khúc)</figcaption>
+          </figure>
+        </div>
+
+        <div class="table-wrap" style="flex-shrink:0;">
+          <table class="table-compact">
+            <thead>
+              <tr><th>Mã</th><th class="num">KH Top 20%</th><th class="num">% Top 20%</th><th class="num">Churn thực</th><th>Đề xuất hành động ưu tiên <em>(giả thuyết cần kiểm chứng qua A/B test)</em></th></tr>
+            </thead>
+            <tbody>
+              <tr class="is-danger-row"><td><span class="pill pill--red">S1</span></td><td class="num">174 / 179</td><td class="num"><strong>41.23%</strong></td><td class="num"><strong>74.71%</strong></td><td>Chương trình onboarding 90 ngày + tặng dùng thử <code>OnlineSecurity</code></td></tr>
+              <tr><td><span class="pill pill--amber">S6</span></td><td class="num">128 / 211</td><td class="num">30.33%</td><td class="num">69.53%</td><td>Rà soát chất lượng/giá gói <em>Fiber optic</em> + ưu đãi bật <em>AutoPay</em></td></tr>
+              <tr><td><span class="pill pill--sky">S5</span></td><td class="num">114 / 170</td><td class="num">27.01%</td><td class="num">63.16%</td><td>Giảm rào cản thanh toán thủ công, gợi ý gói cộng thêm cơ bản</td></tr>
+              <tr><td><span class="pill pill--sky">S3</span></td><td class="num">94 / 155</td><td class="num">22.27%</td><td class="num">65.96%</td><td>Hỗ trợ kỹ thuật chủ động cho khách cao tuổi + ưu đãi gói năm</td></tr>
+              <tr><td><span class="pill pill--sky">S2</span></td><td class="num">75 / 100</td><td class="num">17.77%</td><td class="num">64.00%</td><td>Tư vấn tối ưu gói cước cao (<code>mc=high</code>) kèm chiết khấu cam kết</td></tr>
+              <tr><td><span class="pill pill--sky">S4</span></td><td class="num">71 / 115</td><td class="num">16.82%</td><td class="num">71.83%</td><td>Cá nhân hóa ưu đãi gia hạn hợp đồng cho nhóm khách cá nhân</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Đây là bằng chứng thuyết phục nhất cho sự kết hợp M1 + M2: tỷ lệ khách khớp ít nhất 1 trong 6 phân khúc trên toàn tập Test chỉ là 25.36%, nhưng bên trong Top 20% High Risk của XGBoost con số này vọt lên 76.78% (gấp 3 lần). Riêng S1 đóng góp hơn 41% danh sách ưu tiên với churn thực tế 74.71%. Nhấn mạnh mọi hành động đều cần chạy A/B test trước khi triển khai diện rộng.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 24: THANK YOU & Q&A ==================== -->
+    <section class="slide slide--cover" data-presenter-id="hung" data-presenter="Hưng" data-section="Cảm ơn" data-title="Cảm ơn &amp; Thảo luận (Q&amp;A)">
+      <div class="cover-top">
+        <span class="cover-kicker">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          BÁO CÁO ĐỒ ÁN &bull; PHÂN TÍCH &amp; KHAI PHÁ DỮ LIỆU
+        </span>
+        <span class="cover-course">Trường ĐH Công nghệ — ĐHQGHN (UET) &bull; Học kỳ I, 2026–2027</span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; flex:1;">
+        <h2 class="cover-title" style="font-size:clamp(34px, 4.2vw, 56px); max-width:920px;">
+          Cảm ơn thầy/cô và các bạn<br><span>đã lắng nghe!</span>
+        </h2>
+        <p class="cover-desc" style="font-size:17px; max-width:680px; color:var(--text-muted); font-style:italic;">
+          Nhóm rất mong nhận được ý kiến đóng góp và câu hỏi thảo luận (Q&amp;A).
+        </p>
+        <span class="slide-badge" style="font-size:14.5px; padding:10px 24px; margin-top:6px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Phần Hỏi &amp; Đáp (Q&amp;A)
+        </span>
+      </div>
+
+      <div class="cover-authors">
+        <div class="author-card author-card--hung" style="border-top-width:3px;">
+          <span class="author-name" style="font-style:normal;">Bùi Quang Hưng</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022345</span> &bull; Nhóm trưởng &amp; ML Lead</span>
+        </div>
+        <div class="author-card author-card--hieu" style="border-top-width:3px;">
+          <span class="author-name" style="font-style:normal;">Lê Huy Hiếu</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022327</span> &bull; Data &amp; Feature Engineer</span>
+        </div>
+        <div class="author-card author-card--hoa" style="border-top-width:3px;">
+          <span class="author-name" style="font-style:normal;">Nguyễn Hữu Hòa</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022333</span> &bull; EDA, Visualization &amp; Slide Lead</span>
+        </div>
+        <div class="author-card author-card--kien" style="border-top-width:3px;">
+          <span class="author-name" style="font-style:normal;">Trần Trung Kiên</span>
+          <span class="author-role"><span class="mono" style="color:var(--text-body); font-weight:600;">24022375</span> &bull; Pattern Mining &amp; Research Lead</span>
+        </div>
+      </div>
+
+      <template class="speaker-notes">
+        Cảm ơn thầy/cô và các bạn đã lắng nghe phần trình bày của nhóm. Nhóm rất mong nhận được ý kiến đóng góp và sẵn sàng trả lời mọi câu hỏi thảo luận.
+      </template>
+    </section>
+
+  </div>
+</main>
+
+<!-- Bottom Navigation Bar -->
+<nav class="controls" aria-label="Điều khiển slide">
+  <span class="presenter-pill presenter-pill--hung" id="presenterPill"><span class="presenter-dot" aria-hidden="true"></span>Hưng</span>
+  <span class="section-pill" id="sectionPill">Trang bìa</span>
+  <span class="ctrl-divider" aria-hidden="true"></span>
+  <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Slide trước">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    <span class="ctrl-label">Trước</span>
+  </button>
+  <span class="slide-counter" id="slideCounter" aria-label="Vị trí slide">01 / 24</span>
+  <button type="button" class="ctrl-btn" id="btnNext" aria-label="Slide tiếp theo">
+    <span class="ctrl-label">Tiếp</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+  <span class="ctrl-divider" aria-hidden="true"></span>
+  <button type="button" class="ctrl-btn" id="btnOverview" aria-label="Mở mục lục 24 slide" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    <span class="ctrl-label">Mục lục</span>
+    <span class="kbd">G</span>
+  </button>
+  <button type="button" class="ctrl-btn" id="btnNotes" aria-label="Hiện hoặc ẩn ghi chú" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    <span class="ctrl-label">Ghi chú</span>
+    <span class="kbd">N</span>
+  </button>
+  <button type="button" class="ctrl-btn" id="btnFullscreen" aria-label="Toàn màn hình">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    <span class="kbd">F</span>
+  </button>
+</nav>
+
+<!-- Speaker Notes Drawer -->
+<aside class="notes-drawer" id="notesDrawer" aria-label="Ghi chú người thuyết trình" aria-hidden="true">
+  <div class="notes-header">
+    <span class="notes-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Ghi chú thuyết trình (<span id="notesSlideLabel">01</span>)
+    </span>
+    <button type="button" class="icon-close" id="notesClose" aria-label="Đóng ghi chú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="notes-body" id="notesContent"></div>
+</aside>
+
+<!-- Overview Modal (grouped by section) -->
+<div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-labelledby="overviewTitle" aria-hidden="true">
+  <div class="overview-panel">
+    <div class="overview-head">
+      <h2 id="overviewTitle">Mục lục Slide (24 trang &mdash; chia theo chương)</h2>
+      <button type="button" class="icon-close" id="overviewClose" aria-label="Đóng mục lục">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+        <div class="filter-bar" id="presenterFilterBar" role="group" aria-label="Lọc slide theo người thuyết trình">
+      <span class="filter-label">Lọc theo người trình bày:</span>
+      <button type="button" class="filter-chip is-active" data-filter="all">Tất cả (24)</button>
+      <button type="button" class="filter-chip" data-filter="hung"><span class="presenter-dot" style="background:var(--p-hung-dot);" aria-hidden="true"></span>Hưng (11)</button>
+      <button type="button" class="filter-chip" data-filter="hieu"><span class="presenter-dot" style="background:var(--p-hieu-dot);" aria-hidden="true"></span>Hiếu (4)</button>
+      <button type="button" class="filter-chip" data-filter="hoa"><span class="presenter-dot" style="background:var(--p-hoa-dot);" aria-hidden="true"></span>Hòa (4)</button>
+      <button type="button" class="filter-chip" data-filter="kien"><span class="presenter-dot" style="background:var(--p-kien-dot);" aria-hidden="true"></span>Kiên (5)</button>
+    </div>
+    <div class="overview-content" id="overviewContent"></div>
+  </div>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" aria-hidden="true">
+  <div class="lightbox-panel">
+    <div class="lightbox-top">
+      <span class="lightbox-caption" id="lightboxCaption"></span>
+      <button type="button" class="icon-close" id="lightboxClose" aria-label="Đóng ảnh phóng to">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const total = slides.length;
+  const progressFill = document.getElementById('progressFill');
+  const slideCounter = document.getElementById('slideCounter');
+  const sectionPill = document.getElementById('sectionPill');
+  const presenterPill = document.getElementById('presenterPill');
+  const announcer = document.getElementById('slideAnnouncer');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const btnOverview = document.getElementById('btnOverview');
+  const btnNotes = document.getElementById('btnNotes');
+  const btnFullscreen = document.getElementById('btnFullscreen');
+
+  const notesDrawer = document.getElementById('notesDrawer');
+  const notesContent = document.getElementById('notesContent');
+  const notesSlideLabel = document.getElementById('notesSlideLabel');
+  const notesClose = document.getElementById('notesClose');
+
+  const overviewModal = document.getElementById('overviewModal');
+  const overviewContent = document.getElementById('overviewContent');
+  const overviewClose = document.getElementById('overviewClose');
+  const filterChips = Array.from(document.querySelectorAll('#presenterFilterBar .filter-chip'));
+
+  const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  let current = 0;
+  let lastFocused = null;
+  let activeFilter = 'all';
+  const pad = (n) => String(n).padStart(2, '0');
+
+  const ovCards = new Array(total);
+  const ovGroups = [];
+  const groups = [];
+  slides.forEach((slide, i) => {
+    const sec = slide.dataset.section || 'Khác';
+    let grp = groups.find((g) => g.name === sec);
+    if (!grp) { grp = { name: sec, items: [] }; groups.push(grp); }
+    grp.items.push({ slide, i });
+  });
+
+  groups.forEach((grp) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'ov-group';
+    const h = document.createElement('h3');
+    h.className = 'ov-group-title';
+    h.textContent = grp.name;
+    const grid = document.createElement('div');
+    grid.className = 'ov-group-grid';
+    const groupCards = [];
+    grp.items.forEach(({ slide, i }) => {
+      const pid = slide.dataset.presenterId || 'hung';
+      const pname = slide.dataset.presenter || 'Hưng';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ov-card';
+      btn.dataset.presenterId = pid;
+      btn.innerHTML =
+        `<div class="ov-meta"><span class="ov-num">SLIDE ${pad(i + 1)}</span>` +
+        `<span class="presenter-pill presenter-pill--${pid}"><span class="presenter-dot" aria-hidden="true"></span>${pname}</span></div>` +
+        `<span class="ov-title">${slide.dataset.title || ''}</span>`;
+      btn.addEventListener('click', () => { goTo(i); closeOverview(); });
+      grid.appendChild(btn);
+      ovCards[i] = btn;
+      groupCards.push(btn);
+    });
+    wrap.appendChild(h);
+    wrap.appendChild(grid);
+    overviewContent.appendChild(wrap);
+    ovGroups.push({ wrap, cards: groupCards });
+  });
+
+  function applyFilter(filterKey) {
+    activeFilter = filterKey;
+    filterChips.forEach((chip) => {
+      const isAct = chip.dataset.filter === filterKey;
+      chip.classList.toggle('is-active', isAct);
+      chip.setAttribute('aria-pressed', String(isAct));
+    });
+    ovGroups.forEach(({ wrap, cards }) => {
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const show = filterKey === 'all' || card.dataset.presenterId === filterKey;
+        card.classList.toggle('is-hidden', !show);
+        if (show) visibleCount++;
+      });
+      wrap.classList.toggle('is-hidden', visibleCount === 0);
+    });
+  }
+
+  filterChips.forEach((chip) => {
+    chip.addEventListener('click', () => applyFilter(chip.dataset.filter));
+  });
+
+  function updateNotes(index) {
+    const tpl = slides[index].querySelector('template.speaker-notes');
+    const pname = slides[index].dataset.presenter || '';
+    notesSlideLabel.textContent = pname ? `${pad(index + 1)} — ${pname}` : pad(index + 1);
+    notesContent.textContent = tpl ? tpl.content.textContent.trim().replace(/\s+/g, ' ') : 'Không có ghi chú cho slide này.';
+  }
+
+  function updatePresenterPill(index) {
+    const pid = slides[index].dataset.presenterId || 'hung';
+    const pname = slides[index].dataset.presenter || 'Hưng';
+    presenterPill.className = `presenter-pill presenter-pill--${pid}`;
+    presenterPill.innerHTML = `<span class="presenter-dot" aria-hidden="true"></span>${pname}`;
+  }
+
+  function goTo(index, { updateHash = true } = {}) {
+    const clamped = Math.max(0, Math.min(total - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === clamped));
+    ovCards.forEach((c, i) => c.classList.toggle('is-current', i === clamped));
+    current = clamped;
+
+    const pct = ((current + 1) / total) * 100;
+    progressFill.style.width = `${pct.toFixed(2)}%`;
+    slideCounter.textContent = `${pad(current + 1)} / ${pad(total)}`;
+    sectionPill.textContent = slides[current].dataset.section || '';
+    updatePresenterPill(current);
+    btnPrev.disabled = current === 0;
+    btnNext.disabled = current === total - 1;
+    updateNotes(current);
+
+    announcer.textContent = `Slide ${current + 1} trên ${total} (${slides[current].dataset.presenter || ''}): ${slides[current].dataset.title || ''}`;
+    if (updateHash && history.replaceState) {
+      history.replaceState(null, '', `#slide-${current + 1}`);
+    }
+  }
+
+  function toggleNotes(force) {
+    const open = typeof force === 'boolean' ? force : !notesDrawer.classList.contains('is-open');
+    notesDrawer.classList.toggle('is-open', open);
+    notesDrawer.setAttribute('aria-hidden', String(!open));
+    btnNotes.classList.toggle('is-active', open);
+    btnNotes.setAttribute('aria-expanded', String(open));
+  }
+
+  function openOverview(filterKey = null) {
+    lastFocused = document.activeElement;
+    if (filterKey) applyFilter(filterKey);
+    overviewModal.classList.add('is-open');
+    overviewModal.setAttribute('aria-hidden', 'false');
+    btnOverview.classList.add('is-active');
+    btnOverview.setAttribute('aria-expanded', 'true');
+    const firstVisible = ovCards.find((c) => !c.classList.contains('is-hidden'));
+    if (ovCards[current] && !ovCards[current].classList.contains('is-hidden')) ovCards[current].focus();
+    else if (firstVisible) firstVisible.focus();
+  }
+
+  function closeOverview() {
+    overviewModal.classList.remove('is-open');
+    overviewModal.setAttribute('aria-hidden', 'true');
+    btnOverview.classList.remove('is-active');
+    btnOverview.setAttribute('aria-expanded', 'false');
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  function openLightbox(src, caption) {
+    lastFocused = document.activeElement;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || 'Biểu đồ phóng to';
+    lightboxCaption.textContent = caption || '';
+    lightboxModal.classList.add('is-open');
+    lightboxModal.setAttribute('aria-hidden', 'false');
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    lightboxModal.classList.remove('is-open');
+    lightboxModal.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+    else document.exitFullscreen?.().catch(() => {});
+  }
+
+  btnPrev.addEventListener('click', () => goTo(current - 1));
+  btnNext.addEventListener('click', () => goTo(current + 1));
+  btnNotes.addEventListener('click', () => toggleNotes());
+  notesClose.addEventListener('click', () => toggleNotes(false));
+  btnOverview.addEventListener('click', () => overviewModal.classList.contains('is-open') ? closeOverview() : openOverview(activeFilter));
+  overviewClose.addEventListener('click', closeOverview);
+  overviewModal.addEventListener('click', (e) => { if (e.target === overviewModal) closeOverview(); });
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) closeLightbox(); });
+  btnFullscreen.addEventListener('click', toggleFullscreen);
+
+  document.querySelectorAll('[data-filter-presenter]').forEach((btn) => {
+    btn.addEventListener('click', () => openOverview(btn.dataset.filterPresenter));
+  });
+
+  document.querySelectorAll('.zoom-trigger').forEach((btn) => {
+    btn.addEventListener('click', () => openLightbox(btn.dataset.zoom, btn.dataset.caption));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+    if (e.key === 'Escape') {
+      if (lightboxModal.classList.contains('is-open')) { closeLightbox(); return; }
+      if (overviewModal.classList.contains('is-open')) { closeOverview(); return; }
+      if (notesDrawer.classList.contains('is-open')) { toggleNotes(false); return; }
+      return;
+    }
+    if (lightboxModal.classList.contains('is-open') || overviewModal.classList.contains('is-open')) return;
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'PageDown':
+      case ' ':
+        if (e.target && e.target.tagName === 'BUTTON' && e.key === ' ') return;
+        e.preventDefault(); goTo(current + 1); break;
+      case 'ArrowLeft':
+      case 'PageUp':
+        e.preventDefault(); goTo(current - 1); break;
+      case 'Home': e.preventDefault(); goTo(0); break;
+      case 'End': e.preventDefault(); goTo(total - 1); break;
+      case 'g': case 'G': e.preventDefault(); openOverview(activeFilter); break;
+      case 'n': case 'N': e.preventDefault(); toggleNotes(); break;
+      case 'f': case 'F': e.preventDefault(); toggleFullscreen(); break;
+    }
+  });
+
+  let touchStartX = null, touchStartY = null;
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (touchStartX === null || touchStartY === null) return;
+    if (lightboxModal.classList.contains('is-open') || overviewModal.classList.contains('is-open')) {
+      touchStartX = touchStartY = null; return;
+    }
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) goTo(current + 1); else goTo(current - 1);
+    }
+    touchStartX = touchStartY = null;
+  }, { passive: true });
+
+  function readHash() {
+    const m = /^#slide-(\d+)$/.exec(location.hash);
+    if (m) {
+      const idx = parseInt(m[1], 10) - 1;
+      if (idx >= 0 && idx < total) return idx;
+    }
+    return 0;
+  }
+  window.addEventListener('hashchange', () => goTo(readHash(), { updateHash: false }));
+  applyFilter('all');
+  goTo(readHash(), { updateHash: false });
+})();
+</script>
+</body>
+</html>
