@@ -126,9 +126,10 @@ Mô hình vô địch **XGBoost** (chọn theo **CV PR-AUC = 0.6748** trước k
 
 ### 5.5 Giải thích SHAP & Thí nghiệm RQ4 (`07`)
 - **Top 6 đặc trưng gốc (gom nhóm theo tính cộng tính Shapley):** `Contract` (**24,01%**), `tenure` (**15,68%**), `OnlineSecurity` (**8,69%**), `MonthlyCharges` (**8,50%**), `TechSupport` (**7,06%**), `InternetService` (**6,86%**) — tổng chiếm **> 70,8%** ảnh hưởng toàn cục.
-- **Thí nghiệm RQ4 (thêm luật kết hợp làm đặc trưng trong từng fold CV):**
-  - `LogisticRegression` (tuyến tính) **tăng rõ trên Test** khi thêm top-10 luật (`PR-AUC`: `0.6166 → 0.6321`, `Recall`: `74,15% → 76,11%`).
-  - `XGBoost` (phi tuyến) hầu như không cần thêm luật (`Test PR-AUC`: `0.6424` vs `0.6400`) do cây Boosting đã tự học được các tương tác điều kiện tương tự luật.
+- **Thí nghiệm RQ4 (thêm luật kết hợp làm đặc trưng, khai phá luật riêng trong từng fold CV):** luật hành vi **không cải thiện** mô hình dự đoán.
+  - **Trên 5-Fold CV (bằng chứng chính):** thêm 10, 20, 30 luật đều làm PR-AUC **giảm nhẹ** với cả `LogisticRegression` (`0.6700 → 0.6667 → 0.6619 → 0.6605`) và `XGBoost` (`0.6748 → 0.6700 → 0.6678 → 0.6652`). Mức giảm nhỏ hơn độ lệch chuẩn giữa các fold (`~0.03–0.05`), tức là không khác biệt; nguyên nhân là luật được dựng từ chính các đặc trưng gốc nên không thêm thông tin mới. Riêng 20 luật đứng một mình chỉ đạt PR-AUC `~0.45–0.46`.
+  - **Trên Test (một lần chia):** `LogisticRegression` + 10 luật tăng `0.6166 → 0.6321`, còn `XGBoost` gần như không đổi (`0.6424` vs `0.6400`). Mức tăng của LR ngược chiều với CV và nằm trong dao động giữa các fold, nên không được dùng làm bằng chứng cải thiện.
+  - **Giá trị của luật nằm ở khả năng giải thích** danh sách rủi ro (xem dòng tiếp theo).
 - **Kết nối M1 + M2:** **324 / 422 khách Top 20% High Risk (76,78%)** khớp ít nhất 1 phân khúc `S1–S6` (so với `25,36%` trên toàn tập Test). Riêng `S1` có `174 / 179` khách (`97,21%`) nằm trong nhóm Top 20% High Risk.
 
 ---
