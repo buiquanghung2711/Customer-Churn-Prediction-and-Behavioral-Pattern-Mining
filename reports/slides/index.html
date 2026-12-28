@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dự đoán Khách hàng Rời bỏ Dịch vụ &amp; Khai phá Mẫu Hành vi (24 Slides)</title>
+<title>Dự đoán Khách hàng Rời bỏ Dịch vụ &amp; Khai phá Mẫu Hành vi (25 Slides)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1264,43 +1264,47 @@
     </section>
 
     <!-- ==================== SLIDE 11: THEORY FOUNDATIONS ==================== -->
-    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="1. Tổng quan" data-title="Cơ sở Lý thuyết &amp; 3 Trụ cột Phương pháp">
+    <section class="slide" data-presenter-id="kien" data-presenter="Kiên" data-section="Cơ sở lý thuyết" data-title="Cơ sở Lý thuyết &amp; 3 Trụ cột Phương pháp">
       <div class="slide-header">
         <div class="slide-header-left">
-          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> 1. Tổng quan nghiên cứu</span>
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Cơ sở lý thuyết &bull; Nền tảng phương pháp</span>
           <h2 class="slide-title">3 Trụ cột phương pháp làm nền tảng cho nghiên cứu</h2>
         </div>
       </div>
       <div class="slide-body">
+        <style>.theory-card li{font-size:14.4px !important;line-height:1.6 !important}.theory-card > p:first-of-type{font-size:13.4px !important}.theory-card p:last-of-type{font-size:12px !important}</style>
         <div class="grid-3-fill">
-          <div class="card card--primary" style="padding:18px 20px; gap:12px;">
+          <div class="card card--primary theory-card" style="padding:20px 22px; gap:14px;">
             <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg> 1. Khai phá mẫu hành vi</h3>
             <p style="font-size:12.2px; font-weight:600; color:var(--primary-dark);">Làm rõ “nhóm khách nào rời bỏ và vì tổ hợp yếu tố gì?”</p>
-            <ul class="clean-list" style="gap:12px; font-size:12.8px; line-height:1.5; margin-top:4px;">
+            <ul class="clean-list" style="gap:18px; font-size:14.2px; line-height:1.55; margin-top:6px;">
               <li><strong>Luật kết hợp hướng đích:</strong> Tìm tổ hợp đặc điểm gắn trực tiếp với rủi ro rời bỏ (FP-Growth).</li>
               <li><strong>Lọc mẫu có ý nghĩa:</strong> Loại luật dư thừa và kiểm chứng độc lập trên tập kiểm thử (Holdout).</li>
               <li><strong>Đa góc nhìn hành vi:</strong> Kết hợp mẫu tương phản (Contrast) và khám phá nhóm con (Subgroup).</li>
             </ul>
+            <p style="margin-top:auto; padding-top:10px; border-top:1px dashed rgba(100,116,139,0.35); font-size:11.2px; line-height:1.55; color:#475569;"><strong>Tài liệu nền tảng:</strong> FP-Growth (Han et al., 2000) &bull; CAR (Liu et al., 1998) &bull; Minimum improvement (Bayardo et al., 2000) &bull; Significant patterns (Webb, 2007) &bull; Emerging patterns (Dong &amp; Li, 1999) &bull; Subgroup discovery (Lavrač et al., 2004)</p>
           </div>
 
-          <div class="card card--accent" style="padding:18px 20px; gap:12px;">
+          <div class="card card--accent theory-card" style="padding:20px 22px; gap:14px;">
             <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg> 2. Dự đoán mất cân bằng lớp</h3>
             <p style="font-size:12.2px; font-weight:600; color:var(--accent);">Trả lời “ai sắp rời bỏ và nên ưu tiên chăm sóc ai trước?”</p>
-            <ul class="clean-list" style="gap:12px; font-size:12.8px; line-height:1.5; margin-top:4px;">
+            <ul class="clean-list" style="gap:18px; font-size:14.2px; line-height:1.55; margin-top:6px;">
               <li><strong>Đối chứng đa họ mô hình:</strong> Từ tuyến tính (Logistic Regression) đến rừng cây và Boosting (XGBoost, LightGBM).</li>
               <li><strong>Xử lý mất cân bằng lớp:</strong> So sánh gán trọng số lớp và sinh mẫu thiểu số (SMOTE) trong từng fold.</li>
               <li><strong>Đánh giá sát thực tế:</strong> Ưu tiên <strong>PR-AUC</strong> và <strong>Lift@20%</strong> thay vì độ chính xác tổng thể.</li>
             </ul>
+            <p style="margin-top:auto; padding-top:10px; border-top:1px dashed rgba(100,116,139,0.35); font-size:11.2px; line-height:1.55; color:#475569;"><strong>Tài liệu nền tảng:</strong> SMOTE (Chawla et al., 2002) &bull; XGBoost (Chen &amp; Guestrin, 2016) &bull; LightGBM (Ke et al., 2017) &bull; PR vs ROC (Davis &amp; Goadrich, 2006) &bull; Churn theo lợi nhuận (Verbeke et al., 2012)</p>
           </div>
 
-          <div class="card card--white" style="padding:18px 20px; gap:12px;">
+          <div class="card card--white theory-card" style="padding:20px 22px; gap:14px;">
             <h3 class="card-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg> 3. Giải thích mô hình (XAI)</h3>
             <p style="font-size:12.2px; font-weight:600; color:#334155;">Trả lời “mô hình dựa vào yếu tố nào để dự đoán?”</p>
-            <ul class="clean-list" style="gap:12px; font-size:12.8px; line-height:1.5; margin-top:4px;">
+            <ul class="clean-list" style="gap:18px; font-size:14.2px; line-height:1.55; margin-top:6px;">
               <li><strong>Giải thích bằng TreeSHAP:</strong> Định lượng mức đóng góp của từng yếu tố dựa trên lý thuyết Shapley.</li>
               <li><strong>Minh bạch hai cấp độ:</strong> Xếp hạng tác động toàn cục và giải thích chi tiết từng khách hàng cụ thể.</li>
               <li><strong>Gắn kết hành động:</strong> Gom đóng góp về thuộc tính gốc, đối chiếu trực tiếp với phân khúc rủi ro.</li>
             </ul>
+            <p style="margin-top:auto; padding-top:10px; border-top:1px dashed rgba(100,116,139,0.35); font-size:11.2px; line-height:1.55; color:#475569;"><strong>Tài liệu nền tảng:</strong> SHAP (Lundberg &amp; Lee, 2017) &bull; TreeSHAP cho mô hình cây &bull; Quy trình CRISP-DM (Chapman et al., 2000)</p>
           </div>
         </div>
       </div>
@@ -1672,7 +1676,7 @@
                 <tr class="is-highlight"><td><strong>XGBoost (#1)</strong></td><td><code>class_weight</code></td><td class="num"><strong>0.6748</strong> &plusmn; .048</td><td class="num">0.8491</td><td class="num"><strong>0.47</strong></td><td class="num">0.8035</td><td class="num">0.6337</td></tr>
                 <tr><td>Random Forest</td><td><code>class_weight</code></td><td class="num">0.6731 &plusmn; .040</td><td class="num"><strong>0.8495</strong></td><td class="num">0.53</td><td class="num">0.7561</td><td class="num"><strong>0.6374</strong></td></tr>
                 <tr><td>Logistic Regression</td><td><code>smote</code></td><td class="num">0.6719 &plusmn; .034</td><td class="num">0.8477</td><td class="num">0.52</td><td class="num">0.7791</td><td class="num">0.6363</td></tr>
-                <tr><td>LightGBM (<em>+0.0148</em>)</td><td><code>class_weight</code></td><td class="num">0.6688 &plusmn; .049</td><td class="num">0.8474</td><td class="num">0.47</td><td class="num">0.8005</td><td class="num">0.6319</td></tr>
+                <tr><td>LightGBM <em style="color:#64748B;">(tune +0.0148)</em></td><td><code>class_weight</code></td><td class="num">0.6688 &plusmn; .049</td><td class="num">0.8474</td><td class="num">0.47</td><td class="num">0.8005</td><td class="num">0.6319</td></tr>
               </tbody>
             </table>
           </div>
@@ -1721,7 +1725,7 @@
               <ul class="clean-list" style="font-size:11.8px;">
                 <li><strong>Tuân thủ kỷ luật khoa học:</strong> Không được quay lại đổi mô hình sau khi đã nhìn điểm trên tập Test.</li>
                 <li><strong>Lợi thế thực tiễn:</strong> XGBoost vẫn nhỉnh hơn LightGBM ở <strong>F1</strong> (<code>0.6189</code> vs <code>0.6156</code>), <strong>Precision</strong> (<code>0.4984</code> vs <code>0.4941</code>) và <strong>Lift@20%</strong> (<code>2.49x</code> vs <code>2.44x</code>).</li>
-                <li><strong>Vượt trội Baseline:</strong> PR-AUC tăng <strong>+0.0258</strong> so với Baseline LR mặc định (<code>0.6166</code>).</li>
+                <li><strong>Cao hơn Baseline:</strong> PR-AUC <strong>+0.0258</strong> so với Baseline LR (<code>0.6166</code>). Lưu ý: trên CV, 4 mô hình mạnh chỉ chênh nhau <code>0.006</code>, nhỏ hơn độ lệch chuẩn giữa các fold (~<code>0.04</code>).</li>
               </ul>
             </div>
           </div>
@@ -1794,7 +1798,7 @@
       <div class="slide-header">
         <div class="slide-header-left">
           <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 2v7.31"/><path d="M14 9.3V1.99"/><path d="M8.5 2h7"/><path d="M14 9.3a6.5 6.5 0 1 1-4 0"/><path d="M5.52 16h12.96"/></svg> 6. Dự đoán rời bỏ &bull; 5/6 (Đưa luật hành vi làm đặc trưng)</span>
-          <h2 class="slide-title">Luật hành vi cải thiện mạnh LR, bão hòa trên XGBoost</h2>
+          <h2 class="slide-title">Luật hành vi không cải thiện PR-AUC trên CV, giá trị nằm ở khả năng giải thích</h2>
         </div>
       </div>
       <div class="slide-body">
@@ -1825,13 +1829,13 @@
               </table>
             </div>
             <div class="card card--accent" style="padding:9px 12px;">
-              <p style="font-size:11.6px;"><strong>Giải thích cơ chế:</strong> <strong>LR</strong> tăng rõ trên Test (<code>+0.0154</code>, Recall 74.15%&rarr;76.11%) vì cột <code>rule_*</code> bổ sung tương tác phi tuyến mà hàm tuyến tính không tự biểu diễn được. <strong>XGBoost</strong> không tăng do cây boosting đã tự học tương tác tương tự từ dữ liệu gốc; tăng <code>K=20,30</code> còn thêm nhiễu nhẹ (giảm CV PR).</p>
+              <p style="font-size:11.6px;"><strong>Kết luận RQ4:</strong> Trên 5-Fold CV, thêm luật làm <strong>PR-AUC giảm nhẹ ở mọi cấu hình</strong> (LR <code>0.6700&rarr;0.6605</code>, XGB <code>0.6748&rarr;0.6652</code>), mức giảm nhỏ hơn độ lệch chuẩn giữa các fold. Luật được dựng từ chính các đặc trưng gốc nên không thêm thông tin mới. Mức tăng của LR trên Test (<code>+0.0154</code>) chỉ là một lần chia, ngược chiều CV, nên không dùng làm bằng chứng. <strong>Giá trị của luật là giải thích:</strong> 76.78% khách Top 20% rủi ro khớp S1&ndash;S6.</p>
             </div>
           </div>
         </div>
       </div>
       <template class="speaker-notes">
-        Đây là toàn bộ bảng đối chứng 10 cấu hình của RQ4 từ rq4_rules_features_cv.csv và kết quả Test. Kết quả này cực kỳ trung thực và có giá trị học thuật: luật hành vi rất hữu ích để nâng cấp mô hình tuyến tính dễ giải thích (LR +0.0154 PR-AUC), và dù đứng riêng một mình 20 luật vẫn đạt Lift@20% ~2.01x–2.04x.
+        Đây là toàn bộ bảng đối chứng 10 cấu hình của RQ4 từ rq4_rules_features_cv.csv và kết quả Test. Bằng chứng chính là CV 5-fold: thêm 10, 20, 30 luật đều làm PR-AUC giảm nhẹ với cả LR và XGBoost, mức giảm 0.003-0.010 nhỏ hơn độ lệch chuẩn giữa các fold, tức là không khác biệt. Lý do: luật được dựng từ chính các đặc trưng gốc, mô hình đã có sẵn thông tin đó. Trên Test, LR có thêm 10 luật tăng 0.0154 PR-AUC, nhưng đây là một lần chia duy nhất và ngược chiều CV nên nhóm không coi là bằng chứng. Riêng 20 luật đứng một mình vẫn đạt Lift@20% khoảng 2.0x, cho thấy luật mang tín hiệu thật nhưng không bổ sung cho đặc trưng gốc. Giá trị của luật nằm ở giải thích: 76.78% khách Top 20% rủi ro khớp S1-S6 (slide tiếp theo).
       </template>
     </section>
 
@@ -1977,7 +1981,56 @@
       </template>
     </section>
 
-    <!-- ==================== SLIDE 24: THANK YOU & Q&A ==================== -->
+    <!-- ==================== SLIDE 24: KẾT LUẬN & HẠN CHẾ ==================== -->
+    <section class="slide" data-presenter-id="hung" data-presenter="Hưng" data-section="8. Kết luận" data-title="Kết luận, Hạn chế &amp; Hướng phát triển">
+      <div class="slide-header">
+        <div class="slide-header-left">
+          <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 8. Kết luận &amp; hạn chế</span>
+          <h2 class="slide-title">Mô hình trả lời “ai”, khai phá mẫu trả lời “vì sao” và “làm gì”</h2>
+        </div>
+      </div>
+      <div class="slide-body">
+        <div class="grid-2-right-wide" style="flex:1;">
+          <style>.concl-table td,.concl-table th{padding:10px 12px !important;font-size:13.6px !important;line-height:1.5 !important}.concl-card li{font-size:14.4px !important;line-height:1.6 !important}.concl-card .card-title{font-size:14.5px !important}</style>
+          <div class="table-wrap" style="align-self:stretch;">
+            <table class="table-compact concl-table">
+              <thead><tr><th>RQ</th><th>Câu trả lời</th></tr></thead>
+              <tbody>
+                <tr><td><strong>RQ1</strong></td><td>Khách mới 0&ndash;6 tháng + Fiber optic / Electronic check / thiếu dịch vụ hỗ trợ. 331 luật giữ vững trên Test; mạnh nhất S1: <strong>74.30%</strong> churn Test (lift 2.91x).</td></tr>
+                <tr><td><strong>RQ2</strong></td><td>Nhóm ở lại đặc trưng bởi hợp đồng 2 năm (growth <strong>11.43x</strong>), gắn bó lâu và cước thấp; 10 luật giữ chân giữ vững.</td></tr>
+                <tr><td><strong>RQ3</strong></td><td>4 cụm T-M-S, C1 chứa <strong>60.4%</strong> số khách rời bỏ; 6 phân khúc S1&ndash;S6 nằm chủ yếu trong C1, chứa 55.6% số khách rời bỏ.</td></tr>
+                <tr><td><strong>RQ4</strong></td><td>Luật làm đặc trưng <strong>không cải thiện</strong> PR-AUC trên CV; giá trị là giải thích: <strong>76.78%</strong> Top 20% khớp S1&ndash;S6.</td></tr>
+                <tr class="is-highlight"><td><strong>RQ5</strong></td><td>XGBoost: PR-AUC <strong>0.6424</strong>, Recall <strong>81.64%</strong>, Lift@20% <strong>2.49x</strong> trên Test; Contract + tenure chiếm 39.7% tác động SHAP.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-stack">
+            <div class="card card--white concl-card" style="padding:14px 17px; flex:1;">
+              <h3 class="card-title" style="font-size:13px;">Hạn chế</h3>
+              <ul class="clean-list" style="font-size:12px; line-height:1.5;">
+                <li><strong>Dữ liệu cắt ngang:</strong> không có lịch sử theo tháng, không chia theo thời gian, không khai phá chuỗi.</li>
+                <li><strong>Tương quan, chưa phải nhân quả:</strong> hành động đề xuất cần kiểm chứng bằng A/B test.</li>
+                <li><strong>Độ bền luật 74.5%</strong>, chưa đạt mục tiêu 80% đặt ra ban đầu.</li>
+                <li><strong>4 mô hình mạnh ngang nhau</strong> trên CV (chênh 0.006); không có dữ liệu chi phí để tính lợi nhuận.</li>
+              </ul>
+            </div>
+            <div class="card card--primary concl-card" style="padding:14px 17px; flex:1;">
+              <h3 class="card-title" style="font-size:13px;">Hướng phát triển</h3>
+              <ul class="clean-list" style="font-size:12px; line-height:1.5;">
+                <li>Dữ liệu giao dịch có thời gian: cửa sổ quan sát &ndash; khoảng đệm &ndash; cửa sổ churn tách biệt, RFM đầy đủ.</li>
+                <li>Phân tích sống còn (Kaplan&ndash;Meier, Cox) để dự đoán thời điểm rời bỏ.</li>
+                <li>Chọn ngưỡng theo lợi nhuận và triển khai chấm điểm định kỳ kèm A/B test.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="speaker-notes">
+        Tổng kết 5 câu hỏi nghiên cứu. Ba phương pháp độc lập (EDA, khai phá luật, SHAP) cùng chỉ về một nhóm yếu tố: hợp đồng tháng, gắn bó ngắn, Fiber optic thiếu dịch vụ hỗ trợ và Electronic check. Mô hình XGBoost giúp tập trung ngân sách: chăm sóc 20% khách rủi ro cao nhất chạm tới gần một nửa số khách sắp rời bỏ. Khai phá mẫu không làm mô hình chính xác hơn nhưng biến danh sách rủi ro thành phân khúc có tên và hành động cụ thể. Nêu thẳng các hạn chế: dữ liệu cắt ngang, mẫu là tương quan, độ bền luật 74.5% chưa đạt 80%, và các mô hình mạnh ngang nhau về thống kê.
+      </template>
+    </section>
+
+    <!-- ==================== SLIDE 25: THANK YOU & Q&A ==================== -->
     <section class="slide slide--cover" data-presenter-id="hung" data-presenter="Hưng" data-section="Cảm ơn" data-title="Cảm ơn &amp; Thảo luận (Q&amp;A)">
       <div class="cover-top">
         <span class="cover-kicker">
